@@ -18,7 +18,7 @@ func hub() -> void:
 	plan(); region = "hub"
 	var yaw := {"a": 0.0, "b": 0.0, "c": PI / 2, "d": PI / 2, "e": PI / 2}
 	for c in yaw: var p := find(c); put(ctr(p.x, p.y), yaw[c]); doors.append({id = "m_" + c, xf = xf, w = 1.0, h = 2.4, kind = DOOR, tint = [Color(.3, .5, .35), Color(.45, .3, .2), BLUE, Color(.6, .5, .25), Color(.55, .15, .12)]["abcde".find(c)]})
-	put(ctr(5, 4)); rug(3, 3, Color(.7, .6, .6)); lamp(Vector3(0, 3.6, 0), Color(1, .8, .55), 2.6, 9); ceil(4.6); mark("hub"); var q := find("s"); put(ctr(q.x, q.y)); mark("start", Vector3(0, 0, 0), 0); put(ctr(5, 8)); lamp(Vector3(0, 2.6, 0), Color(.6, .7, 1), .8, 5)
+	put(ctr(5, 4)); rug(3, 3, Color(.7, .6, .6)); lamp(Vector3(0, 3.6, 0), Color(1, .8, .55), 2.6, 9); ceil(4.6); mark("hub"); var q := find("s"); put(ctr(q.x, q.y)); mark("start", Vector3(0, 0, 0), PI); put(ctr(5, 8)); lamp(Vector3(0, 2.6, 0), Color(.6, .7, 1), .8, 5)
 	for i in 5:
 		var c: String = "abcde"[i]; var w := find(c); var D: Vector2i = {"a": Vector2i(0, 1), "b": Vector2i(0, 1), "c": Vector2i(-1, 0), "d": Vector2i(-1, 0), "e": Vector2i(1, 0)}[c]
 		put(ctr(w.x + D.x, w.y + D.y)); mark("sym_" + c, Vector3(-D.x * .52, 2.75, -D.y * .52), {"a": 0.0, "b": 0.0, "c": -PI / 2, "d": -PI / 2, "e": PI / 2}[c])
@@ -34,7 +34,7 @@ func room(w: int, h: int, d: int = -1) -> void:
 	rows = PackedStringArray(r)
 
 func exit_door() -> void:
-	var q := find("s"); put(ctr(q.x, q.y)); doors.append({id = "exit", xf = xf, w = 1.0, h = 2.3, kind = DOOR, tint = BLUE}); put(ctr(q.x, q.y - 1)); mark("start", Vector3(0, 0, 0), 0)
+	var q := find("s"); put(ctr(q.x, q.y)); doors.append({id = "exit", xf = xf, w = 1.0, h = 2.3, kind = DOOR, tint = BLUE}); put(ctr(q.x, q.y - 1)); mark("start", Vector3(0, 0, 0), PI)
 
 func school() -> void:
 	room(9, 8, 2); leg = {"a": {r = "sc", fl = CEMENT, ft = Color(.8, .85, .85), c = 3.8, cl = BEAMS, w = PLASTER, wt = Color(.95, .93, .8), d = 1.3, dl = PLASTER, dt = Color(.38, .52, .45), ds = 2.5}, "s": {r = "sc", fl = CEMENT, c = 2.3}}
@@ -85,7 +85,7 @@ func forge() -> void:
 func square() -> void:
 	rows = PackedStringArray(["#############", "###ppppppp###", "##ppppppppp##", "#ppppppppppp#", "#ppppppppppp#", "#ppppppppppp#", "#ppppppppppp#", "#ppppppppppp#", "##ppppppppp##", "###ppppppp###", "#####sss#####", "#####sss#####", "#############"])
 	sun = Vector3(-.5, .6, .5).normalized(); sun_c = Color(.35, .42, .6); leg = {"p": {fl = STONE, fs = 1.8, w = PLASTER, d = 1.0, dl = STONE, ds = 1.6}, "s": {fl = COBBLE, c = 3.4, cl = BRICK, w = STONE}}
-	cell = 1.4; sub = .9; plan(); put(ctr(6, 11)); mark("start", Vector3.ZERO, 0); wall(6, 11, 2); doors.append({id = "exit", xf = xf * Transform3D(Basis.IDENTITY, Vector3(0, 0, .12)), w = 1.3, h = 2.4, kind = DOOR, tint = BLUE})
+	cell = 1.4; sub = .9; plan(); put(ctr(6, 11)); mark("start", Vector3.ZERO, PI); wall(6, 11, 2); doors.append({id = "exit", xf = xf * Transform3D(Basis.IDENTITY, Vector3(0, 0, .12)), w = 1.3, h = 2.4, kind = DOOR, tint = BLUE})
 	put(ctr(6, 5)); fountain(); mark("fountain", Vector3(0, 0, 1.7), 0); mark("man", Vector3(0, 0, -2.6), 0)
 	for i in 3: put(ctr(3 + i * 3, 3.2)); mat(STONE, Color.WHITE, 1); lathe(Vector3.ZERO, [[.32, 0], [.32, .1], [.22, .16], [.2, .85], [.3, .92], [.3, 1.0]], 8); col(Vector3.ZERO, Vector3(.5, 1, .5)); mark("post%d" % i, Vector3(0, 1.0, 0)); mark("post%d_f" % i, Vector3(0, 0, 1.0), 0)
 	wall(6, 1, 0); mat(PLASTER, Color(1.1, 1.1, 1.1), 2); box(Vector3(0, .4, .03), Vector3(6.4, 3.0, .06)); mark("shadow_wall", Vector3(0, .5, .1)); mark("plaque", Vector3(4.0, 1.5, .06))

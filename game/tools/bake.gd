@@ -64,7 +64,7 @@ func _run() -> void:
 		# nav + light probes, on a half-metre grid in unwarped space
 		var W := 0
 		for r in d.rows: W = maxi(W, r.length())
-		var st := .5 if d.cell < 1.5 else .75
+		var st := d.cell / (5.0 if d.cell < 1.5 else 7.0) # odd split: a cell centre always sits in the middle of a one-cell doorway
 		B.nav_step = st; B.nav_w = ceili(W * d.cell / st); B.nav_h = ceili(d.rows.size() * d.cell / st)
 		B.nav.resize(B.nav_w * B.nav_h); B.probes.resize(B.nav_w * B.nav_h); B.nav_pos.resize(B.nav_w * B.nav_h)
 		var sq := PhysicsShapeQueryParameters3D.new(); var cap := CapsuleShape3D.new(); cap.radius = .27; cap.height = 1.2; sq.shape = cap

@@ -52,7 +52,7 @@ func build() -> void:
 		for s in [-1, 1]: # trims
 			mat(WOOD, BROWN * .9, .8); box(Vector3(s * .47, 0, s * 0), Vector3(.06, 2.25, .9)); box(Vector3(0, 2.2, 0), Vector3(1, .05, .9), true)
 	# bedroom
-	region = "bed"; put(ctr(1.4, 2.0), PI / 2 * 0); bed(); mark("bed", Vector3(0, .55, -.2)); mark("wake", Vector3(1.25, 0, .3), -PI / 2)
+	region = "bed"; put(ctr(1.4, 2.0), PI / 2 * 0); bed(); mark("bed", Vector3(0, .55, -.2)); mark("wake", Vector3(1.25, 0, .3), PI / 2)
 	wall(6, 2, 1); wardrobe_at(); mark("wardrobe", Vector3(0, 0, 1.0), 0)
 	wall(4, 1, 0); dresser(); mirror(Vector3(0, 1.45, .02)); mark("ev3", Vector3(.25, .87, .28)); frame(Vector3(.75, 1.6, .02), .3, .38)
 	wall(2.75, 1, 0); at(Vector3(0, 0, .25), 0, table.bind(.45, .4, .5)); thing("clock", "bed_clock", Vector3(0, .58, .25), 0, {s = .16}); lamp(Vector3(0, .95, .3), Color(1, .7, .42), .5, 3)

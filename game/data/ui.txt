@@ -1,0 +1,238 @@
+# id|tn|ar|fr|en
+title|الشاشية السوداء|الشاشية السوداء|La Chéchia noire|The Black Chechia
+new|لعبة جديدة|لعبة جديدة|Nouvelle partie|New game
+continue|كمّل اللعب|مواصلة اللعب|Continuer|Continue
+chapters|اختيار الفصل|اختيار الفصل|Chapitres|Chapters
+settings|الإعدادات|الإعدادات|Réglages|Settings
+about|على اللعبة|معلومات عن اللعبة|À propos|About
+credits|فريق التطوير|فريق التطوير|Crédits|Credits
+quit|خروج|خروج|Quitter|Quit
+back|رجوع|رجوع|Retour|Back
+resume|كمّل|متابعة|Reprendre|Resume
+tomenu|القائمة الرئيسيّة|القائمة الرئيسيّة|Menu principal|Main menu
+restart_cp|عاود من آخر نقطة|إعادة من آخر نقطة|Reprendre au dernier point|Restart from checkpoint
+paused|استراحة|إيقاف مؤقّت|Pause|Paused
+overwrite|اللعبة القديمة باش تتمسح (الأدلّة تقعد). نبداو من جديد؟|سيُمحى التقدّم القديم (تبقى الأدلّة). هل نبدأ من جديد؟|La partie en cours sera effacée (les indices restent). Recommencer ?|Your current run will be erased (evidence is kept). Start over?
+yes|إيه|نعم|Oui|Yes
+no|لا|لا|Non|No
+locked|مازال ما وصلتلوش|لم تصل إليه بعد|Pas encore atteint|Not reached yet
+quality|الجودة|الجودة|Qualité|Quality
+q0|منخفضة|منخفضة|Basse|Low
+q1|متوسّطة|متوسّطة|Moyenne|Medium
+q2|عالية|عالية|Haute|High
+scale|دقّة العرض|دقّة العرض|Résolution|Resolution
+fps|حدّ الإطارات|حدّ الإطارات|Limite FPS|FPS limit
+sens|حساسيّة الكاميرا|حساسيّة الكاميرا|Sensibilité|Look sensitivity
+vmusic|الموسيقى|الموسيقى|Musique|Music
+vsfx|المؤثّرات|المؤثّرات|Effets|Effects
+lang|اللغة|اللغة|Langue|Language
+subs|نصّ الحوار|نصّ الحوار|Texte des dialogues|Dialogue text
+subs1|نصّ الدارجة|نصّ الدارجة|Dialecte tunisien|Tunisian text
+subs2|دارجة وترجمة|الدارجة مع الترجمة|Dialecte + traduction|Tunisian + translation
+scares|نقّص المفاجآت|تقليل المفاجآت المرعبة|Réduire les frayeurs|Reduce scares
+shake|اهتزاز الكاميرا|اهتزاز الكاميرا|Mouvement de caméra|Camera shake
+flash|نقّص الوميض|تقليل الوميض|Réduire les flashs|Reduce flashing
+keys|تخصيص الأزرار|تخصيص الأزرار|Touches|Controls
+presskey|انزل على الزرّ الجديد...|اضغط الزرّ الجديد...|Appuie sur la nouvelle touche...|Press the new key...
+defaults|رجّع كيما كان|استعادة الافتراضي|Par défaut|Reset
+on|خدّام|مفعّل|Oui|On
+off|طافي|معطّل|Non|Off
+unlimited|بلا حدّ|بلا حدّ|Illimité|Unlimited
+fwd|لقدّام|إلى الأمام|Avancer|Forward
+bck|لتالي|إلى الخلف|Reculer|Back
+lft|يسار|يسار|Gauche|Left
+rgt|يمين|يمين|Droite|Right
+run|جري|ركض|Courir|Run
+crouch|انحناء|انحناء|S'accroupir|Crouch
+use|تفاعل|تفاعل|Interagir|Interact
+torch|مصباح|مصباح|Lampe|Torch
+bag|الحقيبة|الحقيبة|Sac|Bag
+pause|استراحة|إيقاف مؤقّت|Pause|Pause
+evidence|الأدلّة|الأدلّة|Indices|Evidence
+items|الأدوات|الأدوات|Objets|Items
+empty|مازال فارغ|ما زال فارغًا|Vide pour l'instant|Empty for now
+found|دليل جديد|دليل جديد|Nouvel indice|New evidence
+saved|تسجّلت اللعبة|حُفظ التقدّم|Partie sauvegardée|Progress saved
+objective|الهدف|الهدف|Objectif|Objective
+close|سكّر|إغلاق|Fermer|Close
+ok|ثبّت|تأكيد|Valider|Confirm
+turn_phone|دوّر التليفون بالعرض|أدر الهاتف أفقيًّا|Tourne ton téléphone|Turn your phone sideways
+warn|لعبة رعب نفسي فيها ضوّ يرعش وأصوات مفاجئة. تنجّم تنقّصهم من الإعدادات. السمّاعات خير.|لعبة رعب نفسي فيها أضواء متقطّعة وأصوات مفاجئة. يمكنك تقليلها من الإعدادات. ننصح بالسمّاعات.|Jeu d'horreur psychologique avec lumières vacillantes et sons soudains, réglables dans les options. Casque conseillé.|Psychological horror with flickering lights and sudden sounds. You can reduce them in Settings. Headphones recommended.
+start|انزل باش تبدا|اضغط للبدء|Appuie pour commencer|Press to start
+about_t|ياسين رجع لدار العيلة في المدينة العتيقة باش يبيعها. ليلة وحدة برك باقية. راجل بشاشية سوداء قاللو: رد بالك على روحك الليلة.|عاد ياسين إلى دار العائلة في المدينة العتيقة ليبيعها. لم تبقَ إلّا ليلة واحدة. رجل بشاشية سوداء قال له: انتبه لنفسك الليلة.|Yassine est revenu dans la maison familiale de la médina pour la vendre. Il ne reste qu'une nuit. Un homme à la chéchia noire lui a dit : fais attention à toi cette nuit.|Yassine came back to the family house in the old medina to sell it. One night left. A man in a black chechia told him: take care of yourself tonight.
+credits_t|Kosay Studio\nالقصّة، التصميم، البرمجة، الرسوم والأصوات: Kosay Studio بمساعدة Claude\nالمحرّك: Godot Engine 4 (MIT)\nالخطوط: Cairo و Aref Ruqaa (SIL OFL)\nالموسيقى والمؤثّرات: أصليّة، مولّدة لهذه اللعبة|Kosay Studio\nالقصّة، التصميم، البرمجة، الرسوم والأصوات: Kosay Studio بمساعدة Claude\nالمحرّك: Godot Engine 4 (MIT)\nالخطوط: Cairo و Aref Ruqaa (SIL OFL)\nالموسيقى والمؤثّرات: أصليّة، مولّدة لهذه اللعبة|Kosay Studio\nHistoire, design, code, graphismes et sons : Kosay Studio, avec l'aide de Claude\nMoteur : Godot Engine 4 (MIT)\nPolices : Cairo et Aref Ruqaa (SIL OFL)\nMusique et effets : originaux, générés pour ce jeu|Kosay Studio\nStory, design, code, art and sound: Kosay Studio, with help from Claude\nEngine: Godot Engine 4 (MIT)\nFonts: Cairo and Aref Ruqaa (SIL OFL)\nMusic and effects: original, made for this game
+c1|الحارة|الحارة|Le quartier|The Quarter
+c2|العودة للدار|العودة إلى الدار|Le retour à la maison|Coming Home
+c3|الحلم الأوّل|الحلم الأوّل|Le premier rêve|The First Dream
+c4|الحارة الفارغة|الحارة الفارغة|Le quartier vide|The Empty Quarter
+c5|الذكريات|الذكريات|Les souvenirs|Memories
+c6|الفيقان|الاستيقاظ|Le réveil|Waking Up
+chapter|الفصل|الفصل|Chapitre|Chapter
+e1|النهاية: تو عرفت|النهاية: الآن عرفت|Fin : Maintenant, tu sais|Ending: Now You Know
+e2|النهاية: مازال يستنّى|النهاية: ما زال ينتظر|Fin : Il attend encore|Ending: He Is Still Waiting
+e3|النهاية السرّيّة: سي الطاهر|النهاية السرّيّة: سي الطاهر|Fin secrète : Si Taher|Secret ending: Si Taher
+e_hint2|ما جاوبتش صحيح، وإلّا هربت. اختار الفصل السادس وعاود.|أجبت خطأ أو هربت. اختر الفصل السادس وأعد المحاولة.|Tu t'es trompé, ou tu as fui. Reprends au chapitre 6.|You answered wrong, or you ran. Try again from chapter 6.
+e_hint1|فمّا حكاية أكمل، كان تلقى الأدلّة الكلّ.|هناك حكاية أكمل إن وجدت كلّ الأدلّة.|Il existe une histoire plus complète, si tu trouves tous les indices.|There is a fuller story, if you find all the evidence.
+tut_move|امشي بـ {fwd} {lft} {bck} {rgt} وخزّر بالماوس|تحرّك بـ {fwd} {lft} {bck} {rgt} وانظر بالفأرة|Avance avec {fwd} {lft} {bck} {rgt}, regarde avec la souris|Move with {fwd} {lft} {bck} {rgt}, look with the mouse
+tut_move_t|امشي بالعصا اليسار، وخزّر باليمين|تحرّك بالعصا اليسرى وانظر من اليمين|Marche avec le stick gauche, regarde à droite|Walk with the left stick, look on the right
+tut_use|{use} باش تتفاعل، {run} باش تجري|{use} للتفاعل، {run} للركض|{use} pour interagir, {run} pour courir|{use} to interact, {run} to run
+tut_crouch|{crouch} باش تنحني وتمشي بالشويّة|{crouch} للانحناء والمشي ببطء|{crouch} pour s'accroupir|{crouch} to crouch and move quietly
+tut_torch|{torch} يشعّل المصباح، {bag} يحلّ الحقيبة|{torch} لإشعال المصباح، {bag} لفتح الحقيبة|{torch} pour la lampe, {bag} pour le sac|{torch} for the torch, {bag} for your bag
+o_coal|اشري الفحم من عند عم فرج|اشترِ الفحم من عمّ فرج|Achète du charbon chez oncle Faraj|Buy charcoal from uncle Faraj
+o_zohra|خوذ المفتاح من عند خالتي زهرة، نومرو 9|خذ المفتاح من الخالة زهرة، رقم 9|Récupère la clé chez tante Zohra, n° 9|Get the key from aunt Zohra, number 9
+o_cat|لوّج على القطّ مشموش، واتبع صوتو|ابحث عن القطّ مشموش واتبع صوته|Cherche le chat Mechmech, suis ses miaulements|Find Mechmech the cat. Follow the meowing
+o_cat2|قرّب من القطّ بالشويّة وإنتي منحني|اقترب من القطّ ببطء منحنيًا|Approche le chat doucement, accroupi|Sneak up on the cat, crouching
+o_zohra2|رجّع مشموش لخالتي زهرة|أعد مشموش إلى الخالة زهرة|Ramène Mechmech à tante Zohra|Bring Mechmech back to aunt Zohra
+o_hadi|عدّي على قهوة الهادي في البطحاء|مرّ على مقهى الهادي في الساحة|Passe au café Hédi, sur la place|Stop by Hedi's café on the square
+o_home|روّح للدار، نومرو 23، من السابط|عد إلى الدار، رقم 23، عبر الممرّ المسقوف|Rentre chez toi, n° 23, par le passage couvert|Go home, number 23, through the covered passage
+o_lock|سكّر الباب بالمفتاح|أقفل الباب بالمفتاح|Verrouille la porte|Lock the front door
+o_keys|حطّ المفاتيح على القجر في وسط الدار|ضع المفاتيح على الخزانة في وسط الدار|Pose les clés sur la commode du patio|Put the keys on the dresser in the hall
+o_window|سكّر شباك الصالة|أغلق نافذة الصالون|Ferme la fenêtre du salon|Close the living room window
+o_kanoun|شعّل الكانون في الصالة|أشعل الموقد في الصالون|Allume le brasero du salon|Light the brazier in the living room
+o_food|جيب العظم والطماطم من الثلّاجة|أحضر البيض والطماطم من الثلّاجة|Prends les œufs et les tomates au frigo|Get the eggs and tomatoes from the fridge
+o_prep|قصّ الطماطم على الكنتوار|قطّع الطماطم على المنضدة|Coupe les tomates sur le plan de travail|Chop the tomatoes on the counter
+o_cook|طيّب الشكشوكة على الغاز|اطبخ الشكشوكة على الموقد|Fais cuire la chakchouka|Cook the shakshouka on the stove
+o_eat|اتعشّى على الطاولة|تناول العشاء على الطاولة|Dîne à table|Eat dinner at the table
+o_tv|شعّل التلفزة في الصالة|شغّل التلفاز في الصالون|Allume la télé du salon|Turn on the TV in the living room
+o_knock|شوف شكون يدقّ على الباب|انظر من يطرق الباب|Va voir qui frappe|See who's at the door
+o_keys2|لوّج على المفاتيح|ابحث عن المفاتيح|Cherche les clés|Look for the keys
+o_tap|سكّر السبّالة في بيت البانو|أغلق الصنبور في الحمّام|Ferme le robinet de la salle de bain|Turn off the bathroom tap
+o_look|اخزر من شباك الصالة|انظر من نافذة الصالون|Regarde par la fenêtre du salon|Look out the living room window
+o_lights|طفّي الضوّ في الدار الكلّ|أطفئ كلّ أنوار الدار|Éteins toutes les lumières|Turn off every light in the house
+o_sleep|امشي ارقد|اذهب إلى النوم|Va te coucher|Go to bed
+o_d1|اخرج شوف شنوّة فمّا|اخرج وانظر ماذا هناك|Va voir ce qui se passe|Go and see what's out there
+o_d2|الساعة الكبيرة واقفة. لوّج على الوقت الصحيح|الساعة الكبيرة متوقّفة. ابحث عن الوقت الصحيح|La grande horloge est arrêtée. Trouve la bonne heure|The big clock has stopped. Find the right time
+o_d3|رتّب التصاور كيما صارت الحكاية|رتّب الصور كما حدثت الحكاية|Remets les photos dans l'ordre de l'histoire|Put the pictures in the order it happened
+o_d4|لوّج في الكوجينة|ابحث في المطبخ|Fouille la cuisine|Search the kitchen
+o_d5|حلّ الباب في آخر الكولوار|افتح الباب في آخر الممرّ|Ouvre la porte au bout du couloir|Open the door at the end of the hallway
+o_d6|قرّب من الكرسي|اقترب من الكرسيّ|Approche-toi de la chaise|Go to the chair
+o_h1|لوّج على الخمسة حوايج اللي تبدّلو|ابحث عن الأشياء الخمسة التي تغيّرت|Trouve les cinq choses qui ont changé|Find the five things that changed
+o_h2|امشي للحانوت 17 وحلّ القفل بالرموز|اذهب إلى الدكّان 17 وافتح القفل بالرموز|Va au n° 17 et ouvre la serrure à symboles|Go to number 17 and solve the symbol lock
+o_m0|ادخل للخمسة بيبان|ادخل الأبواب الخمسة|Entre dans les cinq portes|Go through the five doors
+o_m1|لقى كلمة السرّ متاع الخزانة|ابحث عن رمز الخزانة|Trouve le code de l'armoire|Find the locker code
+o_m2|رجّع الضوّ للمسجّلة، ولقى الكاسات|أعد الكهرباء للمسجّلة وابحث عن الشريط|Remets le courant et trouve la cassette|Restore the power and find the tape
+o_m3|لوّج على الطفل المتخبّي|ابحث عن الطفل المختبئ|Trouve l'enfant caché|Find the hiding child
+o_m3b|شوف ماكينة الخياطة|تفقّد آلة الخياطة|Regarde la machine à coudre|Check the sewing machine
+o_m4|كمّل الشاشية بترتيب الصنعة|أكمل الشاشية بترتيب الصنعة|Termine la chéchia dans l'ordre du métier|Finish the chechia, in the order of the craft
+o_m5|دوّر الثلاثة تماثيل حتّى يكمل الظلّ|أدر التماثيل الثلاثة حتّى يكتمل الظلّ|Tourne les trois statuettes pour compléter l'ombre|Turn the three figures until the shadow is whole
+o_exit|ارجع للباب|عد إلى الباب|Retourne à la porte|Go back to the door
+o_w1|ابدا نهارك: شوف الساعة، التلفزة والكوجينة|ابدأ يومك: تفقّد الساعة والتلفاز والمطبخ|Commence ta journée : l'horloge, la télé, la cuisine|Start your day: check the clock, the TV, the kitchen
+o_w2|حلّ الباب|افتح الباب|Ouvre la porte|Open the door
+o_w3|اتبع الضوّ لحانوت 17|اتبع الضوء إلى الدكّان 17|Suis la lueur jusqu'au n° 17|Follow the light to number 17
+o_w4|احكي مع الراجل|تحدّث مع الرجل|Parle à l'homme|Talk to the man
+o_g1|حلّ الشباك!|افتح النافذة!|Ouvre la fenêtre !|Open the window!
+o_g2|وصّل للباب!|صل إلى الباب!|Atteins la porte !|Get to the door!
+p_talk|احكي مع|تحدّث مع|Parler à|Talk to
+p_open|حلّ|افتح|Ouvrir|Open
+p_close|سكّر|أغلق|Fermer|Close
+p_look|اخزر|انظر|Regarder|Look
+p_take|هزّ|خذ|Prendre|Take
+p_read|اقرا|اقرأ|Lire|Read
+p_catch|شدّ القطّ|أمسك القطّ|Attraper le chat|Catch the cat
+p_lock|سكّر بالمفتاح|أقفل|Verrouiller|Lock
+p_put|حطّ|ضع|Poser|Put down
+p_light|شعّل|أشعل|Allumer|Light
+p_cut|قصّ|قطّع|Couper|Chop
+p_cook|طيّب|اطبخ|Cuisiner|Cook
+p_eat|اتعشّى|تناول العشاء|Dîner|Eat
+p_off|طفّي|أطفئ|Éteindre|Turn off
+p_sleep|ارقد|نم|Dormir|Sleep
+p_turn|دوّر|أدر|Tourner|Turn
+p_use|استعمل|استعمل|Utiliser|Use
+p_fix|رجّعها كيما كانت|أعدها كما كانت|Remettre comme avant|Make it right
+p_enter|ادخل|ادخل|Entrer|Enter
+p_locked|مسكّر|مقفل|Verrouillé|Locked
+n_Y|ياسين|ياسين|Yassine|Yassine
+n_M|الراجل|الرجل|L'homme|The man
+n_M2|سي الطاهر|سي الطاهر|Si Taher|Si Taher
+n_H|عم الهادي|عمّ الهادي|Oncle Hédi|Uncle Hedi
+n_Z|خالتي زهرة|الخالة زهرة|Tante Zohra|Aunt Zohra
+n_F|عم فرج|عمّ فرج|Oncle Faraj|Uncle Faraj
+n_K|طفل|طفل|L'enfant|The child
+n_K1|رؤى|رؤى|Roua|Roua
+n_O|أمّي|أمّي|Ma mère|My mother
+n_V|المذيع|المذيع|Le présentateur|News anchor
+n_T|المعلّمة|المعلّمة|La maîtresse|The teacher
+i_coal|فحم|فحم|Charbon|Charcoal
+i_key|مفتاح الدار|مفتاح الدار|Clé de la maison|House key
+i_letter|جواب البلديّة|رسالة البلديّة|Lettre de la mairie|Town hall letter
+i_cat|القطّ مشموش|القطّ مشموش|Le chat Mechmech|Mechmech the cat
+i_eggs|عظم وطماطم|بيض وطماطم|Œufs et tomates|Eggs and tomatoes
+i_dkey|مفتاح الحلم|مفتاح الحلم|Clé du rêve|Dream key
+i_fuse|فيزيبل|فتيل كهربائي|Fusible|Fuse
+i_tape|كاسات الهادي|شريط الهادي|Cassette de Hédi|Hedi's tape
+i_chechia|الشاشية السوداء|الشاشية السوداء|La chéchia noire|The black chechia
+clock_t|دوّر العقارب|أدر العقارب|Tourne les aiguilles|Turn the hands
+code_t|أربعة أرقام: النهار والشهر|أربعة أرقام: اليوم والشهر|Quatre chiffres : jour et mois|Four digits: day and month
+sym_t|القفل متاع حانوت 17|قفل الدكّان 17|La serrure du n° 17|The lock of number 17
+hour|الساعة|الساعة|Heure|Hour
+minute|الدقيقة|الدقيقة|Minute|Minute
+s0|هلال|هلال|Croissant|Crescent
+s1|حوتة|سمكة|Poisson|Fish
+s2|خمسة|كفّ|Main|Hand
+s3|نجمة|نجمة|Étoile|Star
+s4|مفتاح|مفتاح|Clé|Key
+rhyme_t|كتيبة على السبّالة|كتابة على النافورة|Inscription sur la fontaine|Writing on the fountain
+rhyme|الهلال يبدا الليلة،\nوالحوتة قبل الخمسة،\nوالخمسة تحرس النجمة،\nوالمفتاح يوفّي الحكاية.|الهلال يبدأ الليلة،\nوالسمكة قبل الكفّ،\nوالكفّ تحرس النجمة،\nوالمفتاح ينهي الحكاية.|Le croissant ouvre la nuit,\nle poisson passe avant la main,\nla main protège l'étoile,\net la clé finit l'histoire.|The crescent opens the night,\nthe fish goes before the hand,\nthe hand guards the star,\nand the key ends the tale.
+note_t|ورقة على الستار|ورقة على الباب المعدني|Un mot sur le rideau|A note on the shutter
+note|خمسة حوايج تبدّلو في الحومة. اللي يتفكّرها كيما كانت، يخرج. واللي ينسى، يدور.|خمسة أشياء تغيّرت في الحيّ. من يتذكّره كما كان يخرج. ومن ينسَ يدُر.|Cinq choses ont changé dans le quartier. Qui s'en souvient sortira. Qui oublie tournera en rond.|Five things have changed in the quarter. Whoever remembers it as it was gets out. Whoever forgets goes round and round.
+scrawl_t|كتيبة على الحيط|كتابة على الجدار|Des mots sur le mur|Writing on the wall
+scrawl|كان تحبّ توصل، ما تخزرش قدّامك.\nأعطي بظهرك وامشي.|إن أردت الوصول فلا تنظر أمامك.\nأدر ظهرك وامشِ.|Si tu veux arriver, ne regarde pas devant toi.\nTourne le dos et marche.|If you want to get there, don't look ahead.\nTurn your back and walk.
+board_t|السبّورة|السبّورة|Le tableau|The blackboard
+board|التاريخ: 9 فيفري 1999\nإنشاء: ليلة ما ننساهاش\n(الخزانة: النهار والشهر، كلّ واحد بزوز أرقام)|التاريخ: 9 فيفري 1999\nإنشاء: ليلة لا أنساها\n(الخزانة: اليوم والشهر، كلّ منهما برقمين)|Date : 9 février 1999\nRédaction : une nuit inoubliable\n(Armoire : jour et mois, deux chiffres chacun)|Date: 9 February 1999\nEssay: a night I will never forget\n(Locker: day and month, two digits each)
+steps_t|ترتيب الصنعة|ترتيب الصنعة|L'ordre du métier|The order of the craft
+steps|الصوف يتحاك،\nويتلبّد في الماء،\nويتمشّط بالشوك،\nويتصبغ،\nوالقالب يوفّيه.|يُحاك الصوف،\nويُلبَّد في الماء،\nويُمشَّط بالشوك،\nويُصبَغ،\nوالقالب ينهيه.|On tricote la laine,\non la foule dans l'eau,\non la peigne au chardon,\non la teint,\net le moule la finit.|The wool is knitted,\nfelted in water,\ncombed with thistle,\ndyed,\nand the mould finishes it.
+st0|حاكة|حياكة|Tricoter|Knit
+st1|تلبيد|تلبيد|Fouler|Felt
+st2|كرضون|تمشيط|Peigner|Comb
+st3|صباغة|صباغة|Teindre|Dye
+st4|قالب|قالب|Mouler|Mould
+ch_ask17|شكون صاحب الحانوت 17؟|من صاحب الدكّان 17؟|À qui est le n° 17 ?|Who owns number 17?
+ch_bye|بالسلامة عم فرج|مع السلامة عمّ فرج|Au revoir oncle Faraj|Goodbye, uncle Faraj
+ch_tell|احكيلي يا عم الهادي|احكِ لي يا عمّ الهادي|Dis-moi, oncle Hédi|Tell me, uncle Hedi
+ch_leave|كيما تحبّ|كما تشاء|Comme tu veux|As you like
+q1a|الطاهر، الشوّاشي متاع 17|الطاهر، صانع الشاشية في 17|Taher, le chaouachi du n° 17|Taher, the chechia maker from 17
+q1b|الشيطان متاع الحومة|شيطان الحيّ|Le démon du quartier|The demon of the quarter
+q1c|ما نعرفكش|لا أعرفك|Je ne te connais pas|I don't know you
+q2a|أنا، في عمري ثمانية سنين|أنا، في الثامنة من عمري|Moi, à huit ans|Me, eight years old
+q2b|ولدك|ابنك|Ton fils|Your son
+q2c|ما فمّا حتى طفل|لا يوجد طفل|Il n'y a pas d'enfant|There is no child
+q3a|الهادي، وسكت|الهادي، وصمت|Hédi, et il s'est tu|Hedi, and he kept quiet
+q3b|إنتي، كنت مهمل|أنت، كنت مهملًا|Toi, par négligence|You were careless
+q3c|حتى حدّ، قضاء وقدر|لا أحد، قضاء وقدر|Personne, le destin|No one. It was fate
+q4a|الكانون في الصالة، والشباك مسكّر|الموقد في الصالون والنافذة مغلقة|Le brasero du salon, et la fenêtre fermée|The brazier at home, with the window shut
+q4b|هنا، في الدكّان|هنا في الدكّان|Ici, dans la boutique|Here, in the shop
+q4c|في راسي برك|في رأسي فقط|Seulement dans ma tête|Only in my head
+f1|رجّع الشاشية لمولاها|أعد الشاشية إلى صاحبها|Rends-lui la chéchia|Give the chechia back
+f2|اهرب للباب|اهرب إلى الباب|Fuis vers la porte|Run for the door
+f3|رجّعها، واوعدو تقول الحقيقة للحومة|أعدها وعِده بقول الحقيقة للحيّ|Rends-la, et promets de dire la vérité au quartier|Give it back, and promise to tell the quarter the truth
+ev1_t|يافطة محكوكة|لافتة مكشوطة|Enseigne effacée|A scratched sign
+ev1|حانوت 17: «شواشي ......». الاسم محكوك بحديدة، موش بالزمان. واحد حبّ يمحيه.|دكّان 17: «شواشي ......». الاسم مكشوط بأداة، لا بفعل الزمن. أحدهم أراد محوه.|N° 17 : « Chéchias ...... ». Le nom a été gratté à l'outil, pas par le temps. Quelqu'un a voulu l'effacer.|Number 17: "Chechias of ......". The name was scraped off with a tool, not by time. Someone wanted it gone.
+ev2_t|تصويرة القهوة|صورة المقهى|La photo du café|The café photo
+ev2|رجال السوق، 1998. واحد منهم وجهو مقصوص بالمقصّ. لابس شاشية حمراء كيف الكلّ.|رجال السوق، 1998. وجه أحدهم مقصوص. يلبس شاشية حمراء كالجميع.|Les hommes du souk, 1998. Un visage a été découpé. Il porte une chéchia rouge, comme les autres.|The men of the souk, 1998. One face has been cut out. He wears a red chechia like everyone else.
+ev3_t|علبة خياطة أمّي|علبة خياطة أمّي|La boîte à couture|My mother's sewing box
+ev3|خيوط، إبر، وراس كرضون يابس: الشوك اللي يمشّطو بيه الشاشية. أمّي عمرها ما خدمت الشاشية.|خيوط وإبر ورأس شوك يابس يُستعمل لتمشيط الشاشية. أمّي لم تعمل يومًا في الشاشية.|Fils, aiguilles, et un chardon sec, celui qui sert à carder les chéchias. Ma mère n'a jamais fait ce métier.|Thread, needles, and a dry thistle head, the kind used to comb chechias. My mother never made chechias.
+ev4_t|جريدة قديمة|جريدة قديمة|Un vieux journal|An old newspaper
+ev4|10 فيفري 1999: «حريق في سوق الشواشين. وفاة صاحب محلّ، ونجاة طفل». اسم الطفل مشطّب بالحبر.|10 فيفري 1999: «حريق في سوق الشواشين. وفاة صاحب محلّ ونجاة طفل». اسم الطفل مشطوب بالحبر.|10 février 1999 : « Incendie au souk des Chaouachine. Un commerçant mort, un enfant sauvé ». Le nom de l'enfant est raturé.|10 February 1999: "Fire in the chechia souk. Shopkeeper dead, child saved." The child's name is inked out.
+ev5_t|رسمة صغير|رسم طفل|Un dessin d'enfant|A child's drawing
+ev5|راجل طويل، شاشيتو كحلاء، يهزّ في طفل. وراهم أحمر برشة. الإمضاء: ياسين.|رجل طويل بشاشية سوداء يحمل طفلًا. وراءهما أحمر كثير. التوقيع: ياسين.|Un homme grand, chéchia noire, porte un enfant. Derrière eux, beaucoup de rouge. Signé : Yassine.|A tall man in a black chechia carrying a child. A lot of red behind them. Signed: Yassine.
+ev6_t|ساعة جيب|ساعة جيب|Une montre à gousset|A pocket watch
+ev6|واقفة في الثلاثة وثلث. محفور على ظهرها حرف ط. القزاز ذايب.|متوقّفة عند الثالثة والثلث. محفور على ظهرها حرف ط. زجاجها ذائب.|Arrêtée à 3 h 20. Un « T » gravé au dos. Le verre a fondu.|Stopped at 3:20. The letter T engraved on the back. The glass has melted.
+ev7_t|كرني الكريدي|دفتر الديون|Le carnet de dettes|The debt book
+ev7|دفتر قهوة الهادي، فيفري 1999. كلّ ليلة: «سهريّة في مخزن ط.». ليلة 9 الورقة مقطوعة.|دفتر مقهى الهادي، فيفري 1999. كلّ ليلة: «سهرة في مخزن ط.». صفحة ليلة 9 ممزّقة.|Carnet du café Hédi, février 1999. Chaque soir : « veillée dans la réserve de T. ». La page du 9 est arrachée.|Hedi's café ledger, February 1999. Every night: "evening in T.'s storeroom". The page for the 9th is torn out.
+ev8_t|مفتاح مدوّد|مفتاح صدئ|Une clé rouillée|A rusty key
+ev8|مفتاح عليه نومرو 17. الباب تسكّر من البرّة، بعد الحريق، باش حدّ ما يشوف.|مفتاح عليه الرقم 17. أُغلق الباب من الخارج بعد الحريق كي لا يرى أحد.|Une clé marquée 17. La porte a été fermée de l'extérieur, après l'incendie, pour que personne ne voie.|A key marked 17. The door was locked from outside, after the fire, so no one would see.
+ev9_t|ورقة الصانع|رسالة المتدرّب|Le mot de l'apprenti|The apprentice's note
+ev9|«معلّمي الطاهر ما يخلّيش نار شاعلة. عمرو. قلت الكلام هاذا للكلّ، وقالولي اسكت». بلا إمضاء.|«معلّمي الطاهر لا يترك نارًا مشتعلة أبدًا. قلت هذا للجميع فقالوا لي اسكت». بلا توقيع.|« Mon maître Taher ne laissait jamais un feu allumé. Je l'ai dit à tous. On m'a dit de me taire. » Sans signature.|"My master Taher never left a fire burning. Never. I told everyone. They told me to shut up." Unsigned.
+ev10_t|كرّاس الإنشاء|دفتر الإنشاء|Le cahier de rédaction|The essay notebook
+ev10|«راجل كبير حطّ شاشيتو على وجهي وهزّني». خطّي أنا، في عمري 8 سنين. والورقة كانت مقطوعة وملصّقة.|«رجل كبير وضع شاشيته على وجهي وحملني». خطّي أنا في الثامنة. والصفحة ممزّقة ثمّ ملصقة.|« Un homme a mis sa chéchia sur mon visage et m'a porté. » Mon écriture, à huit ans. Page arrachée puis recollée.|"A man put his chechia over my face and carried me." My handwriting, aged eight. The page was torn out, then taped back.
+ev11_t|كاسات الهادي|شريط الهادي|La cassette de Hédi|Hedi's tape
+ev11|الهادي هو اللي نسى الكانون شاعل في المخزن. وقال للناس: الطاهر مهمل.|الهادي هو من نسي الموقد مشتعلًا في المخزن. وقال للناس: الطاهر مهمل.|C'est Hédi qui a oublié le brasero dans la réserve. Et il a accusé Taher.|Hedi was the one who forgot the brazier in the storeroom. And he blamed Taher.
+ev12_t|جواب أمّي|رسالة أمّي|La lettre de ma mère|My mother's letter
+ev12|اسمو الطاهر. خرّجني من النار ومات. وأمّي سكتت خاطرها خافت عليّا.|اسمه الطاهر. أخرجني من النار ومات. وصمتت أمّي خوفًا عليّ.|Il s'appelait Taher. Il m'a sorti du feu et il est mort. Ma mère s'est tue, par peur pour moi.|His name was Taher. He got me out of the fire and died. My mother kept quiet, afraid for me.
+ev13_t|دفتر الشوّاشي|سجلّ صانع الشاشية|Le registre du chaouachi|The chechia maker's ledger
+ev13|الطاهر بن صالح، حانوت 17. ألوان الصباغة: أحمر، أحمر، أحمر. الأسود ما فمّاش.|الطاهر بن صالح، دكّان 17. ألوان الصباغة: أحمر، أحمر، أحمر. لا وجود للأسود.|Taher ben Salah, n° 17. Teintures : rouge, rouge, rouge. Jamais de noir.|Taher ben Salah, shop 17. Dyes: red, red, red. Never black.
+ev14_t|المحضر|المحضر|Le rapport|The report
+ev14|«سبب الحريق: إهمال صاحب المحلّ. الشاهد الوحيد طفل عمرو 8 سنين، لم يُسمع».|«سبب الحريق: إهمال صاحب المحلّ. الشاهد الوحيد طفل عمره 8 سنوات، لم يُسمع».|« Cause : négligence du commerçant. Seul témoin, un enfant de 8 ans, non entendu. »|"Cause: shopkeeper's negligence. Only witness, a child aged 8, was not heard."
+ev15_t|ورقة تحت الباب|ورقة تحت الباب|Un mot sous la porte|A note under the door
+ev15|خطّ الهادي: «يا ياسين، غدوة نحكيلك الكلّ. راني كبرت، والسكات ثقيل».|خطّ الهادي: «يا ياسين، غدًا أحكي لك كلّ شيء. كبرت، والصمت ثقيل».|Écriture de Hédi : « Yassine, demain je te raconte tout. Je suis vieux, et le silence pèse. »|Hedi's handwriting: "Yassine, tomorrow I'll tell you everything. I'm old, and silence is heavy."

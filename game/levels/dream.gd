@@ -29,7 +29,7 @@ func build() -> void:
 		var p := find(c); put(ctr(p.x, p.y), PI / 2 if c == "7" else 0.0); doors.append({id = "d" + c, xf = xf, w = 1.0, h = 2.25, kind = WOOD, tint = Color(.42, .52, .6)})
 	for r in [["bed", 0.0], ["mirror", 7.0]]:
 		region = r[0]; var o: float = r[1]
-		put(ctr(1.4 + o, 2.0)); bed(); mark("bed" + r[0], Vector3(0, .55, -.2)); if o == 0: mark("wake", Vector3(1.25, 0, .3), -PI / 2)
+		put(ctr(1.4 + o, 2.0)); bed(); mark("bed" + r[0], Vector3(0, .55, -.2)); if o == 0: mark("wake", Vector3(1.25, 0, .3), PI / 2)
 		wall(4 + o, 1, 0); dresser(); mirror(Vector3(0, 1.45, .02)); put(ctr(4 + o, 3.2)); rug(2.2, 1.5); wall(2.75 + o, 1, 0); at(Vector3(0, 0, .25), 0, table.bind(.45, .4, .5))
 		put(ctr(3.5 + o, 2.5)); ceil_lamp(3.2, r[0], 1.2 if o == 0 else .5)
 	wall(6, 4, 1); wardrobe_at(); mark("ev5", Vector3(-.95, .9, .04)); wall(6, 2, 1); mark("win_f", Vector3(0, 0, .6), PI)

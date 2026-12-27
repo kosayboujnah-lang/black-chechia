@@ -57,7 +57,7 @@ func build() -> void:
 		"s": {fl = COBBLE, c = 4.6, cl = BEAMS, w = OCHRE, d = .9, dl = STONE, ds = 1.6}}
 	plan()
 	# --- fixed landmarks ---
-	F(14, 28, 2); arch(2.0, 4.2, .5); mark("start", Vector3(0, 0, .9), PI); mat(WOOD, DKBLUE, 1); quad(Vector3(-1, 0, .02), Vector3(2, 0, 0), Vector3(0, 4, 0)); text("باب الحومة", Vector3(0, 4.6, .05), .4, Color(.9, .85, .7))
+	F(14, 28, 2); arch(2.0, 4.2, .5); mark("start", Vector3(0, 0, .9), 0); mat(WOOD, DKBLUE, 1); quad(Vector3(-1, 0, .02), Vector3(2, 0, 0), Vector3(0, 4, 0)); text("باب الحومة", Vector3(0, 4.6, .05), .4, Color(.9, .85, .7))
 	F(15, 15, 0); _shop(day, "حمّاص وعطّار فرج", "goods", "faraj")
 	F(17, 15, 0); _shop(day, "نحاس وفخّار", "copper", "")
 	F(19, 15, 0); _shop(day, "قماش وسفساري", "cloth", "")
