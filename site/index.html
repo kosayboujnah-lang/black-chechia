@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الشاشية السوداء · لعبة رعب تونسيّة</title>
+<meta name="description" content="لعبة رعب نفسيّ بالدارجة التونسيّة، تدور في المدينة العتيقة. العبها في المتصفّح بلا تنزيل.">
+<meta property="og:title" content="الشاشية السوداء">
+<meta property="og:description" content="ليلة وحدة في المدينة العتيقة. لعبة رعب نفسيّ بالدارجة التونسيّة.">
+<meta property="og:image" content="media/og.jpg">
+<meta name="theme-color" content="#120d0b">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <img src="media/shot3.jpg" alt="راجل بشاشية سوداء واقف في آخر زنقة وقت المغرب" width="1280" height="720" fetchpriority="high">
+  <div class="in">
+    <h1>الشاشية السوداء</h1>
+    <p class="lead">ياسين رجع لدار العيلة في المدينة العتيقة باش يبيعها. ليلة وحدة برك باقية. وراجل ما يعرفوش قاللو: رد بالك على روحك الليلة.</p>
+    <p class="go"><a class="b main" href="play/">العب الآن</a><a class="b" href="#video">شوف الفيديو</a></p>
+    <p class="fine">بلا تنزيل وبلا حساب. أوّل مرّة تحمّل قرابة <span id="wsize"></span>.</p>
+  </div>
+</header>
+<main>
+<section class="two">
+  <div>
+    <h2>على اللعبة</h2>
+    <p>تلعبها من عين ياسين، وحدك. تمشي في الحومة، تعمل قضية الدار، تحكي مع الجيران، وتلاحظ شنوّة تبدّل كي ما كنتش تخزر.</p>
+    <p>الرعب فيها نفسيّ وبالشويّة. ما فيهاش دم. والأصوات القويّة، اهتزاز الكاميرا والوميض ينجّمو يتنقّصو من الإعدادات.</p>
+  </div>
+  <ul class="facts">
+    <li><b>6 فصول</b> وثلاثة نهايات، حسب قراراتك والأدلّة اللي تلقاها.</li>
+    <li><b>بالدارجة</b>، مع ترجمة للفصحى، الفرنسيّة والإنجليزيّة.</li>
+    <li><b>شكل ياسين</b> تختارو إنتي: الوجه، الشعر، اللحية واللبسة.</li>
+    <li><b>الحفظ آليّ</b>، وترجع وين وقفت.</li>
+  </ul>
+</section>
+<section id="video">
+  <h2>الفيديو</h2>
+  <video controls preload="none" poster="media/shot1.jpg" width="1280" height="720"><source src="media/teaser.mp4" type="video/mp4"></video>
+  <p class="fine">الكلّ مصوّر من داخل اللعبة.</p>
+</section>
+<section>
+  <h2>تصاور من اللعبة</h2>
+  <div class="shots">
+    <a href="media/shot2.jpg"><img loading="lazy" src="media/shot2.jpg" alt="عم فرج قدّام حانوتو في السوق" width="1280" height="720"></a>
+    <a href="media/shot1.jpg"><img loading="lazy" src="media/shot1.jpg" alt="باب أزرق وشبّاك مضوّي في نهج الشوّاشين" width="1280" height="720"></a>
+    <a href="media/shot4.jpg"><img loading="lazy" src="media/shot4.jpg" alt="صالة دار العيلة في الليل" width="1280" height="720"></a>
+    <a href="media/shot5.jpg"><img loading="lazy" src="media/shot5.jpg" alt="وسط الدار كيما كان في الذكريات" width="1280" height="720"></a>
+    <a href="media/shot6.jpg"><img loading="lazy" src="media/shot6.jpg" alt="الراجل في الحومة الفارغة" width="1280" height="720"></a>
+    <a href="media/shot7.jpg"><img loading="lazy" src="media/shot7.jpg" alt="صفحة تخصيص شكل ياسين" width="1280" height="720"></a>
+  </div>
+</section>
+<section id="get">
+  <h2>وين تلعبها</h2>
+  <div class="get" id="get-list"></div>
+</section>
+<section class="two">
+  <div>
+    <h2>شنوّة يلزمك</h2>
+    <table>
+      <tr><th>المتصفّح</th><td>آخر نسخة من Chrome أو Edge أو Firefox أو Safari، فيه WebGL 2</td></tr>
+      <tr><th>الكمبيوتر</th><td>كرت شاشة مدمج يكفي. تجرّبت على AMD Vega 11</td></tr>
+      <tr><th>الهاتف</th><td>بالعرض. اللعبة تبدا وحدها بالجودة المنخفضة</td></tr>
+      <tr><th>السمّاعات</th><td>موش لازمة، أما تفرق برشة</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2>التحكّم</h2>
+    <table>
+      <tr><th>المشي</th><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> ولا الأسهم</td></tr>
+      <tr><th>الجري</th><td><kbd>Shift</kbd></td></tr>
+      <tr><th>الهبوط</th><td><kbd id="k-crouch"></kbd></td></tr>
+      <tr><th>الحلّ والحديث</th><td><kbd>E</kbd> ولا كليك</td></tr>
+      <tr><th>الضوّ</th><td><kbd>F</kbd></td></tr>
+    </table>
+    <p class="fine">الأزرار الكلّ تتبدّل من الإعدادات. في الهاتف يظهرو على الشاشة.</p>
+  </div>
+</section>
+<section>
+  <h2>التحديثات</h2>
+  <div id="log"></div>
+</section>
+<section>
+  <h2>Kosay Studio</h2>
+  <p>ستوديو تونسيّ مستقلّ يعمل ألعاب، تطبيقات ومواقع. اللعبة هاذي مصنوعة بـGodot Engine، والرسوم، الموسيقى والأصوات فيها أصليّة. <a href="https://kosay-studio.vercel.app">شوف بقيّة المشاريع</a></p>
+</section>
+</main>
+<footer>© 2026 Kosay Studio. الخطوط Cairo وAref Ruqaa برخصة SIL OFL، والمحرّك Godot برخصة MIT.</footer>
+<script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>

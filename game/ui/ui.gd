@@ -39,7 +39,9 @@ func prompt(s: String) -> void:
 	l_prompt.text = s if G.touch or s == "" else "[%s]  %s" % [OS.get_keycode_string(G.set.keys.use), s]; dot.modulate = GOLD if s != "" else Color.WHITE; dot.scale = Vector2.ONE * (1.6 if s != "" else 1.0)
 func pulse() -> void: pass
 func objective(k: String) -> void:
-	obj_key = k; if k == "": obj_box.modulate.a = 0; return
+	obj_key = k; if k == "": 
+		if _ot: _ot.kill()
+		obj_box.modulate.a = 0; return
 	l_obj.text = G.t(k); show_obj(); if not G.quick: Snd.play("paper", -16)
 var _ot: Tween
 func show_obj() -> void:
@@ -226,6 +228,8 @@ func settings(back: Callable) -> void:
 	btn(G.t("back"), back, v, true)
 var _rb: Callable
 func _input(e: InputEvent) -> void:
+	if e is InputEventScreenTouch and e.pressed and not G.touch: G.touch = true; _refresh(); mouse(modal) # iPads and touch laptops do not announce themselves
+	elif e is InputEventKey and e.pressed and G.touch and not OS.has_feature("mobile"): G.touch = false; _refresh(); mouse(modal)
 	if rebinding != "" and e is InputEventKey and e.pressed: G.set.keys[rebinding] = e.physical_keycode if e.physical_keycode else e.keycode; rebinding = ""; get_viewport().set_input_as_handled(); _rb.call(); return
 	if sub_box.visible and not modal and (G.is_key(e, "use") or (not G.touch and e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) or (e is InputEventScreenTouch and e.pressed and e.position.y > get_viewport().get_visible_rect().size.y * .72)): _skip = true
 	if G.touch and hud.visible and not modal: _touch(e)

@@ -32,7 +32,8 @@ func navmap(a: Array) -> void:
 ## film <chapter> <step> <seconds between stills> [ending]: plays with the interface, saves numbered stills to docs/film
 func film(a: Array) -> void:
 	var M := get_parent(); G.bot = true; G.film = true; G.set.quality = 1; G.bot_ending = int(a[3]) if a.size() > 3 else 3; G.new_game(); if a[0] == "6": G.save.ev = range(1, 15)
-	G.save.chapter = int(a[0]); G.apply(); Engine.max_fps = 0; M.start(int(a[0]), int(a[1])); var n := 0; var t0 := Time.get_ticks_msec(); var dir := ProjectSettings.globalize_path("res://").path_join("../docs/film/")
+	G.save.chapter = int(a[0]); if a.size() > 4: G.set_meta("skip_escape", true)
+	G.flag("ending", G.bot_ending) if a[0] + a[1] == "64" else null; G.apply(); Engine.max_fps = 0; M.start(int(a[0]), int(a[1])); var n := 0; var t0 := Time.get_ticks_msec(); var dir := ProjectSettings.globalize_path("res://").path_join("../docs/film/")
 	while Time.get_ticks_msec() - t0 < 55000 and G.save.chapter == int(a[0]) and not G.has_meta("ended"):
 		await get_tree().create_timer(float(a[2]), true, false, true).timeout; get_viewport().get_texture().get_image().save_jpg(dir + "%s%s_%03d.jpg" % [a[0], a[1], n], .8); print("%03d s%d %s" % [n, G.save.step, UI.l_sub.text if UI.sub_box.visible else ""]); n += 1
 ## renders stills: each entry is "level mood mark[:yaw°:pitch°[:back]] [actors kind@mark,...]"
@@ -167,3 +168,37 @@ func _click(t: String) -> void:
 			for d in [true, false]: var e := InputEventMouseButton.new(); e.button_index = MOUSE_BUTTON_LEFT; e.pressed = d; e.position = p; e.global_position = p; Input.parse_input_event(e); await get_tree().process_frame; await get_tree().process_frame
 			await get_tree().create_timer(.4).timeout; return
 	print("NO BUTTON ", t)
+## teaser video from the real game: godot --write-movie out.avi --fixed-fps 30 -- --test trailer (tools/trailer.sh)
+func trailer(_a: Array) -> void:
+	var M := get_parent(); G.set.quality = 2; G.apply(); Engine.max_fps = 0; UI.hud.visible = false; var card := UI._label("", 40, UI.CREAM); card.set_anchors_preset(Control.PRESET_FULL_RECT); card.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; card.vertical_alignment = VERTICAL_ALIGNMENT_CENTER; card.add_theme_font_override("font", UI.f_t); UI.root.add_child(card)
+	Snd.music("menu", -6, .5); Snd.amb("wind", -22)
+	for line in FileAccess.get_file_as_string("res://tests/trailer.txt").split("\n"):
+		var f := line.strip_edges().split(" ", false); if f.size() < 5 or f[0].begins_with("#"): continue
+		var T := float(f[0]); var t := 0.0
+		if f[1] == "-":
+			UI.fader.color.a = 1; card.text = " ".join(f.slice(6)); card.visible = true
+			while t < T: card.modulate.a = clampf(minf(t, T - t) * 2.2, 0, 1); await get_tree().process_frame; t += get_process_delta_time()
+			card.visible = false; continue
+		UI.fader.color.a = 1; var L: Level = M.set_level(f[1]); L.mood(Moods.M[f[2]]); var p := f[3].split(":"); var x := L.at(p[0]); var pl := Player.new(); M.add_child(pl); pl.place(x); pl.active = false; pl.cam.current = true; pl.set_physics_process(false); pl.set_process(false)
+		if is_instance_valid(pl.body): pl.body.visible = false
+		await get_tree().physics_frame; await get_tree().physics_frame
+		if p[1].begins_with("auto"):
+			var used := []; var by := 0.0
+			for rank in (2 if p[1] == "auto2" else 1):
+				var bl := 0.0
+				for i in 48:
+					var y := TAU * i / 48; if used.any(func(u): return absf(angle_difference(u, y)) < 1.2): continue
+					var o := pl.global_position + Vector3.UP * 1.5; var hit := pl.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(o, o + Vector3(-sin(y), 0, -cos(y)) * 40, 1)); var l: float = 40.0 if hit.is_empty() else o.distance_to(hit.position)
+					if l > bl: bl = l; by = y
+				used.append(by)
+			pl.yaw = by
+		else: pl.yaw += deg_to_rad(float(p[1]))
+		var fw := pl.facing()
+		for k in range(7, f.size()):
+			var q := f[k].split("@"); var w := q[1].split("+"); var at := Transform3D(Basis(Vector3.UP, pl.yaw), pl.global_position + fw * float(w[1])); if w.size() > 2: at.origin += at.basis.x * float(w[2])
+			var h := Human.make(L, q[0], at); h.watch = pl.cam
+		for i in 6: pl._cam(0); await get_tree().process_frame
+		while t < T: UI.fader.color.a = 1 - clampf(minf(t, T - t) * 2.2, 0, 1); var d := get_process_delta_time(); pl.global_position += fw * float(f[4]) * d; pl.yaw += deg_to_rad(float(f[5])) * d; pl._cam(0); await get_tree().process_frame; t += d
+		UI.fader.color.a = 1; pl.queue_free()
+	Snd.play("knock_hard", 2); card.add_theme_font_size_override("font_size", 110); card.text = "الشاشية السوداء"; card.visible = true; var e := 0.0
+	while e < 4.5: card.modulate.a = clampf(minf(e * 1.2, (4.5 - e) * 1.5), 0, 1); await get_tree().process_frame; e += get_process_delta_time()

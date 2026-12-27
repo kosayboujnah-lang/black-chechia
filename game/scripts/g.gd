@@ -8,7 +8,7 @@ const LANGS := ["tn", "ar", "fr", "en"]
 const LANG_NAMES := ["دارجة تونسية", "العربية الفصحى", "Français", "English"]
 const EVIDENCE := 15
 const CORE := [10, 11, 12, 13, 14]
-const DEF_KEYS := {"fwd": KEY_W, "bck": KEY_S, "lft": KEY_A, "rgt": KEY_D, "run": KEY_SHIFT, "crouch": KEY_CTRL, "use": KEY_E, "torch": KEY_F, "bag": KEY_TAB, "pause": KEY_ESCAPE}
+const DEF_KEYS := {"fwd": KEY_W, "bck": KEY_S, "lft": KEY_A, "rgt": KEY_D, "run": KEY_SHIFT, "crouch": KEY_C, "use": KEY_E, "torch": KEY_F, "bag": KEY_TAB, "pause": KEY_ESCAPE}
 var set := {"quality": 1, "scale": 1.0, "fps": 60, "sens": 1.0, "music": .7, "sfx": .9, "lang": 0, "subs": 1, "scares": false, "shake": true, "flash": false, "keys": DEF_KEYS.duplicate(), "look": {}, "v": 1}
 var save := {"chapter": 1, "step": 0, "max": 1, "ev": [], "items": [], "flags": {}, "endings": [], "started": false}
 var ui_t := {}; var lines := {}
@@ -27,7 +27,8 @@ func _ready() -> void:
 	for l in _rows("res://data/lines.txt"): lines[l[0]] = {who = l[1], t = l.slice(2)}
 	touch = DisplayServer.is_touchscreen_available() and (OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios"))
 	if touch: set.quality = 0
-	_load(); apply()
+	_load(); if OS.has_feature("web") and int(set.keys.crouch) == KEY_CTRL: set.keys.crouch = KEY_C # Ctrl+W closes the browser tab
+	apply()
 
 func _rows(p: String) -> Array:
 	var r := []

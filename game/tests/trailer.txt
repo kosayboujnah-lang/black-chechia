@@ -1,0 +1,14 @@
+# seconds level mood mark:yaw|auto|auto2:pitch push(m/s) drift(deg/s) card|- actors...
+4.2 hara_day dusk start:0:0 .35 0 - 
+3.0 - - - 0 0 ياسين رجع لدار العيلة، باش يبيعها.
+3.6 hara_day dusk w4:auto:0 .3 2 - faraj@front+2.0+-.5 roua@front+2.6+.5
+3.6 house home front_in:0:0 .3 0 -
+2.8 - - - 0 0 ليلة وحدة برك باقية.
+4.4 hara_day dusk w1:auto:0 .28 0 - man@front+3.6
+3.2 - - - 0 0 «رد بالك على روحك الليلة.»
+3.4 house home tv_f:auto:0 .22 3 -
+3.4 oldhouse olddays hall:auto:0 .3 0 -
+3.4 hub hub hub:0:0 .2 5 -
+2.8 - - - 0 0 موش كل مرة ترقد فيها، معناها باش تفيق.
+4.4 hara_night empty w1:auto:0 .3 0 - man@front+3.4
+2.2 hara_night empty w1:auto:0 .3 0 -
