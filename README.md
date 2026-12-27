@@ -13,6 +13,8 @@ A first-person psychological horror mystery set in the medina of Tunis. Tunisian
 افتح `game/project.godot` في Godot 4.8، ثمّ شغّل المشروع.
 
 ## البناء
+`KEYDIR=<مجلّد المفتاح> tools/android.sh` ينتج APK موقّعًا (JDK 17 وAndroid SDK مضبوطان في إعدادات محرّر Godot).
+
 `tools/build.sh` ينتج `export/web` و`export/windows/BlackChechia-Windows.zip`، ثمّ `python tools/site.py` يجهّز `site/`.
 
 ## التحكّم
