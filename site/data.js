@@ -11,7 +11,10 @@ const GAME = {
   },
   {
    "name": "Windows",
-   "text": "النسخة حاضرة وما تنشرتش بعد. في الأثناء العبها في المتصفّح."
+   "text": "Windows 10 و11، 60 MB. فكّ الضغط وشغّل BlackChechia.exe. الملفّ بلا توقيع رقميّ، فـSmart App Control يمنعو إذا كان شاعل.",
+   "url": "https://github.com/kosayboujnah-lang/black-chechia/releases/download/v1.0.0/BlackChechia-Windows.zip",
+   "button": "نزّل نسخة Windows",
+   "sha": "38daa41cc264a5576975c02aca7019d42bb353ae3ab9425ea10d5e082f29c33a"
   },
   {
    "name": "Android",
