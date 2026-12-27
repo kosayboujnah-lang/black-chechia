@@ -1,0 +1,163 @@
+# id|speaker|tn|ar|fr|en
+i1|Y|بعد سنين الغربة، رجعت للحومة. نهارين وأنا نلمّ في دبش أمّي، الله يرحمها.|بعد سنوات الغربة عدت إلى الحيّ. منذ يومين وأنا أجمع أغراض أمّي رحمها الله.|Après des années au loin, je suis revenu au quartier. Deux jours que je range les affaires de ma mère.|After years away, I came back to the old quarter. Two days now, packing up my late mother's things.
+i2|Y|غدوة نبيع الدار ونروّح لحياتي. ليلة أخرى برك.|غدًا أبيع الدار وأعود إلى حياتي. ليلة أخرى فقط.|Demain je vends la maison et je retourne à ma vie. Encore une nuit, c'est tout.|Tomorrow I sell the house and go back to my life. Just one more night.
+101|Y|الدنيا باش تظلام، والبرد دخل في العظم. نشري شويّة فحم ونروّح.|سيحلّ الظلام والبرد تغلغل في العظم. أشتري بعض الفحم وأعود.|La nuit tombe et le froid me glace. J'achète un peu de charbon et je rentre.|It's getting dark and the cold is in my bones. I'll buy some charcoal and head home.
+102|F|أهلا يا ياسين! مرحبا بيك في حومتك. شنوّة ناقصك؟|أهلًا يا ياسين! مرحبًا بك في حيّك. ماذا ينقصك؟|Salut Yassine ! Bienvenue chez toi. Qu'est-ce qu'il te faut ?|Yassine! Welcome back to your quarter. What do you need?
+103|Y|عسلامة عم فرج. نحبّ شويّة فحم، الدار باردة برشة.|مرحبًا عمّ فرج. أريد بعض الفحم، الدار باردة جدًّا.|Bonsoir oncle Faraj. Un peu de charbon, la maison est glaciale.|Hello, uncle Faraj. Some charcoal, please. The house is freezing.
+104|F|هاو الفحم. أما رد بالك، الكانون ما يرقدش معاك في بيت مسكّرة. حلّ الشباك شويّة.|هذا الفحم. لكن احذر، لا تنم والموقد مشتعل في غرفة مغلقة. افتح النافذة قليلًا.|Voilà. Mais attention, on ne dort pas avec un brasero dans une pièce fermée. Ouvre un peu la fenêtre.|Here. But careful: never sleep beside a brazier in a closed room. Keep the window open a little.
+105|Y|باهي، باهي. نعرف.|حسنًا، حسنًا. أعرف.|Oui, oui. Je sais.|Alright, alright. I know.
+106|F|الكلّ يقولو نعرف.|الجميع يقول «أعرف».|Tout le monde dit « je sais ».|Everybody says "I know".
+107|Y|شكون صاحب الحانوت المسكّر، نومرو سبعطاش؟|من صاحب الدكّان المغلق رقم سبعة عشر؟|À qui est la boutique fermée, le numéro 17 ?|Who owns the closed shop, number seventeen?
+108|F|سبعطاش؟ ما نعرفش. ملّي جيت وهو مسكّر، والناس ما تحبّش تحكي عليه.|سبعة عشر؟ لا أعرف. منذ جئت وهو مغلق، والناس لا تحبّ الحديث عنه.|Le 17 ? Aucune idée. Il a toujours été fermé, et les gens n'aiment pas en parler.|Seventeen? No idea. It's been shut since I came, and people don't like to talk about it.
+109|Y|المفتاح عند خالتي زهرة. بابها أزرق، نومرو تسعة.|المفتاح عند الخالة زهرة. بابها أزرق ورقمه تسعة.|La clé est chez tante Zohra. Porte bleue, numéro 9.|Aunt Zohra has the key. Blue door, number nine.
+110|Z|ياسين وليدي! كبرت وطلعت راجل. الله يرحم أمّك.|ياسين يا بنيّ! كبرت وصرت رجلًا. رحم الله أمّك.|Yassine mon petit ! Te voilà un homme. Paix à l'âme de ta mère.|Yassine, my boy! You've grown into a man. God rest your mother.
+111|Z|المفتاح عندي، أما مشموش هرب وما حبّش يرجع. لقّاهولي، يعيّش وليدي.|المفتاح عندي، لكنّ القطّ مشموش هرب ولا يريد العودة. ابحث لي عنه يا بنيّ.|J'ai ta clé, mais mon chat Mechmech s'est sauvé. Retrouve-le-moi, mon petit.|I have your key, but my cat Mechmech ran off and won't come home. Find him for me, dear.
+112|Y|وين يمشي عادة؟|أين يذهب عادة؟|Où va-t-il d'habitude ?|Where does he usually go?
+113|Z|اتبع صوتو. وكي تلقاه، قرّب بالشويّة ووطّي روحك، راهو يخاف.|اتبع صوته. وعندما تجده اقترب ببطء منحنيًا، فهو يخاف.|Suis ses miaulements. Et approche doucement, accroupi : il est peureux.|Follow his meowing. And when you find him, crouch and go slowly. He scares easily.
+114|Y|مشموش! وقّف، وين ماشي؟|مشموش! توقّف، إلى أين؟|Mechmech ! Attends, où tu vas ?|Mechmech! Wait, where are you going?
+115|Y|شدّيتك يا هارب.|أمسكتك أيّها الهارب.|Je te tiens, petit fugueur.|Got you, little runaway.
+116|Z|يعطيك الصحّة! هاو المفتاح. وسكّر الباب مليح الليلة.|سلمت يداك! هذا المفتاح. وأغلق الباب جيّدًا الليلة.|Merci mon grand ! Voilà la clé. Et ferme bien la porte cette nuit.|Bless you! Here's the key. And lock that door well tonight.
+117|Y|علاش الليلة بالذات؟|لماذا الليلة بالذات؟|Pourquoi cette nuit ?|Why tonight?
+118|Z|البرد يا وليدي. والبرد في الدار هاذيكا قديم. عدّي على الهادي القهواجي، عندو جواب ليك.|البرد يا بنيّ. والبرد في تلك الدار قديم. مرّ على الهادي صاحب المقهى، عنده رسالة لك.|Le froid, mon petit. Et dans cette maison, le froid est ancien. Passe voir Hédi au café, il a une lettre pour toi.|The cold, dear. And in that house the cold is an old one. Stop by Hedi's café, he has a letter for you.
+119|K|عمّو! شفت الراجل اللي يمشي وحدو؟ لابس شاشية سوداء، ويخزر لدارك.|عمّو! هل رأيت الرجل الذي يمشي وحده؟ يلبس شاشية سوداء وينظر إلى دارك.|Monsieur ! T'as vu l'homme qui marche tout seul ? Il a une chéchia noire et il regarde ta maison.|Mister! Did you see the man who walks alone? He wears a black chechia and stares at your house.
+120|H|يا ولد منّانة! إيجا اقعد، اشرب تاي.|يا ابن منّانة! تعال اجلس واشرب شايًا.|Le fils de Mannana ! Viens, assieds-toi, prends un thé.|Mannana's boy! Come sit down, have some tea.
+121|Y|يعيّشك عم الهادي، مزروب. قالولي عندك جواب ليّا.|شكرًا عمّ الهادي، أنا مستعجل. قالوا إنّ عندك رسالة لي.|Merci oncle Hédi, je suis pressé. On m'a dit que tu avais une lettre.|Thanks, uncle Hedi, I'm in a hurry. They said you have a letter for me.
+122|H|إيه، من البلديّة. زيد، أمّك ما حكاتلك على حتى شي قبل ما تموت؟|نعم، من البلديّة. وأمّك، ألم تحكِ لك شيئًا قبل وفاتها؟|Oui, de la mairie. Et... ta mère ne t'a rien raconté avant de partir ?|Yes, from the town hall. And your mother... she told you nothing before she passed?
+123|Y|على شنوّة؟|عن ماذا؟|Raconté quoi ?|About what?
+124|H|لا، شي. كلام قديم.|لا شيء. كلام قديم.|Rien. De vieilles histoires.|Nothing. Old talk.
+125|Y|احكيلي يا عم الهادي.|احكِ لي يا عمّ الهادي.|Dis-moi, oncle Hédi.|Tell me, uncle Hedi.
+126|H|مرّة أخرى يا وليدي. مرّة أخرى.|مرّة أخرى يا بنيّ. مرّة أخرى.|Une autre fois, mon petit. Une autre fois.|Some other time, son. Some other time.
+127|M|عسلامة، لباس؟|مرحبًا، كيف حالك؟|Bonsoir, ça va ?|Good evening. How are you?
+128|Y|الحمد لله، وإنتي؟|الحمد لله، وأنت؟|Ça va, Dieu merci. Et toi ?|Fine, thank God. And you?
+129|M|الحمد لله... رد بالك على روحك الليلة.|الحمد لله... انتبه لنفسك الليلة.|Dieu merci... Fais attention à toi cette nuit.|Thank God... Take care of yourself tonight.
+130|Y|علاش؟|لماذا؟|Pourquoi ?|Why?
+131|M|تو تعرف.|ستعرف.|Tu sauras.|You'll know soon enough.
+132|Y|وجهو نعرفو، وما نعرفوش.|وجهه أعرفه ولا أعرفه.|Ce visage... je le connais, et je ne le connais pas.|That face. I know it, and I don't.
+133|Y|عم الهادي، شكون الراجل بالشاشية السوداء؟|عمّ الهادي، من الرجل ذو الشاشية السوداء؟|Oncle Hédi, qui est l'homme à la chéchia noire ?|Uncle Hedi, who's the man with the black chechia?
+134|H|سوداء؟ ما ريت حتى حدّ. الشاشية متاعنا حمراء يا وليدي. ديما حمراء.|سوداء؟ لم أرَ أحدًا. شاشيتنا حمراء يا بنيّ. دائمًا حمراء.|Noire ? Je n'ai vu personne. Chez nous la chéchia est rouge, mon petit. Toujours rouge.|Black? I saw no one. Our chechia is red, son. Always red.
+201|Y|دار العيلة. نفس الريحة، ونفس السكات.|دار العائلة. الرائحة نفسها، والصمت نفسه.|La maison familiale. La même odeur, le même silence.|The family house. Same smell. Same silence.
+202|Y|البرد داخل من الشباك. نسكّرو ونشعّل الكانون.|البرد يدخل من النافذة. أغلقها وأشعل الموقد.|Le froid entre par la fenêtre. Je la ferme et j'allume le brasero.|The cold is coming through the window. I'll shut it and light the brazier.
+203|Y|توّا تدفى الدار. قال عم فرج نحلّ الشباك، أما البرد يقتل.|الآن تدفأ الدار. قال عمّ فرج أن أفتح النافذة، لكنّ البرد قاتل.|Ça va chauffer. Faraj a dit d'ouvrir la fenêtre, mais ce froid est mortel.|It'll warm up now. Faraj said to open the window, but this cold is murder.
+204|Y|شكشوكة، كيما كانت تعمل أمّي.|شكشوكة كما كانت تعدّها أمّي.|Une chakchouka, comme celle de ma mère.|Shakshouka, the way my mother made it.
+205|Y|بنينة. أما وحدي على الطاولة.|لذيذة. لكنّني وحدي إلى الطاولة.|C'est bon. Mais seul à table.|It's good. But I'm alone at the table.
+206|V|نشرة الأخبار. موجة برد استثنائيّة تضرب شمال البلاد هذه الليلة.|نشرة الأخبار. موجة برد استثنائيّة تضرب شمال البلاد هذه الليلة.|Les informations. Une vague de froid exceptionnelle frappe le nord du pays cette nuit.|The news. An exceptional cold wave hits the north of the country tonight.
+207|V|وتذكّر الحماية المدنيّة بخطر التدفئة بالفحم في الغرف المغلقة. فالغاز لا لون له ولا رائحة.|وتذكّر الحماية المدنيّة بخطر التدفئة بالفحم في الغرف المغلقة. فالغاز لا لون له ولا رائحة.|La protection civile rappelle le danger du charbon dans les pièces fermées. Ce gaz n'a ni couleur ni odeur.|Civil protection warns against burning charcoal in closed rooms. The gas has no colour and no smell.
+208|V|وفي مثل هذه الليلة، قبل سبعة وعشرين عامًا، شبّ حريق في...|وفي مثل هذه الليلة، قبل سبعة وعشرين عامًا، شبّ حريق في...|Et cette même nuit, il y a vingt-sept ans, un incendie dans le...|And on this very night, twenty-seven years ago, a fire broke out in...
+209|Y|التلفزة هاذي أكبر منّي.|هذا التلفاز أكبر منّي سنًّا.|Cette télé est plus vieille que moi.|This TV is older than I am.
+210|Y|شكون يدقّ في الوقت هاذا؟|من يطرق في هذا الوقت؟|Qui frappe à cette heure ?|Who's knocking at this hour?
+211|Y|حتى حدّ. والحومة ساكتة برشة.|لا أحد. والحيّ صامت جدًّا.|Personne. Et le quartier est bien trop calme.|No one. And the street is far too quiet.
+212|Y|المفاتيح؟ حطّيتهم هنا. متأكّد.|المفاتيح؟ وضعتها هنا. أنا متأكّد.|Les clés ? Je les avais posées ici. J'en suis sûr.|The keys? I put them right here. I'm sure of it.
+213|Y|على الكرسي في بيت النوم؟ أنا ما دخلتش لهنا.|على الكرسيّ في غرفة النوم؟ لم أدخل إلى هنا.|Sur la chaise de la chambre ? Je n'y suis pas entré.|On the bedroom chair? I haven't even been in here.
+214|Y|صوت ماء... من بيت البانو.|صوت ماء... من الحمّام.|De l'eau qui coule... dans la salle de bain.|Running water... from the bathroom.
+215|Y|حاجة تتحرّك البرّة. من الشباك.|شيء يتحرّك في الخارج. من النافذة.|Quelque chose bouge dehors. Par la fenêtre.|Something moved outside. The window.
+216|Y|هو. الراجل متاع العشيّة. واقف ويخزرلي.|هو. رجل المساء. واقف ينظر إليّ.|C'est lui. L'homme de tout à l'heure. Il me regarde.|It's him. The man from this evening. Standing there, watching me.
+217|Y|راسي يوجع. تعبت برك. نطفّي الضوّ ونرقد.|رأسي يؤلمني. أنا متعب فقط. أطفئ الأنوار وأنام.|J'ai mal à la tête. C'est la fatigue. J'éteins tout et je dors.|My head hurts. I'm just tired. Lights off, then sleep.
+218|Y|غدوة يوفى الكلّ.|غدًا ينتهي كلّ شيء.|Demain, tout sera fini.|Tomorrow it'll all be over.
+301|Y|صبح؟ لا، مازال الليل.|هل طلع الصبح؟ لا، ما زال الليل.|C'est le matin ? Non, encore la nuit.|Morning? No. Still night.
+302|Y|وين باب الكوجينة؟ كان هنا. وباب الصالة زادة.|أين باب المطبخ؟ كان هنا. وباب الصالون أيضًا.|Où est la porte de la cuisine ? Elle était là. Et celle du salon aussi.|Where's the kitchen door? It was right here. And the living room door.
+303|Y|الساعة واقفة. أما العقارب يدورو باليد.|الساعة متوقّفة. لكنّ العقارب تدور باليد.|L'horloge est arrêtée. Mais on peut tourner les aiguilles.|The clock has stopped. But the hands can be turned.
+304|Y|هاذيكا بيتي. وشكون راقد في فرشي؟|تلك غرفتي. ومن النائم في سريري؟|C'est ma chambre. Et qui dort dans mon lit ?|That's my room. And who's asleep in my bed?
+305|Y|ثلاثة وثلث. علاش نعرف الوقت هاذا؟|الثالثة والثلث. لماذا أعرف هذا الوقت؟|Trois heures vingt. Pourquoi cette heure m'est familière ?|Three twenty. Why do I know that hour?
+306|Y|باب الصالة رجع.|عاد باب الصالون.|La porte du salon est revenue.|The living room door is back.
+307|Y|أربعة تصاور. كلّ وحدة تحبّ بلاصتها في الحكاية.|أربع صور. كلّ واحدة تريد مكانها في الحكاية.|Quatre photos. Chacune cherche sa place dans l'histoire.|Four pictures. Each one wants its place in the story.
+308|Y|رضيع في لفّة، وأمّي تضحك. ألف وتسعمية وواحد وتسعين.|رضيع في لفافة وأمّي تضحك. ألف وتسعمئة وواحد وتسعون.|Un nouveau-né, et ma mère qui rit. 1991.|A newborn, and my mother laughing. Nineteen ninety-one.
+309|Y|أنا بالكرطابلة، أوّل نهار مكتب.|أنا بمحفظتي، أوّل يوم مدرسة.|Moi et mon cartable, premier jour d'école.|Me with my satchel, first day of school.
+310|Y|تصويرة محروقة. يد كبيرة شادّة في يد صغيرة.|صورة محترقة. يد كبيرة تمسك يدًا صغيرة.|Une photo brûlée. Une grande main tient une petite.|A burnt picture. A big hand holding a small one.
+311|Y|أنا في المطار، كبير. وأمّي ما تخزرش للمصوّر.|أنا في المطار، كبيرًا. وأمّي لا تنظر إلى المصوّر.|Moi à l'aéroport, adulte. Ma mère ne regarde pas l'objectif.|Me at the airport, grown up. My mother won't look at the camera.
+312|Y|لا، ما صارش هكّا.|لا، لم يحدث الأمر هكذا.|Non, ça ne s'est pas passé comme ça.|No. That's not how it happened.
+313|Y|الكراسي هاذم يتحرّكو كي ما نخزرلهمش.|هذه الكراسي تتحرّك عندما لا أنظر إليها.|Ces chaises bougent quand je ne les regarde pas.|These chairs move when I'm not looking.
+314|M|اللي تخزرلو يقعد. واللي تنساه يتحرّك.|ما تنظر إليه يبقى. وما تنساه يتحرّك.|Ce que tu regardes reste. Ce que tu oublies bouge.|What you watch stays put. What you forget starts to move.
+315|Y|مفتاح. ما كانش هنا قبل ما ندور.|مفتاح. لم يكن هنا قبل أن ألتفت.|Une clé. Elle n'y était pas avant que je me retourne.|A key. It wasn't here before I turned around.
+316|Y|الكولوار ما يوفاش.|الممرّ لا ينتهي.|Ce couloir n'en finit pas.|This hallway never ends.
+317|M|موش كلّ ثنيّة تتعدّى بالوجه.|ليس كلّ طريق يُعبر بالوجه.|Tous les chemins ne se prennent pas de face.|Not every road is walked facing forward.
+318|M|موش كل مرة ترقد فيها، معناها باش تفيق.|ليس كلّ مرّة تنام فيها يعني أنّك ستستيقظ.|Chaque fois que tu t'endors ne veut pas dire que tu vas te réveiller.|Not every time you fall asleep means you're going to wake up.
+401|Y|الحومة. أما وين الناس الكلّ؟|الحيّ. لكن أين الناس جميعًا؟|Le quartier. Mais où sont les gens ?|The quarter. But where is everyone?
+402|Y|هاذا موش ضباب. ريحتو دخان.|هذا ليس ضبابًا. رائحته دخان.|Ce n'est pas du brouillard. Ça sent la fumée.|This isn't fog. It smells of smoke.
+403|Y|خمسة حوايج تبدّلو في الحومة. لازم نتفكّرها كيما كانت.|خمسة أشياء تغيّرت في الحيّ. عليّ أن أتذكّره كما كان.|Cinq choses ont changé dans le quartier. Je dois me souvenir comment il était.|Five things have changed around here. I have to remember it the way it was.
+404|Y|نفس الثنيّة. رجعت لنفس البلاصة.|الطريق نفسه. عدت إلى المكان نفسه.|La même rue. Je suis revenu au même endroit.|Same street. I'm back where I was.
+405|M|تلوّج على الثنيّة، وإلّا على روحك؟|هل تبحث عن الطريق أم عن نفسك؟|Tu cherches la route, ou toi-même ?|Are you looking for the way out, or for yourself?
+406|Y|قهوة الهادي. هكّا كان اسمها.|مقهى الهادي. هكذا كان اسمه.|Le café Hédi. C'était ça, son nom.|Hedi's café. That was its name.
+407|H|قلنالهم الغلطة متاعو هو. وسكتنا الكلّ.|قلنا لهم إنّ الخطأ خطؤه. وسكتنا جميعًا.|On leur a dit que c'était sa faute à lui. Et on s'est tous tus.|We told them it was his fault. Then we all kept quiet.
+408|Y|باب خالتي زهرة أزرق. موش أحمر.|باب الخالة زهرة أزرق وليس أحمر.|La porte de tante Zohra est bleue. Pas rouge.|Aunt Zohra's door is blue. Not red.
+409|Z|سمعت طفل يصيّح في الليل. وسكّرت بابي.|سمعت طفلًا يصرخ في الليل. وأغلقت بابي.|J'ai entendu un enfant crier dans la nuit. Et j'ai fermé ma porte.|I heard a child screaming that night. And I closed my door.
+410|Y|الساعة تمشي بالمقلوب. كانت واقفة في الستّة.|الساعة تسير بالعكس. كانت تشير إلى السادسة.|L'horloge tourne à l'envers. Elle marquait six heures.|The clock's running backwards. It said six o'clock.
+411|M|الوقت ما يرجعش. إنتي اللي ترجعلو.|الوقت لا يعود. أنت من يعود إليه.|Le temps ne revient pas. C'est toi qui reviens vers lui.|Time doesn't come back. You're the one who goes back to it.
+412|Y|سبعطاش. موش واحد وسبعين.|سبعة عشر، وليس واحدًا وسبعين.|Dix-sept. Pas soixante et onze.|Seventeen. Not seventy-one.
+413|M|سبعطاش. بابي كان ديما محلول.|سبعة عشر. كان بابي مفتوحًا دائمًا.|Dix-sept. Ma porte était toujours ouverte.|Seventeen. My door was always open.
+414|Y|كورة حمراء. كانت هنا محبس نوّار.|كرة حمراء. كان هنا أصيص زهور.|Un ballon rouge. Ici, il y avait un pot de fleurs.|A red ball. There used to be a flowerpot here.
+415|K|نلعبو الغمّيضة؟ إنتي تغمّض، وأنا نتخبّى.|نلعب الغمّيضة؟ أنت تغمض عينيك وأنا أختبئ.|On joue à cache-cache ? Tu comptes, je me cache.|Let's play hide and seek! You count, I'll hide.
+416|Y|خمسة رموز على الباب. فمّا ترتيب.|خمسة رموز على الباب. هناك ترتيب.|Cinq symboles sur la porte. Il y a un ordre.|Five symbols on the door. There's an order to them.
+417|Y|تحلّ. ريحة صوف محروق.|انفتح. رائحة صوف محترق.|C'est ouvert. Ça sent la laine brûlée.|It opened. It smells of burnt wool.
+501|M|خمسة بيبان. ورا كلّ باب، حاجة نسيتها إنتي، وخبّاوها هوما.|خمسة أبواب. وراء كلّ باب شيء نسيته أنت وأخفوه هم.|Cinq portes. Derrière chacune, une chose que tu as oubliée, et qu'ils ont cachée.|Five doors. Behind each one, something you forgot and they hid.
+502|Y|قسمي. السنة الثالثة. مازالت ريحة الطباشير.|صفّي. السنة الثالثة. ما زالت رائحة الطباشير.|Ma classe de troisième année. Ça sent encore la craie.|My third-grade classroom. It still smells of chalk.
+503|T|اكتبو إنشاء: ليلة ما تنساهاش.|اكتبوا موضوع إنشاء: ليلة لا تُنسى.|Rédaction : une nuit que tu n'oublieras pas.|Write an essay: a night you will never forget.
+504|Y|الخزانة مسكّرة برقم. النهار والشهر، كيما على السبّورة.|الخزانة مقفلة برقم. اليوم والشهر كما على السبّورة.|L'armoire a un code. Le jour et le mois, comme au tableau.|The locker has a code. Day and month, like on the board.
+505|Y|كنّا نلعبو الغمّيضة. تخبّيت في الحانوت. وجات ريحة الدخان.|كنّا نلعب الغمّيضة. اختبأت في الدكّان. ثمّ جاءت رائحة الدخان.|On jouait à cache-cache. Je me suis caché dans la boutique. Puis l'odeur de fumée.|We were playing hide and seek. I hid in the shop. Then came the smell of smoke.
+506|Y|راجل كبير حطّ شاشيتو على وجهي، وهزّني. هاذي كتيبتي أنا!|رجل كبير وضع شاشيته على وجهي وحملني. هذا خطّي أنا!|Un homme a mis sa chéchia sur mon visage et m'a porté. C'est mon écriture !|A man put his chechia over my face and carried me. This is my handwriting!
+507|M|المعلّمة قطعت الورقة. قالتلك: هاذا منام.|مزّقت المعلّمة الورقة. قالت لك: هذا حلم.|La maîtresse a arraché la page. Elle t'a dit : c'était un rêve.|The teacher tore out the page. She told you it was a dream.
+508|Y|قهوة الهادي، أما ميّتة.|مقهى الهادي، لكنّه ميت.|Le café Hédi, mais mort.|Hedi's café. But dead.
+509|Y|المسجّلة ما فيهاش ضوّ. الفيزيبل ناقص.|المسجّلة بلا كهرباء. الفتيل الكهربائي مفقود.|Le magnétophone n'a pas de courant. Il manque un fusible.|The tape player has no power. A fuse is missing.
+510|H|أنا الهادي. نسجّل في الكلام هاذا باش ما نموتش بيه.|أنا الهادي. أسجّل هذا الكلام كي لا أموت به.|C'est Hédi. J'enregistre ça pour ne pas mourir avec.|This is Hedi. I'm recording this so I don't die with it.
+511|H|أنا اللي خلّيت الكانون شاعل في المخزن متاعو. كنت نسهر غادي، ونسيتو.|أنا من ترك الموقد مشتعلًا في مخزنه. كنت أسهر هناك ونسيته.|C'est moi qui ai laissé le brasero allumé dans sa réserve. J'y veillais, et je l'ai oublié.|I'm the one who left the brazier burning in his storeroom. I used to sit up there. I forgot it.
+512|H|كي جاو يسألو، قلت: الطاهر مهمل. وهو كان مات.|عندما جاؤوا يسألون قلت: الطاهر مهمل. وكان قد مات.|Quand ils ont demandé, j'ai dit : Taher était négligent. Et lui, il était mort.|When they came asking, I said: Taher was careless. And he was already dead.
+513|M|ما نلومش اللي نسى. نلوم اللي سكت.|لا ألوم من نسي. ألوم من سكت.|Je n'en veux pas à celui qui a oublié. J'en veux à celui qui s'est tu.|I don't blame the one who forgot. I blame the one who kept quiet.
+514|Y|دارنا، كي كنت صغير. الضوّ كان هكّا.|دارنا عندما كنت صغيرًا. كان الضوء هكذا.|Chez nous, quand j'étais petit. La lumière était comme ça.|Our house, when I was little. The light was just like this.
+515|K|واحد، اثنين، ثلاثة! لوّج عليّا!|واحد، اثنان، ثلاثة! ابحث عنّي!|Un, deux, trois ! Cherche-moi !|One, two, three! Come find me!
+516|K|لقيتني! مرّة أخرى!|وجدتني! مرّة أخرى!|Trouvé ! Encore une fois !|You found me! Again!
+517|K|أمّي خبّات حاجة في ماكينة الخياطة. ما تقوللهاش أنا قلتلك.|أمّي أخفت شيئًا في آلة الخياطة. لا تخبرها أنّني قلت لك.|Maman a caché quelque chose dans la machine à coudre. Ne lui dis pas que je te l'ai dit.|Mum hid something in the sewing machine. Don't tell her I told you.
+518|O|يا ياسين. كان تقرا في الجواب هاذا، معناها أنا ما عادش هنا.|يا ياسين. إن كنت تقرأ هذه الرسالة فأنا لم أعد هنا.|Yassine. Si tu lis cette lettre, c'est que je ne suis plus là.|Yassine. If you're reading this letter, I'm no longer here.
+519|O|الراجل اللي خرّجك من النار اسمو الطاهر، الشوّاشي. نوصلو حانوتو وأنا نتفكّر.|الرجل الذي أخرجك من النار اسمه الطاهر، صانع الشاشية. كلّما مررت بدكّانه تذكّرت.|L'homme qui t'a sorti du feu s'appelait Taher, le chaouachi. Chaque fois que je passe devant sa boutique, j'y pense.|The man who carried you out of the fire was Taher, the chechia maker. I remember every time I pass his shop.
+520|O|طلبو منّي نسكت. وأنا خفت عليك، وسكتّ. سامحني، وخلّيه يسامحني.|طلبوا منّي الصمت. خفت عليك وصمتّ. سامحني، وليسامحني هو.|On m'a demandé de me taire. J'ai eu peur pour toi, et je me suis tue. Pardonne-moi. Et que lui me pardonne.|They asked me to keep quiet. I feared for you, and I did. Forgive me, and may he forgive me.
+521|O|شاشيتو عندي في الدار. كانت حمراء. الدخان كحّلها.|شاشيته عندي في الدار. كانت حمراء. سوّدها الدخان.|Sa chéchia est chez nous. Elle était rouge. La fumée l'a noircie.|His chechia is in our house. It was red. The smoke turned it black.
+522|Y|ورشة شوّاشي. كلّ شي في بلاصتو، كاينّو خرج توّا.|ورشة صانع شاشية. كلّ شيء في مكانه كأنّه خرج للتوّ.|Un atelier de chaouachi. Tout est en place, comme s'il venait de sortir.|A chechia maker's workshop. Everything in place, as if he'd just stepped out.
+523|M|الصوف يتحاك أبيض، وكبير. الشاشية تبدا أكبر من صاحبها.|يُحاك الصوف أبيض وكبيرًا. تبدأ الشاشية أكبر من صاحبها.|La laine se tricote blanche et large. La chéchia naît plus grande que son maître.|The wool is knitted white, and large. A chechia starts out bigger than its owner.
+524|M|الماء والصابون يلمّوها. كيما الهمّ يلمّ الراجل.|الماء والصابون يقلّصانها كما يقلّص الهمّ الرجل.|L'eau et le savon la resserrent. Comme le chagrin resserre un homme.|Water and soap shrink it down. The way sorrow shrinks a man.
+525|M|الكرضون. شوك يمشّط الصوف حتّى يولّي قطيفة.|شوك التمشيط يمشّط الصوف حتّى يصير مخملًا.|Le chardon. Des épines qui peignent la laine jusqu'au velours.|The thistle. Thorns that comb the wool until it turns to velvet.
+526|M|اللون أحمر. عمري ما صبغت بالأسود.|اللون أحمر. لم أصبغ بالأسود في حياتي.|La couleur, c'est rouge. Jamais je n'ai teint en noir.|The colour is red. I never once dyed in black.
+527|M|والقالب يعطيها راسها. تو تعرف اسمي. أما الاسم موش الكلّ.|والقالب يعطيها شكل الرأس. الآن تعرف اسمي. لكنّ الاسم ليس كلّ شيء.|Et le moule lui donne sa tête. Tu connais mon nom, maintenant. Mais un nom n'est pas tout.|And the mould gives it a head. Now you know my name. But a name isn't everything.
+528|Y|لا، موش توّا. لازم ترتيب الصنعة.|لا، ليس الآن. يجب اتّباع ترتيب الصنعة.|Non, pas encore. Il faut suivre l'ordre du métier.|No, not yet. The craft has its order.
+529|Y|البطحاء. والضوّ متاع القمرة يرسم على الحيط.|الساحة. وضوء القمر يرسم على الجدار.|La place. Et la lune dessine sur le mur.|The square. And the moon is drawing on the wall.
+530|Y|راجل، وطفل، وباب محلول. الظلّ كمل.|رجل وطفل وباب مفتوح. اكتمل الظلّ.|Un homme, un enfant, une porte ouverte. L'ombre est complète.|A man, a child, an open door. The shadow is whole.
+531|M|كتبو المحضر من ورقة وحدة. وسكّرو عليّا الباب.|كتبوا المحضر في ورقة واحدة. وأغلقوا عليّ الباب.|Ils ont écrit le rapport sur une seule page. Et ils ont fermé la porte sur moi.|They wrote the report on a single page. And closed the door on me.
+532|Y|وأنا؟ علاش ما حكيتش؟|وأنا؟ لماذا لم أتكلّم؟|Et moi ? Pourquoi je n'ai rien dit ?|And me? Why didn't I speak?
+533|M|كنت صغير. والصغير يصدّق اللي يقولولو.|كنت صغيرًا. والصغير يصدّق ما يقال له.|Tu étais petit. Et un petit croit ce qu'on lui dit.|You were small. And the small believe what they're told.
+534|M|كمّلت الخمسة. توّا تنجّم تفيق، كان تحبّ تصدّق إنّك فقت.|أكملت الخمسة. الآن يمكنك أن تستيقظ، إن أردت أن تصدّق أنّك استيقظت.|Tu as fini les cinq. Tu peux te réveiller, si tu veux croire que tu es réveillé.|All five are done. You can wake up now, if you want to believe you're awake.
+601|Y|صبح. الشمس طلعت. الحمد لله، فقت.|الصبح. أشرقت الشمس. الحمد لله، استيقظت.|Le matin. Le soleil. Dieu merci, je suis réveillé.|Morning. Sunlight. Thank God, I'm awake.
+602|Y|كلّ شي عادي. أما فمّا حاجة موش في بلاصتها.|كلّ شيء عاديّ. لكنّ شيئًا ليس في مكانه.|Tout est normal. Mais quelque chose cloche.|Everything's normal. But something's off.
+603|Y|الساعة تمشي بالتالي.|الساعة تمشي إلى الوراء.|L'horloge recule.|The clock is running backwards.
+604|V|صباح الخير يا ياسين. موجة البرد متواصلة. لا تنم.|صباح الخير يا ياسين. موجة البرد متواصلة. لا تنم.|Bonjour Yassine. La vague de froid continue. Ne dors pas.|Good morning, Yassine. The cold wave continues. Do not sleep.
+605|Y|طاولة لزوز. وأنا وحدي.|مائدة لاثنين. وأنا وحدي.|La table est mise pour deux. Et je suis seul.|The table's set for two. And I'm alone.
+606|Y|موش صبح هاذا. مازلت راقد.|هذا ليس صباحًا. ما زلت نائمًا.|Ce n'est pas le matin. Je dors encore.|This isn't morning. I'm still asleep.
+607|Z|ياسين! ياسين! حلّ الباب!|ياسين! ياسين! افتح الباب!|Yassine ! Yassine ! Ouvre la porte !|Yassine! Yassine! Open the door!
+608|Y|شاشية سوداء. مازالت سخونة.|شاشية سوداء. ما زالت ساخنة.|Une chéchia noire. Encore chaude.|A black chechia. Still warm.
+609|Y|الدخان عمّ الحومة. وفمّا ضوّ جاي من سبعطاش.|الدخان ملأ الحيّ. وهناك ضوء من الرقم سبعة عشر.|La fumée a envahi le quartier. Et une lueur vient du 17.|Smoke everywhere. And a light coming from seventeen.
+610|M|وصلت. تفضّل، الباب محلول.|وصلت. تفضّل، الباب مفتوح.|Te voilà. Entre, la porte est ouverte.|You made it. Come in, the door is open.
+611|M|هاذي ليلتي. تسعة فيفري، الثلاثة وثلث. قولّي يا ياسين، شكون أنا؟|هذه ليلتي. التاسع من فيفري، الثالثة والثلث. قل لي يا ياسين، من أنا؟|C'est ma nuit. Le 9 février, trois heures vingt. Dis-moi, Yassine : qui suis-je ?|This is my night. The ninth of February, three twenty. Tell me, Yassine, who am I?
+612|M|والطفل المتخبّي غادي، شكون؟|والطفل المختبئ هناك، من هو؟|Et l'enfant caché là-bas, qui est-ce ?|And the child hiding over there, who is he?
+613|M|وشكون خلّى النار شاعلة؟|ومن ترك النار مشتعلة؟|Et qui a laissé le feu allumé ?|And who left the fire burning?
+614|M|ناري أنا طفات من سبعة وعشرين سنة. النار اللي تقتل فيك توّا، وينها؟|ناري أنا انطفأت منذ سبعة وعشرين عامًا. النار التي تقتلك الآن، أين هي؟|Mon feu à moi est éteint depuis vingt-sept ans. Celui qui te tue maintenant, où est-il ?|My fire went out twenty-seven years ago. The one killing you right now, where is it?
+615|M|إيه.|نعم.|Oui.|Yes.
+616|M|لا. مازلت ما تحبّش تخزر.|لا. ما زلت لا تريد أن تنظر.|Non. Tu ne veux toujours pas regarder.|No. You still don't want to look.
+617|M|من العشيّة وأنا ندقّ عليك. في الباب، في الشباك، في المنام. فيق يا ياسين.|منذ المساء وأنا أطرق عليك. على الباب، على النافذة، في الحلم. استيقظ يا ياسين.|Depuis ce soir je frappe. À la porte, à la fenêtre, dans tes rêves. Réveille-toi, Yassine.|I've been knocking since evening. At the door, at the window, in your dreams. Wake up, Yassine.
+618|Y|هاذي متاعك يا سي الطاهر. يعطيك الصحّة.|هذه لك يا سي الطاهر. شكرًا لك.|C'est la tienne, Si Taher. Merci.|This is yours, Si Taher. Thank you.
+619|Y|نوعدك. غدوة، الحومة الكلّ تعرف اسمك.|أعدك. غدًا سيعرف كلّ الحيّ اسمك.|Je te le promets. Demain, tout le quartier connaîtra ton nom.|I promise you. Tomorrow the whole quarter will know your name.
+620|Y|نحبّ نخرج! خلّيني نخرج!|أريد الخروج! دعني أخرج!|Je veux sortir ! Laisse-moi sortir !|I want out! Let me out!
+621|M|اخرج. أما اللي يهرب، يرجع.|اخرج. لكنّ من يهرب يعود.|Sors. Mais celui qui fuit revient.|Go. But he who runs comes back.
+701|Y|راسي... الهواء... لازم نحلّ الشباك.|رأسي... الهواء... يجب أن أفتح النافذة.|Ma tête... de l'air... ouvrir la fenêtre.|My head... air... I have to open the window.
+702|Y|الباب. خالتي زهرة تدقّ. الباب.|الباب. الخالة زهرة تطرق. الباب.|La porte. Tante Zohra frappe. La porte.|The door. Aunt Zohra's knocking. The door.
+703|Z|الحمد لله! الحمد لله يا وليدي! شفت الشباك مسكّر والكانون يضوّي، وقعدت ندقّ وندقّ.|الحمد لله يا بنيّ! رأيت النافذة مغلقة والموقد متّقدًا فظللت أطرق وأطرق.|Dieu merci, mon petit ! J'ai vu la fenêtre fermée et le brasero rougeoyer, alors j'ai frappé, frappé.|Thank God, my boy! I saw the window shut and the brazier glowing, so I knocked and knocked.
+704|Y|سمعتك يا خالتي. سمعتكم الزوز.|سمعتك يا خالتي. سمعتكما معًا.|Je t'ai entendue, ma tante. Je vous ai entendus tous les deux.|I heard you, auntie. I heard you both.
+705|Z|هالمرّة، حلّيت بابي.|هذه المرّة فتحت بابي.|Cette fois, j'ai ouvert ma porte.|This time, I opened my door.
+706|Y|ما بعتش الدار. ورجّعت الشاشية لبلاصتها.|لم أبع الدار. وأعدت الشاشية إلى مكانها.|Je n'ai pas vendu la maison. Et j'ai remis la chéchia à sa place.|I didn't sell the house. And I put the chechia back where it belongs.
+707|M|تو عرفت.|الآن عرفت.|Maintenant, tu sais.|Now you know.
+711|Y|فقت. الشباك... محلول؟|استيقظت. النافذة... مفتوحة؟|Réveillé. La fenêtre... est ouverte ?|I'm awake. The window... it's open?
+712|Y|الكانون طافي، ومبلول. موش أنا اللي طفّيتو.|الموقد منطفئ ومبلّل. لست أنا من أطفأه.|Le brasero est éteint, trempé. Ce n'est pas moi.|The brazier's out, soaking wet. I didn't do that.
+713|Y|والشاشية... كانت في المنام.|والشاشية... كانت في الحلم.|Et la chéchia... elle était dans le rêve.|And the chechia... that was in the dream.
+714|M|مازلت ما تعرفش. أما أنا نستنّى.|ما زلت لا تعرف. لكنّني سأنتظر.|Tu ne sais toujours pas. Mais moi, j'attends.|You still don't know. But I can wait.
+721|M|الليلة هاذيكا، كنت باش نسكّر بكري. سمعت طفل يضحك ورا الصنادق. ومن بعد، ما عادش يضحك.|تلك الليلة كنت سأغلق مبكّرًا. سمعت طفلًا يضحك وراء الصناديق. ثمّ لم يعد يضحك.|Cette nuit-là, j'allais fermer tôt. J'ai entendu un enfant rire derrière les caisses. Puis il n'a plus ri.|That night I meant to close early. I heard a child laughing behind the crates. And then he wasn't laughing.
+722|M|بلّيت شاشيتي وحطّيتها على وجهو، وخرّجتو من الشباك. كي جيت نطلع وراه، طاح السقف.|بلّلت شاشيتي ووضعتها على وجهه وأخرجته من النافذة. ولمّا هممت بالخروج وراءه سقط السقف.|J'ai mouillé ma chéchia, je l'ai posée sur son visage et je l'ai sorti par la fenêtre. Quand j'ai voulu suivre, le toit est tombé.|I soaked my chechia, laid it over his face, and pushed him out the window. When I went to follow, the roof came down.
+723|M|ما ندمتش. كان يتعاود، نعاود. حبّيت برك واحد يقول اسمي.|لم أندم. لو تكرّر الأمر لفعلت ثانية. أردت فقط أن يقول أحد اسمي.|Je n'ai jamais regretté. Je le referais. Je voulais juste que quelqu'un dise mon nom.|I never regretted it. I'd do it again. I only wanted someone to say my name.
+724|H|يا ناس الحومة! أنا اللي نسيت الكانون. موش الطاهر. الطاهر مات وهو يخرّج في طفل. سامحوني.|يا أهل الحيّ! أنا من نسي الموقد، لا الطاهر. الطاهر مات وهو ينقذ طفلًا. سامحوني.|Gens du quartier ! C'est moi qui ai oublié le brasero. Pas Taher. Taher est mort en sauvant un enfant. Pardonnez-moi.|People of the quarter! I'm the one who forgot the brazier. Not Taher. Taher died saving a child. Forgive me.
+725|Z|الله يرحمك يا سي الطاهر.|رحمك الله يا سي الطاهر.|Paix à ton âme, Si Taher.|God rest your soul, Si Taher.
+726|Y|عسلامة يا سي الطاهر. لباس؟|مرحبًا يا سي الطاهر. كيف حالك؟|Bonsoir, Si Taher. Ça va ?|Good evening, Si Taher. How are you?
+727|M|الحمد لله. توّا، لباس.|الحمد لله. الآن أنا بخير.|Dieu merci. Maintenant, ça va.|Thank God. Now, I'm well.
