@@ -58,6 +58,9 @@ func build() -> void:
 	plan()
 	# --- fixed landmarks ---
 	F(14, 28, 2); arch(2.0, 4.2, .5); mark("start", Vector3(0, 0, .9), 0); mat(WOOD, DKBLUE, 1); quad(Vector3(-1, 0, .02), Vector3(2, 0, 0), Vector3(0, 4, 0)); text("باب الحومة", Vector3(0, 4.6, .05), .4, Color(.9, .85, .7))
+	# first thing the player sees: the quarter's street sign, a studded door, a lamp and flowers
+	F(14, 25, 0); arch(1.5, 2.9, .35); door_flat(BLUE, 1.2, 2.3, "2"); board("نهج الشوّاشين", Vector3(0, 3.15, .1), 1.4, Color(.1, .2, .38), CREAM); street_lamp(3.9, 1.0); at(Vector3(-.62, 0, .3), 0, pot_plant.bind(.9))
+	F(14, 27, 3); mashrabiya(2.7); F(14, 26, 1); window(1.3, .9, 1.3, BLUE, 1.0 if day else 0.0); F(12, 25, 3); door_flat(GREEN, 1.1, 2.2, "4"); F(13, 25, 0); bougain(1.6, 2.7)
 	F(15, 15, 0); _shop(day, "حمّاص وعطّار فرج", "goods", "faraj")
 	F(17, 15, 0); _shop(day, "نحاس وفخّار", "copper", "")
 	F(19, 15, 0); _shop(day, "قماش وسفساري", "cloth", "")

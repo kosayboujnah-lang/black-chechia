@@ -104,3 +104,66 @@ func anim(_a: Array) -> void:
 	cam.fov = 20; cam.position = Vector3(4.4, 101.2, 15.5); cam.look_at(Vector3(4.4, 100.9, 0))
 	for i in 8: await get_tree().process_frame
 	get_viewport().get_texture().get_image().save_jpg(ProjectSettings.globalize_path("res://").path_join("../docs/shots/anim.jpg"), .92)
+## frame time while turning on the spot in busy places, per quality preset
+func perf(a: Array) -> void:
+	var M := get_parent(); DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED); UI.fader.color.a = 0
+	for q in ([int(a[0])] if a.size() else [0, 1, 2]):
+		G.set.quality = q; G.apply(); Engine.max_fps = 0
+		for s in [["hara_day", "dusk", "w4"], ["hara_day", "dusk", "w5"], ["house", "home", "hall"], ["souk", "memory", "man"], ["square", "square", "man"]]:
+			var t9 := Time.get_ticks_msec(); var L: Level = M.set_level(s[0]); L.mood(Moods.M[s[1]]); var t8 := Time.get_ticks_msec() - t9; var cam := Camera3D.new(); L.add_child(cam); cam.current = true; cam.fov = 70; var o: Vector3 = (L.at(s[2]) if s[2] != "" else L.at(L.B.marks.keys()[0])).origin; cam.position = o + Vector3(0, 1.62, 0)
+			if s[0] == "hara_day": for i in 6: var h := Human.make(L, ["faraj", "zohra", "hadi", "p1", "p2", "p3"][i], Transform3D(Basis.IDENTITY, o + Vector3(cos(i) * 1.2, 0, sin(i) * 1.2)))
+			var t7 := Time.get_ticks_msec() - t9; for i in 20: await get_tree().process_frame
+			print("LOAD %s level %d ms, people %d ms, first frames %d ms" % [s[0], t8, t7 - t8, Time.get_ticks_msec() - t9 - t7])
+			var t0 := Time.get_ticks_usec(); var worst := 0; var prev := t0; var n := 0; var dc := 0; var pr := 0
+			while Time.get_ticks_usec() - t0 < 1500000: cam.rotation.y += .03; await get_tree().process_frame; var u := Time.get_ticks_usec(); worst = maxi(worst, u - prev); prev = u; n += 1; dc = maxi(dc, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)); pr = maxi(pr, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
+			print("PERF q%d %-9s %-4s %5.0f fps  worst %4.1f ms  draws %d  prims %d" % [q, s[0], s[2], n / 1.5, worst / 1000.0, dc, pr])
+## interface pages -> docs/shots/ui_<suffix>_*.jpg   args: suffix [touch]
+func ui(a: Array) -> void:
+	var M := get_parent(); G.touch = a.size() > 1; UI._refresh(); var out := ProjectSettings.globalize_path("res://").path_join("../docs/shots/ui_%s_" % a[0])
+	M.menu(true); await get_tree().create_timer(3.2).timeout; await _snap(out + "menu")
+	UI.look_page(G.t("lk_go"), func(): pass); await _snap(out + "look"); UI.close_modal(); var keep = G.set.look; G.set.look = {skin = 3, hair = 3, hairc = 1, beard = 3, head = 3, outfit = 1, top = 3, pants = 1}; UI.look_page("x", func(): pass); await _snap(out + "look2"); UI.close_modal(); G.set.look = keep
+	UI.chapters(M); await _snap(out + "chapters"); UI.close_modal(); UI.settings(func(): pass); await _snap(out + "settings"); UI.close_modal()
+	M.start(1, 0); await get_tree().create_timer(9.0).timeout; await _snap(out + "play"); G.player.place(G.level.at("w4")); G.player.pitch = -1.25; await _snap(out + "body"); G.player.pitch = 0; UI.pause(M); await _snap(out + "pause")
+func _snap(p: String) -> void: await get_tree().create_timer(.7, true, false, true).timeout; get_viewport().get_texture().get_image().save_jpg(p + ".jpg", .9)
+## the family photographs, posed with the real cast -> docs/photos/raw_N.png (tools/photos.sh ages them)
+func photos(_a: Array) -> void:
+	var M := get_parent(); var L: Level = M.set_level("hub"); for c in L.get_children(): if c is MeshInstance3D or c is Label3D or c is Door: c.visible = false
+	G.set.quality = 2; G.apply(); UI.vig.visible = false; UI.fader.color.a = 0; UI.hud.visible = false; L.env.fog_enabled = false; L.env.background_color = Color(.36, .33, .3); var cam := Camera3D.new(); M.add_child(cam); cam.current = true
+	var S := [[["p3", 0, 0, .1, "hold"]], [["boy", 0, 0, 0, ""]], [["man_red", -.22, 0, .1, ""], ["boy", .3, .12, -.1, ""]], [["p2", -.27, 0, .1, ""], ["zohra", .27, .05, .9, ""]], [["hadi", -1.0, 0, .1, ""], ["p1", -.5, .1, 0, ""], ["man_red", 0, 0, 0, ""], ["p4", .5, .1, 0, ""], ["faraj", 1.0, 0, -.1, ""]]]
+	var C := [[1.25, 2.6, 26.0], [.82, 2.4, 26.0], [.95, 3.6, 30.0], [1.2, 3.0, 27.0], [1.05, 4.6, 24.0]]
+	for i in S.size():
+		var ns := []
+		for q in S[i]:
+			var h := Human.make(L, q[0], Transform3D(Basis(Vector3.UP, q[3]), Vector3(q[1], 100, q[2]))); h.smile = .8 if i != 3 else 0.0; h.set_process(false); h._uni("probe", Vector3(.5, .5, .5)); ns.append(h); h.blink = 3; h.t = 0; h.blob.visible = false
+			if q[4] == "hold":
+				for s in 2: h.arm[s].rotation = Vector3(-.55, 0, .18 if s == 0 else -.18); h.fore[s].rotation = Vector3(-1.25, 0, .55 if s == 0 else -.55)
+				for b in h.rig.size(): h.skel.set_bone_pose(b, h.rig[b].transform)
+				var m := L.prop(func(Q): Q.mat(Props.CLOTH, Color(1.5, 1.45, 1.35), .3); Q.ball(Vector3(0, 0, 0), Vector3(.2, .1, .1), 14, 10); Q.mat(Props.PLAIN, Color(.95, .68, .52), 0); Q.ball(Vector3(.13, .04, .05), Vector3(.06, .06, .055), 12, 9), Transform3D(Basis.IDENTITY, Vector3(0, 101.12, .26))); m.material_override.set_shader_parameter("probe", Vector3(.6, .6, .6)); ns.append(m)
+			else: h._pose(0)
+		if i == 1: var m := L.prop(func(Q): Q.mat(Props.WOOD, Color(.6, .35, .2), .5); Q.box(Vector3.ZERO, Vector3(.24, .2, .09)), Transform3D(Basis(Vector3.UP, .2), Vector3(-.24, 100.3, .06))); m.material_override.set_shader_parameter("probe", Vector3(.6, .6, .6)); ns.append(m)
+		cam.fov = C[i][2]; cam.position = Vector3(0, 100 + C[i][0], C[i][1]); cam.look_at(Vector3(0, 100 + C[i][0] - .02, 0))
+		for f in 5: await get_tree().process_frame
+		get_viewport().get_texture().get_image().save_png(ProjectSettings.globalize_path("res://").path_join("../docs/film/raw_%d.png" % i)); for x in ns: x.queue_free()
+## faces of the player's look -> docs/shots/me.jpg
+func me(_a: Array) -> void:
+	var M := get_parent(); var L: Level = M.set_level("hub"); for c in L.get_children(): if c is MeshInstance3D or c is Label3D or c is Door: c.visible = false
+	G.set.quality = 2; G.apply(); UI.vig.visible = false; UI.fader.color.a = 0; UI.hud.visible = false; L.env.fog_enabled = false; L.env.background_color = Color(.2, .19, .2); var cam := Camera3D.new(); M.add_child(cam); cam.current = true
+	var D := [{}, {skin = 0, hair = 2, hairc = 3, beard = 0, top = 2}, {skin = 2, hair = 0, beard = 3, outfit = 2, top = 0, head = 2}, {skin = 3, hair = 3, hairc = 1, beard = 2, top = 5}, {skin = 4, hair = 1, beard = 1, top = 3, outfit = 1, head = 1}, {skin = 1, hair = 2, hairc = 4, beard = 3, top = 6, head = 2}]
+	for i in D.size(): var h := Human.make(L, "me", Transform3D(Basis(Vector3.UP, .4), Vector3(i % 3 * .62, 100 - (i / 3) * .62, 0))); h.set_process(false); h.dress(D[i]); h._uni("probe", Vector3(.62, .56, .5)); if i > 2: h.position.z = .0
+	for i in 3: pass
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL; cam.size = 1.24; cam.position = Vector3(.62, 101.22, 3); cam.near = 1.0; cam.far = 6.0
+	for i in 8: await get_tree().process_frame
+	get_viewport().get_texture().get_image().save_jpg(ProjectSettings.globalize_path("res://").path_join("../docs/shots/me.jpg"), .92)
+## real mouse clicks: menu -> new game -> change the look -> start; the choice must reach the player's body and the settings file
+func clicks(_a: Array) -> void:
+	var M := get_parent(); G.save.started = false; var old = G.set.look.duplicate(); M.menu(true); await get_tree().create_timer(3.0).timeout
+	await _click(G.t("new")); await _click(G.t("lk_hair_n").split(",")[3]); await _snap(ProjectSettings.globalize_path("res://").path_join("../docs/shots/ui_pc_near")); await _click(G.t("lk_outfit_n").split(",")[2]); await _click(G.t("lk_head_n").split(",")[3])
+	await _click(G.t("lk_go")); await get_tree().create_timer(5.0).timeout; var b: Human = G.player.body if G.player else null
+	print("CLICKS look=", G.set.look, " chapter=", G.save.chapter, " body=", b.body.mesh.resource_path if b else "none", " ", "OK" if b and b.body.mesh.resource_path.contains("vest") and G.set.look.hair == 3 and G.set.look.head == 3 else "FAIL"); G.set.look = old; G.save_settings()
+func _click(t: String) -> void:
+	for b in UI.find_children("*", "Button", true, false):
+		if b.text == t and b.is_visible_in_tree():
+			var p: Vector2 = b.get_global_transform_with_canvas() * (b.size / 2); p = get_viewport().get_screen_transform() * p
+			for d in [true, false]: var e := InputEventMouseButton.new(); e.button_index = MOUSE_BUTTON_LEFT; e.pressed = d; e.position = p; e.global_position = p; Input.parse_input_event(e); await get_tree().process_frame; await get_tree().process_frame
+			await get_tree().create_timer(.4).timeout; return
+	print("NO BUTTON ", t)

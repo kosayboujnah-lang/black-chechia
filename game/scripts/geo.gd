@@ -173,5 +173,10 @@ static func mesh_from(a: Dictionary, colors := PackedColorArray()) -> ArrayMesh:
 
 ## All chunks merged into one mesh (runtime dynamic objects).
 func single() -> ArrayMesh:
-	region = "one"
-	return mesh_from(chunks.values()[0]) if chunks.size() else ArrayMesh.new()
+	if chunks.is_empty(): return ArrayMesh.new()
+	var a: Dictionary = chunks.values()[0].duplicate(true)
+	for c in chunks.values().slice(1): # an object standing on the origin spans several spatial chunks
+		var o: int = a.v.size()
+		for k in ["v", "n", "t", "uv", "uv2", "c0"]: a[k].append_array(c[k])
+		for x in c.i: a.i.append(x + o)
+	return mesh_from(a)

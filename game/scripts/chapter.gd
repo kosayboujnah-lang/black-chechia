@@ -93,3 +93,6 @@ func man_glimpse(mark, face_p := true, gone := 6.5) -> void:
 	if is_instance_valid(h):
 		if h.seen(): L.flicker("", .7); await wait(.25)
 		h.queue_free(); Snd.play("whoosh", -14)
+## an old photograph (assets/photos/N.png) hung inside a frame at x
+func picture(n: int, x: Transform3D, size: Vector2) -> void:
+	var m := MeshInstance3D.new(); var q := QuadMesh.new(); q.size = size; m.mesh = q; var c: Color = L.probe(x.origin + x.basis.z * .3); var e := maxf(.32, minf(1.0, (c.r + c.g + c.b) * .62)); var a := StandardMaterial3D.new(); a.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; a.albedo_texture = load("res://assets/photos/%d.png" % n); a.albedo_color = Color(e * 1.05, e, e * .92); m.material_override = a; L.add_child(m); m.global_transform = x.translated_local(Vector3(0, 0, .024))

@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode ambient_light_disabled, diffuse_lambert, specular_disabled;
 // People. UV2.x: >=0 cloth/skin layer (triplanar from the rest pose in CUSTOM1, weights in UV), -1 painted head, -2 eyelid, -3 eyeball. UV2.y: face weight. CUSTOM0: tint
+//CUSTOM (human.gd turns this line into a define for the player's own body)
 uniform sampler2DArray albedo_tex : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D skin_tex : source_color, filter_linear_mipmap, repeat_disable;
 uniform vec3 probe = vec3(0.3);
@@ -11,12 +12,26 @@ uniform float blink = 0.0;
 uniform float glow = 0.0;
 uniform int cut = 0; // clothes pattern: 1 stripes, 2 flower, 3 jebba neckline, 4 waistcoat braid, 5 cloak braid, 6 shirt buttons, 7 dress embroidery
 uniform vec3 trim = vec3(1.0);
+#ifdef CUSTOM
+uniform sampler2D mask_tex : filter_linear_mipmap, repeat_disable; // brow, moustache, beard, hair; skin_tex.a = strands
+uniform vec3 tone = vec3(1.0);
+uniform vec3 hairc = vec3(0.12, 0.08, 0.06);
+uniform float hair_amt = 1.0;
+uniform float stache_amt = 0.0;
+uniform float beard_amt = 0.0;
+uniform vec3 pal[5]; // top, trousers, skin, trim, shoes
+varying flat float slot;
+#endif
 varying flat float lay;
 varying vec3 tnt;
 varying vec3 rp;
 varying vec3 wn;
 void vertex() {
 	lay = UV2.x; tnt = CUSTOM0.rgb; rp = CUSTOM1.xyz;
+#ifdef CUSTOM
+	slot = UV2.y;
+	if (lay < -0.5 && lay > -1.5) VERTEX += NORMAL * (CUSTOM1.x * hair_amt + CUSTOM1.y * smoothstep(0.4, 1.0, stache_amt) + CUSTOM1.z * smoothstep(0.4, 1.0, beard_amt));
+#endif
 	if (UV2.y < -0.5) { // -1..-2 jaw, -3..-4 brow, -5..-6 lip corners, -7..-8 upper lid
 		float k = -UV2.y; float id = floor(k); float w = fract(k);
 		if (id == 1.0) VERTEX += vec3(-VERTEX.x * 0.10, -0.0125, -0.0035) * w * mouth;
@@ -48,9 +63,25 @@ void fragment() {
 	vec3 a;
 	if (lay > -0.5) {
 		vec3 q = rp * 2.2; vec3 w = vec3(UV.x, UV.y, 1.0 - UV.x - UV.y);
-		a = (texture(albedo_tex, vec3(q.zy, lay)).rgb * w.x + texture(albedo_tex, vec3(q.xz, lay)).rgb * w.y + texture(albedo_tex, vec3(q.xy, lay)).rgb * w.z) * tnt; a = dress(a, length(fwidth(rp)) * 0.7 + 1e-5);
-	} else if (lay > -1.5) a = texture(skin_tex, UV).rgb;
-	else a = tnt;
+		a = (texture(albedo_tex, vec3(q.zy, lay)).rgb * w.x + texture(albedo_tex, vec3(q.xz, lay)).rgb * w.y + texture(albedo_tex, vec3(q.xy, lay)).rgb * w.z) * tnt;
+#ifdef CUSTOM
+		a *= pal[int(slot + 0.5)];
+		if (slot < 0.5 || slot > 2.5)
+#endif
+		a = dress(a, length(fwidth(rp)) * 0.7 + 1e-5);
+	} else if (lay > -1.5) {
+		vec4 t = texture(skin_tex, UV); a = t.rgb;
+#ifdef CUSTOM
+		vec4 m = texture(mask_tex, UV); vec3 hc = hairc * (0.35 + 1.2 * t.a); a *= tone;
+		a = mix(a, hc, m.r * 0.92); a = mix(a, hc, m.a * clamp(0.42 + hair_amt * 1.4, 0.0, 1.0));
+		a = mix(a, hc, m.b * beard_amt * 0.95); a = mix(a, hc, m.g * stache_amt * 0.95);
+#endif
+	} else {
+		a = tnt;
+#ifdef CUSTOM
+		if (lay > -2.5) a *= tone;
+#endif
+	}
 	a = pow(a, vec3(1.4)); // the renderer lights in display space: deepen the tones
 	ALBEDO = a; ROUGHNESS = 0.9;
 	vec3 n = normalize(wn); vec3 vn = normalize(NORMAL);

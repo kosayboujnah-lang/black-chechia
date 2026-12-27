@@ -6,7 +6,7 @@ func setup(step: int) -> void:
 	for r in ["corr", "salon", "kit"]: L.gain(r, .75)
 	for d in [["d4", 2], ["d6", 3]]: L.doors[d[0]].vanish(step < d[1])
 	L.doors.d7.locked = true; if step > 4: L.doors.d7.locked = false; L.doors.d7.toggle(true, .01)
-	embers("m_kanoun"); var sl := Human.make(L, "p2", L.at("sleeper") * Transform3D(Basis(Vector3(1, 0, 0), Vector3(0, 0, -1), Vector3(0, 1, 0)), Vector3(0, .06, .82))); sl.show_blob(false); sl.blink = 1e9; sl.set_process(false); for m in sl.mats: m.set_shader_parameter("blink", 1.0)
+	embers("m_kanoun"); var sl := Human.make(L, "me", L.at("sleeper") * Transform3D(Basis(Vector3(1, 0, 0), Vector3(0, 0, -1), Vector3(0, 1, 0)), Vector3(0, .06, .82))); sl.show_blob(false); sl.blink = 1e9; sl.set_process(false); for m in sl.mats: m.set_shader_parameter("blink", 1.0)
 	L.prop(func(Q): Q.mat(Props.CLOTH, Color(.5, .55, .7), .8); Q.loft([[0, .5, .75, 0, .25], [.12, .42, .68, 0, .25], [.2, .25, .5, 0, .25], [.22, .05, .1, 0, .25]], 18), L.at("sleeper")); smoke(L.pos("m_kanoun") + Vector3(0, .6, 0), 10, .6, Color(.5, .5, .55, .1))
 	evs = [ev(5, "ev5", "p_look", func(Q): Q.paper(Vector3.ZERO, 0, .3)), ev(6, L.pos("ktable") + Vector3(.5, .01, .2), "p_look", func(Q): Q.mat(Props.METAL, Props.GOLD * 1.3, .3); Q.cyl(Vector3.ZERO, .035, .012, 14); Q.mat(Props.PAPER, Color(1, 1, 1), 3); Q.cyl(Vector3(0, .012, 0), .029, .002, 14); Q.mat(Props.METAL, Props.GOLD, .3); for i in 6: Q.ball(Vector3(.045 + i * .014, .004, .01 * (i % 2)), Vector3(.007, .004, .007), 5, 4))]
 	act("scrawl", "p_read", func(): UI.read(G.t("scrawl_t"), G.t("scrawl")), "", 2.0); L.label("ما تخزرش قدّامك", L.at("scrawl"), .16, Color(.6, .15, .1))
@@ -27,17 +27,12 @@ func s1() -> void:
 func s2() -> void: ## photos in story order; indices shown shuffled
 	UI.fade(0, 1); var slots := [2, 0, 3, 1]; var its := []; order = []; var pr := []
 	for s in 4:
-		var k: int = slots[s]; pr.append(L.prop(func(Q): _photo(Q, k), L.at("fr%d" % s))); its.append(act("fr%d" % s, "p_look", _pick.bind(k, s, pr), "", 1.9))
+		var k: int = slots[s]; pr.append(L.prop(func(Q): _photo(Q, k), L.at("fr%d" % s))); picture(k, L.at("fr%d" % s), Vector2(.4, .49)); its.append(act("fr%d" % s, "p_look", _pick.bind(k, s, pr), "", 1.9))
 	await near("fr1_f", 5.5, "o_d3"); think("307"); if G.bot: for k in 4: await bot_use(its[slots.find(k)]); await until(func(): return not busy)
 	await until(func(): return order == [0, 1, 2, 3]); for i in its: i.enabled = false
 	Snd.play("chime", -8); await wait(1.0); Snd.at("door_close", L.doors.d6.global_position, 4); L.doors.d6.vanish(false)
 func _photo(Q, k: int) -> void:
-	Q.frame(Vector3.ZERO, .46, .56, Props.PAPER if k != 2 else Props.CHAR, [Color(.75, .7, .6), Color(.7, .62, .5), Color(1.6, 1.4, 1.2), Color(.65, .7, .75)][k]); var fig := func(x: float, h: float, c: Color): Q.mat(Props.PLAIN, c, 0); Q.box(Vector3(x, -.24, .018), Vector3(h * .28, h * .7, .002)); Q.mat(Props.PLAIN, Color(.7, .52, .4), 0); Q.box(Vector3(x, -.24 + h * .7, .018), Vector3(h * .16, h * .2, .002))
-	match k:
-		0: fig.call(0.0, .5, Color(.4, .3, .5)); Q.mat(Props.PLAIN, Color(.95, .93, .9), 0); Q.box(Vector3(.03, -.06, .021), Vector3(.16, .08, .002))
-		1: fig.call(0.0, .32, Color(.25, .35, .55)); Q.mat(Props.PLAIN, Color(.5, .25, .12), 0); Q.box(Vector3(.06, -.14, .021), Vector3(.09, .08, .002))
-		2: fig.call(-.06, .5, Color(.08, .07, .08)); fig.call(.09, .26, Color(.2, .14, .12))
-		3: fig.call(-.1, .48, Color(.2, .25, .3)); fig.call(.11, .42, Color(.4, .3, .5))
+	Q.frame(Vector3.ZERO, .46, .56, Props.PAPER)
 func _pick(k: int, s: int, pr: Array) -> void:
 	if busy or k in order: return
 	busy = true; await say(["308", "309", "310", "311"][k])

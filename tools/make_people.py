@@ -21,6 +21,11 @@ WHO = {
  'p2': dict(sm=.2, frown=.35, robe='shirt', c=C(.3, .055, .045), pants=C(.05, .06, .12), beard=.3, stache=.35, hair=C(.03, .022, .018), skin=C(.46, .27, .18), age=.12, seed=17),
  'p3': dict(sm=.8, frown=-.3, robe='dress', c=C(.36, .08, .1), c2=C(.1, .1, .2), hair=C(.03, .02, .02), skin=C(.60, .38, .27), age=.12, scarf=1, fem=1., jaw=.88, nose=.88, eye=1.06, full=1.02, seed=19),
  'p4': dict(sm=.1, frown=.2, robe='shirt', c=C(.16, .22, .15), pants=C(.14, .11, .08), stache=.8, hair=C(.14, .125, .115), skin=C(.50, .31, .21), age=.6, fat=1.08, belly=.03, jaw=1.05, seed=21)}
+# the player: one head whose hair, beard and colours are chosen in the game, and three outfits with palette slots
+ME = dict(custom=1, c=C(1, 0, 0), pants=C(0, 1, 0), c2=C(1, 1, 0), shoes=C(0, 1, 1), sm=.35, frown=.1, seed=23)
+WHO['me'] = dict(ME, skin=C(.56, .35, .245), beard=.8, stache=1., age=.15, hair=C(.5, .5, .5))
+for k_, r_ in (('shirt', 'shirt'), ('jebba', 'jebba'), ('vest', 'vest')): WHO['me_' + k_] = dict(ME, robe=r_, skin=C(0, 0, 1))
+SLOT = np.stack([C(1, 0, 0), C(0, 1, 0), C(0, 0, 1), C(1, 1, 0) / 2 ** .5, C(0, 1, 1) / 2 ** .5]) # top, trousers, skin, trim, shoes
 
 # ---------- sdf toolbox (p: N x 3) ----------
 ss = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
@@ -67,8 +72,8 @@ def noise(n, beta, seed, cut=1, sx=1., sy=1.):
     x = np.fft.ifft2(np.fft.fft2(r.normal(size=(n, n))) * a).real; o = np.argsort(np.argsort(x.ravel()[:: max(1, n * n // 4096)])); s = np.sort(x.ravel()); return (np.searchsorted(s, x.ravel()) / s.size).reshape(n, n)
 def bil(img, u, v): n = img.shape[0]; x = (u % 1) * n - .5; y = np.clip(v, 0, .9999) * n - .5; x0 = np.floor(x).astype(int); y0 = np.floor(y).astype(int); fx = x - x0; fy = y - y0; g = lambda a, b: img[np.clip(b, 0, n - 1), a % n]; return (g(x0, y0) * (1 - fx) + g(x0 + 1, y0) * fx) * (1 - fy) + (g(x0, y0 + 1) * (1 - fx) + g(x0 + 1, y0 + 1) * fx) * fy
 def png(path, im):
-    h, w, _ = im.shape; raw = b''.join(b'\0' + im[y].tobytes() for y in range(h)); ck = lambda t, d: struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d))
-    open(path, 'wb').write(b'\x89PNG\r\n\x1a\n' + ck(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + ck(b'IDAT', zlib.compress(raw, 9)) + ck(b'IEND', b''))
+    h, w, ch = im.shape; raw = b''.join(b'\0' + im[y].tobytes() for y in range(h)); ck = lambda t, d: struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d))
+    open(path, 'wb').write(b'\x89PNG\r\n\x1a\n' + ck(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2 if ch == 3 else 6, 0, 0, 0)) + ck(b'IDAT', zlib.compress(raw, 9)) + ck(b'IEND', b''))
 def ndi(m, r=7): # soft mask edges
     k = np.exp(-(np.arange(-3 * r, 3 * r + 1) / r) ** 2 / 2); k /= k.sum(); m = np.apply_along_axis(np.convolve, 0, m, k, 'same'); return np.apply_along_axis(np.convolve, 1, m, k, 'same')
 srgb = lambda c: np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055)
@@ -141,28 +146,35 @@ def make_head(kind, L):
     line(ax - .0055, .0008, (np.abs(y - .035) < .007) * (z > .05) * np.clip(age - .3, 0, .6)); line(y - (.0000 - 5.5 * (ax - .03) ** 2 * -1 - .0058), .0011, np.exp(-((ax - .029) / .011) ** 4) * (z > .03) * (.08 + .5 * age) * (1 - .8 * kid))
     # hair painting
     hc = L['hair']; strand = (.55 + .9 * st) * (.85 + .3 * n1)
-    def paint(m, k=1.): m = np.clip(m, 0, 1)[:, None] * k; col[:] = col * (1 - m) + (hc * strand[:, None]) * m
+    masks = []
+    def paint(m, k=1.):
+        if L.get('custom'): masks.append(np.clip(m, 0, 1)); return
+        m = np.clip(m, 0, 1)[:, None] * k; col[:] = col * (1 - m) + (hc * strand[:, None]) * m
     bt = np.clip((ax - .010) / .043, 0, 1); by = .0325 + .0045 * L['frown'] * (bt - .45) + .0062 * np.sin(bt * 2.5) - .0052 * bt ** 3 + .0022 * fem; bw = (.0042 - .0008 * fem) * L['brow'] * (1 - .72 * bt ** 2) * (.45 + .55 * ss(.0, .22, bt))
     paint(ss(1.35, .55, np.abs(y - by) / np.maximum(bw, 1e-4) + (st - .5) * 1.1 + .7 * ss(.16, .0, bt)) * (ax > .0075) * (ax < .0545) * (z > .03), .93)
-    if L['stache']: paint(ss(.18, .55, stache_mask(P, L) * (.62 + .76 * st) * min(1, L['stache'] * 1.2)), .55 + .4 * min(1, L['stache']))
+    if L['stache']: paint(ss(.18, .55, stache_mask(P, L) * (.62 + .76 * st) * min(1, L['stache'] * 1.2)), .55 + .4 * min(1, L['stache'])) # masks: brow, stache, beard, hair
     if L['beard']: BM = beard_mask(P, L) * ss(.0725, .0695, ax)
     if L['beard'] and L['beard'] < .4: sb = ndi(BM.reshape(N, N)).ravel(); mul(sb * (.45 + 1.2 * L['beard']) * (.55 + .9 * n2), (.42, .40, .42))
     elif L['beard']: paint(ss(.15, .7, BM * (.4 + L['beard']) * (.55 + .9 * st)), .35 + .6 * L['beard'])
     elif not fem and not kid: mul(ndi(beard_mask(P, L).reshape(N, N)).ravel() * .4, (.72, .74, .78))
     paint(ss(.32, .62, hair_mask(P, L) + (st - .5) * .5) * (0 if L.get('scarf') else 1))
-    png(f'{OUT}/{kind}.png', (np.clip(srgb(np.clip(col, 0, 1)), 0, 1) * 255 + .5).astype(np.uint8).reshape(N, N, 3))
+    col = np.clip(srgb(np.clip(col, 0, 1)), 0, 1)
+    if masks: col = np.concatenate([col, np.clip(strand / 1.8, .02, 1)[:, None]], 1); png(f'{OUT}/{kind}_mask.png', (np.stack(masks, 1) * 255 + .5).astype(np.uint8).reshape(N, N, 4))
+    png(f'{OUT}/{kind}.png', (col * 255 + .5).astype(np.uint8).reshape(N, N, -1))
     # mesh
     def dens(n, peaks): s = np.linspace(0, 1, 2000); w = 1 + sum(a * np.exp(-((s - c) / r) ** 2) for c, r, a in peaks); c = np.cumsum(w); c = (c - c[0]) / (c[-1] - c[0]); return np.interp(np.linspace(0, 1, n), c, s)
     U = dens(65, [(.5, .17, 1.6)]); V = dens(68, [(.40, .035, 1.6), (.66, .05, 1.2), (.695, .016, 3.2)]); vg, ug = np.meshgrid(V, U, indexing='ij'); th, ph = wt(ug.ravel()), wp(np.clip(vg.ravel(), .0006, .9994)); P, dr = march(th, ph); nr = grad(f, P, .0018); x, y, z = P.T; ax = np.abs(x)
     s2 = bil(noise(256, 1.1, seed + 5, 6, .5, 1.6), ug.ravel(), vg.ravel()); H = hair_mask(P, L) * (0 if L.get('scarf') else 1); vol = (.0045 + .010 * ss(.03, .1, y) * (.45 if L['hat'] else 1) * (1.25 if kid else 1)) * (1 if not L['hat'] else .55); disp = H * vol * (.7 + .6 * s2)
     if L['stache']: disp += stache_mask(P, L) * .0046 * L['stache'] * (.8 + .4 * s2)
     if L['beard'] > .35: disp += beard_mask(P, L) * ss(.0725, .068, ax) * .0085 * L['beard'] * (.7 + .6 * s2)
+    if L.get('custom'): bd = beard_mask(P, L) * ss(.0725, .068, ax) * .0085 * (.7 + .6 * s2); sd = stache_mask(P, L) * .0046 * (.8 + .4 * s2); amt = np.stack([H * vol * (.55 + .9 * s2), sd, bd], 1); disp = disp * 0
     P0 = P.copy(); P = P + (dr * .6 + nr * .4) * disp[:, None]; rows, cols = vg.shape; idx = np.arange(rows * cols).reshape(rows, cols); q = np.stack([idx[:-1, :-1], idx[:-1, 1:], idx[1:, 1:], idx[1:, :-1]], -1).reshape(-1, 4); T = np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]])
     fn = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]]); vn = np.zeros_like(P); [np.add.at(vn, T[:, i], fn) for i in range(3)]; vn = vn.reshape(rows, cols, 3); vn[:, 0] = vn[:, -1] = vn[:, 0] + vn[:, -1]; vn = vn.reshape(-1, 3); vn /= np.maximum(np.linalg.norm(vn, axis=1, keepdims=True), 1e-12); vn *= np.sign((vn * dr).sum(1).mean()); k = np.clip(disp / .002, 0, 1)[:, None]; nr = nr * (1 - k) + vn * k; nr /= np.linalg.norm(nr, axis=1, keepdims=True)
     fnc = np.einsum('ij,ij->i', fn, dr[T[:, 0]]); T = T if (fnc > 0).mean() < .5 else T[:, ::-1]
     fw = np.zeros(len(P)); jaw = ss(MY + .0004, MY - .0016, P0[:, 1]) * ss(-.03, .035, z) * (1 - .35 * ss(.03, .06, ax)); bro = ss(.012, .004, np.abs(P0[:, 1] - .036)) * (z > .03) * ss(.06, .045, ax); smi = np.exp(-(((ax - .026) / .010) ** 2 + ((P0[:, 1] - MY) / .009) ** 2)) * (z > .02)
     fw = np.where(jaw > .02, -(1 + .97 * jaw), np.where(bro > .05, -(3 + .97 * bro), np.where(smi > .08, -(5 + .97 * smi), 0)))
-    M = dict(p=P, n=nr, uv=np.stack([ug.ravel(), vg.ravel()], 1), w=fw, t=T, tint=np.ones_like(P))
+    if not L.get('custom'): amt = np.zeros_like(P)
+    M = dict(d=amt, p=P, n=nr, uv=np.stack([ug.ravel(), vg.ravel()], 1), w=fw, t=T, tint=np.ones_like(P))
     # eyelids: thin spherical patches whose edges are exact curves; upper ones follow the blink weight
     lids = []; e = L['eye']; sk = L['skin']
     for sx in (-1, 1):
@@ -171,7 +183,7 @@ def make_head(kind, L):
             edge = (.47 * e ** 1.5 - .10 * age * (1 - fem * .5) + .03 * fem) * cu ** .75 + lift if upp else -(.36 * e ** 1.5) * cu ** .8 + lift; far = 1.35 if upp else -1.25; el = edge + (far - edge) * bb; r = ER * (1.075 + .10 * np.minimum(1, bb * 5) * 1 + .05 * bb); r = np.where(bb == 0, ER * 1.03, r)
             dd = np.stack([np.sin(aa) * np.cos(el), np.sin(el), np.cos(aa) * np.cos(el)], 1); p = dd * r[:, None]; p[:, 0] *= 1.12; p[:, 0] *= sx; p += A([sx * EX, EY, EZ]); nd = dd.copy(); nd[:, 0] *= sx; i = np.arange(na * nb).reshape(nb, na); q = np.stack([i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]], -1).reshape(-1, 4); t = np.concatenate([q[:, [0, 1, 2]], q[:, [0, 2, 3]]]); fnn = np.cross(p[t[:, 1]] - p[t[:, 0]], p[t[:, 2]] - p[t[:, 0]]); t = t if (np.einsum('ij,ij->i', fnn, nd[t[:, 0]]) < 0).mean() > .5 else t[:, ::-1]
             nd = nd if upp else nd * .22 + A([.12 * sx, .16, 1.]); nd = nd / np.linalg.norm(nd, axis=1, keepdims=True); c = np.tile(sk * (A([.88, .77, .73]) if upp else A([1.08, .98, .95])), (len(p), 1)) * (.86 + .16 * np.sin(np.clip(bb, 0, 1) * 2.6))[:, None]; c[bb == 0] = A([.02, .013, .01]) if upp else sk * A([.66, .44, .40]); c[(bb > 0) & (bb < .2)] *= .72 if upp else .92
-            lids.append(dict(p=p, n=nd, uv=np.full((len(p), 2), -1.), w=(-(7 + .97 * np.clip(1 - bb * .8, 0, 1)) if upp else np.zeros(len(p))), t=t, tint=c))
+            lids.append(dict(d=np.zeros_like(p), p=p, n=nd, uv=np.full((len(p), 2), -1.), w=(-(7 + .97 * np.clip(1 - bb * .8, 0, 1)) if upp else np.zeros(len(p))), t=t, tint=c))
     # eyeball in its own space: rings with exact iris and pupil borders, faint shade under the lid
     R = [0, .20, .205, .30, .47, .50, .56, .9, 1.4, 2.2]; ir = L['iris']; Cc = [C(.006, .005, .005)] * 2 + [ir * .55, ir * 1.5, ir * .8, C(.03, .02, .018), C(.66, .62, .57), C(.70, .65, .60), C(.62, .50, .46), C(.5, .36, .32)]; na = 20; p = []; c = []
     for rr, cc in zip(R, Cc):
@@ -218,8 +230,10 @@ def body(kind, L):
     def add(f, lo, hi, s, col, layer=CLOTH, mode='body', paint=None, mirror=False):
         P, N, T, ao = nets(f, lo, hi, s); c = np.tile(A(col, float), (len(P), 1))
         if paint: c = paint(P, c)
-        c = c * (A([.55, .5, .5]) + A([.45, .5, .5]) * ao[:, None]); parts.append(dict(p=P, n=N, t=T, tint=c, layer=np.full(len(P), layer), W=wts(P, mode)))
-        if mirror: Q = P * [-1, 1, 1]; parts.append(dict(p=Q, n=N * [-1, 1, 1], t=T[:, ::-1], tint=c, layer=np.full(len(P), layer), W=wts(Q, mode)))
+        slot = np.zeros(len(P))
+        if L.get('custom'): n_ = np.linalg.norm(c, axis=1, keepdims=True); slot = (c / n_ @ SLOT.T).argmax(1) + 0.; c = np.repeat(n_ / np.where(slot[:, None] > 2.5, 2 ** .5, 1), 3, 1)
+        c = c * (A([.55, .5, .5]) + A([.45, .5, .5]) * ao[:, None]); parts.append(dict(p=P, n=N, t=T, tint=c, slot=slot, layer=np.full(len(P), layer), W=wts(P, mode)))
+        if mirror: Q = P * [-1, 1, 1]; parts.append(dict(p=Q, n=N * [-1, 1, 1], t=T[:, ::-1], tint=c, slot=slot, layer=np.full(len(P), layer), W=wts(Q, mode)))
     c, c2 = L['c'], L['c2']; big = .0175
     # neck
     add(lambda p: smax(smin(cap(p, (0, 1.38, -.016), (0, 1.56, .004), .054 * (.88 if fem or kid else 1), .050 * (.88 if fem or kid else 1)), ell(p, (0, 1.41, .02), (.085, .05, .05)), .03), 1.37 - p[:, 1], .01), (-.12, 1.36, -.1), (.12, 1.60, .1), .012, sk * .93, PLAIN, 'scarf')
@@ -293,4 +307,4 @@ def one(a):
 if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor as X
     with X(6) as x:
-        for r in x.map(one, [(k, q) for q in os.environ.get('PART', 'head body').split() for k in (sys.argv[1:] or WHO)]): print(r)
+        for r in x.map(one, [(k, q) for q in os.environ.get('PART', 'head body').split() for k in (sys.argv[1:] or WHO) if not (k == 'me' and q == 'body' or k[:3] == 'me_' and q == 'head')]): print(r)

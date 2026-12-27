@@ -4,7 +4,7 @@ extends Node3D
 signal arrived
 const LOOKS := { # shape, colours and clothes live in tools/make_people.py
  "man": {cut = 5, trim = Color(.30, .23, .17), long = true, hat = "black", h = 1.03}, "man_red": {cut = 5, trim = Color(.80, .74, .62), long = true, hat = "red", h = 1.03}, "hadi": {cut = 4, trim = Color(.72, .55, .28), hat = "red", h = .97}, "faraj": {cut = 6, h = .99}, "zohra": {cut = 7, trim = Color(.75, .66, .45), long = true, h = .91},
- "roua": {cut = 2, trim = Color(.95, .82, .5), h = .66, head = 1.3}, "boy": {cut = 1, trim = Color(.86, .83, .74), h = .68, head = 1.28}, "p1": {cut = 3, trim = Color(.55, .36, .16), long = true, hat = "red", h = 1.0}, "p2": {cut = 6, h = 1.03}, "p3": {cut = 7, trim = Color(.85, .7, .4), long = true, h = .94}, "p4": {cut = 6, h = .99}}
+ "roua": {cut = 2, trim = Color(.95, .82, .5), h = .66, head = 1.3}, "boy": {cut = 1, trim = Color(.86, .83, .74), h = .68, head = 1.28}, "p1": {cut = 3, trim = Color(.55, .36, .16), long = true, hat = "red", h = 1.0}, "p2": {cut = 6, h = 1.03}, "p3": {cut = 7, trim = Color(.85, .7, .4), long = true, h = .94}, "me": {h = 1.02, me = true}, "p4": {cut = 6, h = .99}}
 var look := {}; var kind := ""
 var mats: Array[ShaderMaterial] = []
 var hips := Node3D.new(); var torso := Node3D.new(); var head := Node3D.new(); var rig: Array[Node3D] = []; var skel: Skeleton3D; var hm: ShaderMaterial
@@ -21,11 +21,32 @@ static func make(parent: Node, k: String, x: Transform3D) -> Human:
 const BONES := [["hips", -1, Vector3.ZERO], ["torso", 0, Vector3(0, .95, 0)], ["head", 1, Vector3(0, .655, .012)], ["armL", 1, Vector3(-.165, .41, -.006)], ["foreL", 3, Vector3(0, -.27, 0)], ["armR", 1, Vector3(.165, .41, -.006)], ["foreR", 5, Vector3(0, -.27, 0)],
  ["legL", 0, Vector3(-.09, .9, 0)], ["shinL", 7, Vector3(0, -.43, 0)], ["legR", 0, Vector3(.09, .9, 0)], ["shinR", 9, Vector3(0, -.43, 0)]]
 const APOSE := .62 # arms are sculpted this far away from the body
-static var skin_res: Skin; static var shader: Shader
+static var skin_res: Skin; static var shader: Shader; static var shader_me: Shader
+# ---- the player's own look: every value is an index into these lists (G.set.look) ----
+const ME := {
+ skin = [Color(1.09, 1.10, 1.13), Color(1, 1, 1), Color(.90, .86, .82), Color(.76, .69, .63), Color(.55, .46, .41)],
+ hairc = [Color(.10, .075, .065), Color(.24, .15, .10), Color(.42, .27, .16), Color(.66, .49, .28), Color(.62, .60, .58)],
+ top = [Color(.56, .24, .21), Color(.24, .40, .56), Color(.36, .47, .33), Color(.84, .79, .68), Color(.24, .23, .26), Color(.72, .52, .24), Color(.44, .29, .50)],
+ pants = [Color(.24, .28, .40), Color(.40, .33, .26), Color(.20, .19, .21), Color(.56, .53, .46)],
+ hair = [0.0, .55, 1.0, 2.3], beard = [Vector2(0, 0), Vector2(.3, .3), Vector2(1, .15), Vector2(1, 1)], outfit = ["shirt", "jebba", "vest"], head = ["", "chechia", "glasses", "both"]}
+const LOOK := {skin = 1, hair = 1, hairc = 0, beard = 1, head = 0, outfit = 0, top = 1, pants = 0}
+var body: MeshInstance3D; var bm: ShaderMaterial; var glasses: MeshInstance3D
+
+## put the chosen look on (kind "me" only); safe to call again while the person is on screen
+func dress(d: Dictionary) -> void:
+	var v := func(k: String): return ME[k][clampi(int(d.get(k, LOOK[k])), 0, ME[k].size() - 1)]
+	var o: String = v.call("outfit"); var hat: String = v.call("head"); var top: Color = v.call("top"); var skin: Color = v.call("skin"); var b: Vector2 = v.call("beard"); var sk := Color(.775, .628, .532) * skin; var hv := func(c: Color) -> Vector3: return Vector3(c.r, c.g, c.b)
+	body.mesh = load("res://characters/baked/me_%s_body.res" % o); var under := Color(.80, .77, .70)
+	bm.set_shader_parameter("cut", {"shirt": 6, "jebba": 3, "vest": 4}[o]); bm.set_shader_parameter("trim", Color(.80, .62, .32) if o == "vest" else (Color(.30, .22, .16) if top.v > .6 else Color(.82, .74, .56)))
+	bm.set_shader_parameter("pal", PackedVector3Array([hv.call(under if o == "vest" else top), hv.call(v.call("pants")), hv.call(sk), hv.call(top), Vector3(.26, .19, .15)]))
+	for m in [hm]: m.set_shader_parameter("tone", hv.call(skin)); m.set_shader_parameter("hairc", hv.call(v.call("hairc"))); m.set_shader_parameter("hair_amt", v.call("hair") * (.45 if hat in ["chechia", "both"] else 1.0)); m.set_shader_parameter("stache_amt", b.x); m.set_shader_parameter("beard_amt", b.y)
+	hatmesh.visible = hat in ["chechia", "both"]; glasses.visible = hat in ["glasses", "both"]
 
 func _mat(f: String) -> ShaderMaterial:
 	if not shader: shader = load("res://assets/person.gdshader")
-	var m := ShaderMaterial.new(); m.shader = shader; m.set_shader_parameter("albedo_tex", load("res://assets/world_albedo.png")); m.set_shader_parameter("cut", int(look.get("cut", 0))); m.set_shader_parameter("trim", look.get("trim", Color.WHITE)); m.set_shader_parameter("skin_tex", load("res://characters/baked/%s.png" % f)); mats.append(m); return m
+	if look.has("me") and not shader_me: shader_me = Shader.new(); shader_me.code = shader.code.replace("//CUSTOM", "#define CUSTOM //")
+	var m := ShaderMaterial.new(); m.shader = shader_me if look.has("me") else shader; if look.has("me"): m.set_shader_parameter("mask_tex", load("res://characters/baked/me_mask.png"))
+	m.set_shader_parameter("albedo_tex", load("res://assets/world_albedo.png")); m.set_shader_parameter("cut", int(look.get("cut", 0))); m.set_shader_parameter("trim", look.get("trim", Color.WHITE)); m.set_shader_parameter("skin_tex", load("res://characters/baked/%s.png" % f)); mats.append(m); return m
 func _part(parent: Node3D, f: String, m: ShaderMaterial) -> MeshInstance3D:
 	var mi := MeshInstance3D.new(); mi.mesh = load("res://characters/baked/%s.res" % f); mi.material_override = m; mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if G.set.quality == 2 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; mi.lod_bias = [.5, .8, 1.3][G.set.quality]; parent.add_child(mi); return mi
 
@@ -43,12 +64,19 @@ func _build() -> void:
 			var x := Transform3D(Basis.IDENTITY, BONES[i][2]); if i in [3, 5]: x.basis = Basis(Vector3.BACK, APOSE * (-1 if i == 3 else 1))
 			if BONES[i][1] >= 0: x = gl[BONES[i][1]] * x
 			gl.append(x); skin_res.add_bind(i, x.affine_inverse())
-	var bm := _part(skel, kind + "_body", _mat(kind)); bm.skin = skin_res; bm.skeleton = NodePath("..")
+	bm = _mat(kind); body = _part(skel, kind + ("_shirt" if L.has("me") else "") + "_body", bm); body.skin = skin_res; body.skeleton = NodePath("..")
 	hm = _mat(kind); head.scale = Vector3.ONE * float(L.get("head", 1.0)); _part(head, kind + "_head", hm)
 	for s in [-1, 1]: var e := Node3D.new(); e.position = Vector3(s * .0315, .0125, .0685); head.add_child(e); eyes.append(e); _part(e, kind + "_eye", hm)
-	if L.get("hat", "") in ["black", "red"]:
-		var P := Props.new(); P.raw = true; P.sub = 9; P.at(Vector3(0, .066, -.017), 0, P.chechia.bind(Props.RED if L.hat == "red" else Color(.035, .032, .04), .90), -.09)
+	if L.get("hat", "") in ["black", "red"] or L.has("me"):
+		var P := Props.new(); P.raw = true; P.sub = 9; P.at(Vector3(0, .066, -.017), 0, P.chechia.bind(Props.RED if L.get("hat", "red") == "red" else Color(.035, .032, .04), .90), -.09)
 		hatmesh = MeshInstance3D.new(); hatmesh.mesh = P.single(); var m := Level.dyn_mat(); m.set_shader_parameter("boost", .3); mats.append(m); hatmesh.material_override = m; head.add_child(hatmesh)
+	if L.has("me"):
+		var P := Props.new(); P.raw = true; P.sub = 9; P.mat(Props.PLAIN, Color(.09, .07, .06), 0)
+		for s in [-1, 1]:
+			for i in 16: var u := TAU * i / 16; var w2 := TAU * (i + 1) / 16; P.tube(Vector3(s * .0325 + cos(u) * .0205, .010 + sin(u) * .0165, .0925 - absf(cos(u) * .0205 + s * s * .012) * .12), Vector3(s * .0325 + cos(w2) * .0205, .010 + sin(w2) * .0165, .0925 - absf(cos(w2) * .0205 + .012) * .12), .0013, 5)
+			P.tube(Vector3(s * .053, .012, .089), Vector3(s * .079, .016, .0), .0013, 5)
+		P.tube(Vector3(-.012, .013, .092), Vector3(.012, .013, .092), .0013, 5)
+		glasses = MeshInstance3D.new(); glasses.mesh = P.single(); var gm := Level.dyn_mat(); gm.set_shader_parameter("boost", .3); mats.append(gm); glasses.material_override = gm; head.add_child(glasses); dress(G.set.get("look", {}))
 	blob = MeshInstance3D.new(); var q := PlaneMesh.new(); q.size = Vector2(.95, .95); blob.mesh = q; var sm := StandardMaterial3D.new(); sm.albedo_texture = load("res://assets/soft.png"); sm.albedo_color = Color(0, 0, 0, .62); sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED; blob.material_override = sm; blob.position.y = .015; add_child(blob)
 	col = StaticBody3D.new(); var cs := CollisionShape3D.new(); var cy := CapsuleShape3D.new(); cy.radius = .26; cy.height = 1.7; cs.shape = cy; cs.position.y = .85; col.add_child(cs); col.collision_layer = 4; add_child(col)
 	_reprobe(); _pose(0)

@@ -21,8 +21,8 @@ func menu(first := false) -> void:
 	var li := OmniLight3D.new(); li.light_color = Color(1, .7, .4); li.light_energy = 1.6; li.omni_range = 4; li.position = o + Vector3(.7, 1.7, .9); l.add_child(li); li.name = "Key"
 	menu_cam.set_meta("o", o); menu_cam.set_meta("d", s.basis.z); mt = 0; Snd.music("menu", -8); Snd.amb("wind", -16); _menu_cam(0); UI.fade(0.0, 2.2); UI.title_menu(self)
 func _menu_cam(d: float) -> void:
-	mt += d; var o: Vector3 = menu_cam.get_meta("o"); var z: Vector3 = menu_cam.get_meta("d"); var r := Vector3(z.z, 0, -z.x); var k := 1.0 if G.rtl() else 1.0
-	menu_cam.position = o + z * (2.7 + sin(mt * .13) * .25) + r * (.5 + sin(mt * .1) * .22) + Vector3(0, .95 + sin(mt * .17) * .05, 0); menu_cam.look_at(o + Vector3(0, .62, 0) - r * .85 * k * (1.0 if not G.rtl() else 1.0)); var li: OmniLight3D = level.get_node_or_null("Key"); if li: li.light_energy = 1.5 + sin(mt * 2.1) * .1 + (0.0 if G.set.flash else sin(mt * 7.3) * sin(mt * 3.1) * .22)
+	mt += d; var o: Vector3 = menu_cam.get_meta("o"); var z: Vector3 = menu_cam.get_meta("d"); var r := Vector3(z.z, 0, -z.x); var k := (1.0 if G.rtl() else -1.0) * minf(1.0, get_viewport().get_visible_rect().size.aspect() / 1.78) # hat opposite the buttons
+	menu_cam.position = o + z * (2.7 + sin(mt * .13) * .25) + r * (.5 + sin(mt * .1) * .22) + Vector3(0, .95 + sin(mt * .17) * .05, 0); menu_cam.look_at(o + Vector3(0, .62, 0) + r * .45 * k); var li: OmniLight3D = level.get_node_or_null("Key"); if li: li.light_energy = 1.5 + sin(mt * 2.1) * .1 + (0.0 if G.set.flash else sin(mt * 7.3) * sin(mt * 3.1) * .22)
 func _process(d: float) -> void: if is_instance_valid(menu_cam) and is_instance_valid(level): _menu_cam(d)
 func start(c: int, step := 0) -> void:
 	UI.close_modal(); UI.menu_open = ""; await UI.fade(1.0, .8); clear(); Snd.music("", 0, 1.0); var my := token; UI.hud.visible = true; UI.mouse(false)

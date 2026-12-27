@@ -11,8 +11,9 @@ func setup(step: int) -> void:
 	for c in [["w3", Color(.3, .3, .32)], ["fountain", Color(.85, .82, .76)], ["w10", Color(.12, .11, .12)]]: Cat.make(L, L.at(c[0]).translated(Vector3(.4, 0, 0)), c[1])
 	L.things.sq_clock.show_time(18 * 60 + 5)
 	if step < 4: cat = Cat.make(L, L.at("cat1" if step < 3 else "cat3")); cat.calls = step == 2
-	bot_ev_list = [ev(1, "ev1", "p_look", func(Q): Q.mat(Props.WOOD, Color(.5, .4, .3), .5); Q.box(Vector3.ZERO, Vector3(.42, .03, .16)); Q.mat(Props.CHAR, Color(1.4, 1.3, 1.2), .4); Q.box(Vector3(0, .03, 0), Vector3(.3, .006, .1))), ev(2, "ev2", "p_look", func(Q): Q.frame(Vector3.ZERO, .5, .36, Props.PAPER, Color(.62, .5, .36)); for i in 6: Q.mat(Props.PLAIN, Color(.2, .15, .12), 0); Q.box(Vector3(-.18 + i * .07, -.12, .018), Vector3(.045, .14, .003)); Q.mat(Props.PLAIN, Props.RED if i != 3 else Color(.9, .88, .8), 0); Q.box(Vector3(-.18 + i * .07, .02, .018), Vector3(.032, .05, .003)))]
+	bot_ev_list = [ev(1, "ev1", "p_look", func(Q): Q.mat(Props.WOOD, Color(.5, .4, .3), .5); Q.box(Vector3.ZERO, Vector3(.42, .03, .16)); Q.mat(Props.CHAR, Color(1.4, 1.3, 1.2), .4); Q.box(Vector3(0, .03, 0), Vector3(.3, .006, .1))), ev(2, "ev2", "p_look", func(Q): Q.frame(Vector3.ZERO, .5, .36, Props.PAPER, Color(.62, .5, .36)); pass)]
 	act(roua, "p_talk", func(): _kid(), G.t("n_K1"), 2.4)
+	picture(4, L.at("ev2"), Vector2(.44, .31))
 var bot_ev_list := []
 func _kid() -> void:
 	if busy: return

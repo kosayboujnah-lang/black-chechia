@@ -21,3 +21,9 @@ c3 hara_day dusk w4:auto hadi@front+1.1+-.45 zohra@front+1.1+.4
 c4 hara_day dusk w4:auto roua@front+1.2+-.4+crouch p1@front+1.5+.45+sit
 c5 hara_night empty w1:auto man@front+1.6
 c6 oldhouse olddays hall:auto boy@front+.9 man_red@front+1.3+.5
+o1 hara_day dusk start:0
+o2 hara_day dusk w1:auto
+o3 hara_day dusk w2:auto
+o4 hara_day dusk w2:auto2
+o5 hara_day dusk w3:auto
+o6 hara_day dusk w18:auto

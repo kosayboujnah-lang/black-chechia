@@ -236,3 +236,19 @@ ev14_t|المحضر|المحضر|Le rapport|The report
 ev14|«سبب الحريق: إهمال صاحب المحلّ. الشاهد الوحيد طفل عمرو 8 سنين، لم يُسمع».|«سبب الحريق: إهمال صاحب المحلّ. الشاهد الوحيد طفل عمره 8 سنوات، لم يُسمع».|« Cause : négligence du commerçant. Seul témoin, un enfant de 8 ans, non entendu. »|"Cause: shopkeeper's negligence. Only witness, a child aged 8, was not heard."
 ev15_t|ورقة تحت الباب|ورقة تحت الباب|Un mot sous la porte|A note under the door
 ev15|خطّ الهادي: «يا ياسين، غدوة نحكيلك الكلّ. راني كبرت، والسكات ثقيل».|خطّ الهادي: «يا ياسين، غدًا أحكي لك كلّ شيء. كبرت، والصمت ثقيل».|Écriture de Hédi : « Yassine, demain je te raconte tout. Je suis vieux, et le silence pèse. »|Hedi's handwriting: "Yassine, tomorrow I'll tell you everything. I'm old, and silence is heavy."
+look|شكل ياسين|مظهر ياسين|L'apparence de Yassine|Yassine's look
+lk_skin|البشرة|البشرة|Peau|Skin
+lk_hair|الشعر|الشعر|Cheveux|Hair
+lk_hairc|لون الشعر|لون الشعر|Couleur|Hair colour
+lk_beard|اللحية|اللحية|Barbe|Beard
+lk_head|على الراس|على الرأس|Sur la tête|Headwear
+lk_outfit|اللبسة|اللباس|Tenue|Outfit
+lk_top|لون اللبسة|لون اللباس|Couleur du haut|Top colour
+lk_pants|لون السروال|لون السروال|Pantalon|Trousers
+lk_hair_n|محلوق,قصير,عادي,كثيف|محلوق,قصير,عادي,كثيف|Rasé,Court,Normal,Épais|Shaved,Short,Normal,Thick
+lk_beard_n|من غير,خفيفة,شلاغم,كاملة|بلا لحية,خفيفة,شارب,كاملة|Sans,Légère,Moustache,Pleine|None,Stubble,Moustache,Full
+lk_head_n|من غير,شاشية حمراء,نظّارات,الزوز|لا شيء,شاشية حمراء,نظّارة,كلاهما|Rien,Chéchia rouge,Lunettes,Les deux|Nothing,Red chechia,Glasses,Both
+lk_outfit_n|سورية,جبّة,فرملة|قميص,جبّة,صدريّة|Chemise,Jebba,Gilet|Shirt,Jebba,Waistcoat
+lk_rand|على حظّك|عشوائيّ|Au hasard|Random
+lk_go|ابدا اللعبة|ابدأ اللعبة|Commencer|Start the game
+lk_ok|باهي|موافق|Valider|Done

@@ -7,6 +7,7 @@ var bot_path: PackedVector3Array = []; var bot_i := 0; var last_foot := 0; var t
 func _ready() -> void:
 	G.player = self; collision_layer = 0; collision_mask = 5; cap.radius = .26; cap.height = 1.72; shape.shape = cap; shape.position.y = .86; add_child(shape); add_child(cam); cam.fov = 72; cam.near = .04; cam.far = 220; cam.current = true
 	torch.light_color = Color(1, .9, .74); torch.light_energy = 3.2; torch.spot_range = 15; torch.spot_angle = 31; torch.spot_angle_attenuation = .9; torch.spot_attenuation = .9; torch.visible = false; cam.add_child(torch); torch.position = Vector3(.16, -.16, 0); torch.shadow_enabled = G.set.quality == 2; torch.shadow_bias = .06
+	if not G.quick: make_body()
 	floor_snap_length = .25; safe_margin = .02; ray.collision_mask = 1; G.settings_changed.connect(func(): torch.shadow_enabled = G.set.quality == 2)
 func place(x: Transform3D, p := 0.0) -> void:
 	global_position = x.origin + Vector3.UP * .05; velocity = Vector3.ZERO; yaw = atan2(x.basis.z.x, x.basis.z.z) + PI; pitch = p; _cam(0); reset_physics_interpolation()
@@ -53,7 +54,17 @@ func _room() -> bool:
 func _process(d: float) -> void:
 	if active and not UI.modal or look_only: var l := UI.take_look(); if l != Vector2.ZERO: turn(l * .0045)
 	_cam(d)
+## Yassine's own body, seen when looking down
+var body: Human; var by := 0.0
+func make_body() -> void:
+	body = Human.make(self, "me", Transform3D.IDENTITY); body.set_process(false); body.head.visible = false; body.col.free(); by = yaw
+	for m in body.find_children("*", "MeshInstance3D", true, false): m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+func _body(d: float) -> void:
+	if not is_instance_valid(body): return
+	var hs := Vector2(velocity.x, velocity.z).length(); by = lerp_angle(by, yaw, clampf(d * (9.0 if hs > .3 else 4.0), 0, 1)); if absf(angle_difference(by, yaw)) > .7: by = yaw - .7 * signf(angle_difference(by, yaw))
+	body.rotation.y = by + PI; body.position = Vector3(sin(by), 0, cos(by)) * (.30 if crouched else .10); body.pose = "crouch" if crouched else "stand"; body.speed = minf(hs, 1.7) * (0.0 if crouched else 1.0); body.t += d; body._pose(d); body.visible = pitch < -.35; body.probe_t -= d; if body.probe_t < 0: body.probe_t = .25; body._reprobe()
 func _cam(d: float) -> void:
+	_body(d)
 	var k: float = 1.0 if G.set.shake else 0.0; shake = move_toward(shake, 0, d * .8)
 	cam.position = Vector3(sin(ph * PI) * .018 * bob * k, h - absf(cos(ph * PI)) * .035 * bob * k, 0); cam.rotation = Vector3(pitch + randf_range(-1, 1) * shake * .02 * k, yaw + randf_range(-1, 1) * shake * .02 * k, tilt + sin(ph * PI) * .0035 * bob * k)
 func _scan() -> void:

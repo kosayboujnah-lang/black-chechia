@@ -171,8 +171,8 @@ func title_menu(main: Node) -> void:
 	menu_open = "main"; close_modal(); modal = true; mouse(true); hud.visible = false; var c := Control.new(); c.set_anchors_preset(Control.PRESET_FULL_RECT); root.add_child(c); modal_node = c; var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 7); v.anchor_top = .5; v.anchor_bottom = .5; v.grow_vertical = Control.GROW_DIRECTION_BOTH; v.custom_minimum_size.x = 330
 	v.layout_direction = root.layout_direction; v.anchor_left = .07; v.anchor_right = .07; c.add_child(v); var t := _label(G.t("title"), 70 if G.rtl() else 50, CREAM); t.add_theme_font_override("font", f_t); t.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT; v.add_child(t); var s := _label("Kosay Studio", 18, GOLD); s.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT; v.add_child(s); var sp := Control.new(); sp.custom_minimum_size.y = 12; v.add_child(sp)
 	var L := []; if G.save.started: L.append(["continue", func(): main.start(G.save.chapter, G.save.step)])
-	L.append_array([["new", func(): if not G.save.started or await ask(G.t("overwrite")): G.new_game(); main.start(1, 0)
-	else: title_menu(main)], ["chapters", func(): chapters(main)], ["settings", func(): settings(func(): title_menu(main))], ["about", func(): info("about", "about_t", main)], ["credits", func(): info("credits", "credits_t", main)]])
+	L.append_array([["new", func(): if not G.save.started or await ask(G.t("overwrite")): look_page(G.t("lk_go"), func(): G.new_game(); main.start(1, 0))
+	else: title_menu(main)], ["chapters", func(): chapters(main)], ["look", func(): look_page(G.t("lk_ok"), func(): title_menu(main))], ["settings", func(): settings(func(): title_menu(main))], ["about", func(): info("about", "about_t", main)], ["credits", func(): info("credits", "credits_t", main)]])
 	if not OS.has_feature("web"): L.append(["quit", func(): get_tree().quit()])
 	var first := true
 	for l in L: var b := btn(G.t(l[0]), l[1], v, first); b.alignment = HORIZONTAL_ALIGNMENT_LEFT; b.custom_minimum_size.y = 46; first = false
@@ -185,7 +185,32 @@ func chapters(main: Node) -> void:
 func pause(main: Node) -> void:
 	if modal: return
 	menu_open = "pause"; get_tree().paused = true; var v := open(G.t("paused"), 460); var un := func(): menu_open = ""; get_tree().paused = false; done()
-	btn(G.t("resume"), un, v, true); btn(G.t("bag"), func(): un.call(); bag(), v); btn(G.t("settings"), func(): settings(func(): close_modal(); pause(main)), v); btn(G.t("restart_cp"), func(): un.call(); main.start(G.save.chapter, G.save.step), v); btn(G.t("tomenu"), func(): un.call(); main.menu(), v)
+	btn(G.t("resume"), un, v, true); btn(G.t("bag"), func(): un.call(); bag(), v); btn(G.t("look"), func(): look_page(G.t("lk_ok"), func(): close_modal(); pause(main)), v); btn(G.t("settings"), func(): settings(func(): close_modal(); pause(main)), v); btn(G.t("restart_cp"), func(): un.call(); main.start(G.save.chapter, G.save.step), v); btn(G.t("tomenu"), func(): un.call(); main.menu(), v)
+## character page: live, turnable preview on one side, choices on the other
+func look_page(done_text: String, back: Callable) -> void:
+	var v := open(G.t("look"), 1120, .9); var hb := HBoxContainer.new(); hb.add_theme_constant_override("separation", 22); v.add_child(hb)
+	var vc := SubViewportContainer.new(); vc.custom_minimum_size = Vector2(430, 520); vc.stretch = true; hb.add_child(vc); var vp := SubViewport.new(); vp.own_world_3d = true; vp.transparent_bg = true; vp.msaa_3d = Viewport.MSAA_4X; vp.size = Vector2i(430, 520); vc.add_child(vp)
+	var env := WorldEnvironment.new(); env.environment = Environment.new(); env.environment.background_mode = Environment.BG_COLOR; env.environment.background_color = Color(.20, .165, .14); env.environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC; env.environment.tonemap_white = 4.0; env.environment.tonemap_exposure = 1.7; vp.add_child(env)
+	var d: Dictionary = Human.LOOK.duplicate(); d.merge(G.set.look, true); var h := Human.make(vp, "me", Transform3D(Basis(Vector3.UP, .35), Vector3.ZERO)); h._uni("probe", Vector3(.80, .73, .66)); h.probe_t = 1e9; h.dress(d); var cam := Camera3D.new(); vp.add_child(cam); cam.fov = 28; cam.current = true; var near := [false]
+	var aim := func(): cam.position = Vector3(0, 1.66, 1.35) if near[0] else Vector3(0, 1.05, 3.9); cam.look_at(Vector3(0, 1.60, 0) if near[0] else Vector3(0, .93, 0))
+	aim.call(); vc.gui_input.connect(func(e): if e is InputEventMouseMotion and e.button_mask & 1: h.rotation.y += e.relative.x * .012)
+	var b := VBoxContainer.new(); b.add_theme_constant_override("separation", 7); b.size_flags_horizontal = Control.SIZE_EXPAND_FILL; hb.add_child(b); var marks := []
+	var save := func(): G.set.look = d.duplicate(); G.save_settings(); h.dress(d); if is_instance_valid(G.player) and is_instance_valid(G.player.body): G.player.body.dress(d)
+	var paint := func(): for m in marks: var on: bool = int(d[m[1]]) == m[2]; m[0].modulate = Color.WHITE if on or m[0].text == "" else Color(.72, .72, .72); m[0].add_theme_stylebox_override("normal", m[3 if on else 4]); m[0].add_theme_stylebox_override("hover", m[3]); m[0].add_theme_stylebox_override("focus", m[3])
+	for k in ["skin", "hair", "hairc", "beard", "head", "outfit", "top", "pants"]:
+		var r := HBoxContainer.new(); b.add_child(r); var l := _label(G.t("lk_" + k), 20, CREAM); l.custom_minimum_size.x = 150; l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT; r.add_child(l); var names: PackedStringArray = [] if k in ["skin", "hairc", "top", "pants"] else G.t("lk_%s_n" % k).split(",")
+		for i in Human.ME[k].size():
+			var pick := func():
+				d[k] = i; near[0] = k in ["skin", "hair", "hairc", "beard", "head"]
+				aim.call(); paint.call(); save.call()
+			var x := btn(names[i] if names.size() else "", pick, r); x.custom_minimum_size = Vector2(0, 46); x.size_flags_horizontal = Control.SIZE_EXPAND_FILL; x.add_theme_font_size_override("font_size", 18); var on_s: StyleBox = theme_.get_stylebox("hover", "Button"); var off: StyleBox = theme_.get_stylebox("normal", "Button")
+			if names.is_empty(): var c2: Color = Human.ME[k][i] * (Color(.80, .62, .50) if k == "skin" else Color.WHITE); c2.a = 1; on_s = on_s.duplicate(); off = off.duplicate(); on_s.bg_color = c2; off.bg_color = c2; on_s.set_border_width_all(3); x.tooltip_text = G.t("lk_" + k)
+			marks.append([x, k, i, on_s, off])
+	paint.call(); var z := HBoxContainer.new(); v.add_child(z); var go := btn(done_text, func(): save.call(); back.call(), z, true); go.size_flags_horizontal = Control.SIZE_EXPAND_FILL; go.size_flags_stretch_ratio = 2
+	var dice := func():
+		for k in d: d[k] = randi() % Human.ME[k].size()
+		paint.call(); save.call()
+	var rn := btn(G.t("lk_rand"), dice, z); rn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 func settings(back: Callable) -> void:
 	var v := open(G.t("settings"), 940); var sc := ScrollContainer.new(); sc.custom_minimum_size = Vector2(890, 500); v.add_child(sc); var b := VBoxContainer.new(); b.size_flags_horizontal = Control.SIZE_EXPAND_FILL; sc.add_child(b)
 	var again := func(): G.save_settings(); G.apply(); settings(back)
