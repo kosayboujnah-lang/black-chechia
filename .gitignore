@@ -6,3 +6,6 @@ export/
 .vercel/
 __pycache__/
 *.tmp
+docs/film/
+game/override.cfg
+game/characters/baked/*.bin

@@ -14,6 +14,8 @@ var save := {"chapter": 1, "step": 0, "max": 1, "ev": [], "items": [], "flags": 
 var ui_t := {}; var lines := {}
 var touch := false
 var bot := false          # autoplay used by the automated story test
+var film := false         # bot that plays at a human pace with the full interface on screen (review + trailer)
+var quick := false        # bot without film: skip every wait
 var bot_ending := 1
 var bot_fast := 1.0
 var player: Node = null

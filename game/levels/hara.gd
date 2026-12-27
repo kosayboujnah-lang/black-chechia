@@ -28,7 +28,7 @@ const MAP := [
 "##########.###########.#######",
 "##########.########....#######",
 "##########...#####..##########",
-"############......############",
+"############.......###########",
 "##############.###############",
 "##############.###############",
 "##############.###############",
@@ -70,7 +70,7 @@ func build() -> void:
 	F(4, 2, 0); door_flat(BLUE, 1.5, 2.5, "23"); mark("home_door", Vector3(0, 0, .75), 0); at(Vector3(-1.2, 0, .32), 0, pot_plant.bind(1.2)); street_lamp(3.3, 1.0)
 	F(4, 3, 3); mashrabiya(3.1)
 	# café on the square
-	F(13, 6, 3); F(13, 5, 3); wall(13, 6, 3); door_flat(GREEN, 1.6, 2.4); wall(13, 5, 3, -.4); window(.9, 1.6, 1.4, GREEN, .8 if day else 0.0); wall(13, 6, 3); board("قهوة الهادي", Vector3(0, 3.5, .1), 2.6); awning(4.2, 1.7, 3.3, GREEN); mark("hadi", Vector3(-.4, 0, 1.0), 0)
+	F(13, 6, 3); F(13, 5, 3); wall(13, 6, 3); door_flat(GREEN, 1.6, 2.4); wall(13, 5, 3, -.4); window(.9, 1.6, 1.4, GREEN, .8 if day else 0.0); wall(13, 6, 3); board("قهوة الهادي", Vector3(0, 3.75, .1), 2.6); awning(4.2, 1.7, 3.15, GREEN); mark("hadi", Vector3(-.4, 0, 1.0), 0)
 	put(ctr(15, 6.8)); cafe_table(); at(Vector3(.6, 0, 0), -PI / 2, chair); at(Vector3(-.6, 0, .1), PI / 2, chair); mark("sit1", Vector3(.6, 0, 0), -PI / 2)
 	put(ctr(15, 5)); cafe_table(); at(Vector3(.6, 0, 0), -PI / 2, chair); at(Vector3(0, 0, -.65), 0, chair); mark("sit2", Vector3(.6, 0, 0), -PI / 2); mark("sit3", Vector3(0, 0, -.65), 0)
 	F(13, 7, 3); mark("ev2", Vector3(0, 1.55, .04)); lamp(Vector3(0, 2.5, .5), Color(1, .7, .4), 1.2 if day else .3, 5)
@@ -82,7 +82,7 @@ func build() -> void:
 	# meeting alley: sabat between home branch and square
 	put(ctr(10.5, 4)); mark("man_meet", Vector3.ZERO, PI / 2); put(ctr(8, 5)); mark("man_from"); put(ctr(20.5, 4)); mark("man_exit"); put(ctr(23, 9)); mark("man_gone")
 	# wandering anchors
-	for w in [["w1", 14, 24], ["w2", 11, 20], ["w3", 8, 19], ["w4", 13, 16], ["w5", 18, 16], ["w6", 22, 18], ["w7", 17, 9], ["w8", 16, 5], ["w9", 23, 4], ["w10", 27, 8], ["w11", 27, 15], ["w12", 4, 15], ["w13", 6, 12], ["w14", 8, 7], ["w15", 3, 7], ["w16", 12, 14], ["w17", 25, 15], ["w18", 20, 23]]:
+	for w in [["w1", 11, 24], ["w2", 11, 20], ["w3", 8, 19], ["w4", 13, 16], ["w5", 18, 16], ["w6", 22, 18], ["w7", 17, 9], ["w8", 16, 5], ["w9", 23, 4], ["w10", 27, 8], ["w11", 27, 15], ["w12", 4, 15], ["w13", 6, 12], ["w14", 8, 7], ["w15", 3, 7], ["w16", 12, 14], ["w17", 25, 15], ["w18", 20, 23]]:
 		put(ctr(w[1], w[2])); mark(w[0])
 	for w in [["cat1", 8, 16], ["cat2", 27, 15], ["cat3", 12, 18]]: put(ctr(w[1], w[2]) + Vector3(.3, 0, .2)); mark(w[0], Vector3.ZERO, rng.randf() * TAU)
 	# anomaly anchors (chapter 4)

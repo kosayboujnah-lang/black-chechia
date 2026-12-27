@@ -71,7 +71,7 @@ func build() -> void:
 	for x in [6, 12]:
 		for z in [6.05, 7.95]: put(ctr(x, z)); mat(STONE, Color(1.05, 1, .92), 1); lathe(Vector3.ZERO, [[.2, 0], [.2, .1], [.13, .16], [.11, 2.5], [.13, 2.55], [.2, 2.75], [.22, 2.85]], 12); mat(PLASTER, Color.WHITE, 1); box(Vector3(0, 2.85, 0), Vector3(.4, .95, .4)); col(Vector3.ZERO, Vector3(.3, 3, .3))
 	put(ctr(9, 7)); rug(3.2, 1.8, Color(.9, .95, 1.1)); ceil_lamp(3.8, "hall", 1.9); mark("hall")
-	wall(8.6, 6, 0); at(Vector3(0, 0, .25), 0, dresser); mark("keys", Vector3(-.2, .87, .25)); mark("keys_f", Vector3(0, 0, 1.0), 0); thing("clock", "hall_clock", Vector3(0, 1.9, .06), 0, {s = .5}); frame(Vector3(.9, 1.7, .02)); mark("ev4", Vector3(.3, .87, .3))
+	wall(8.6, 6, 0); at(Vector3(0, 0, .25), 0, dresser); mark("keys", Vector3(-.2, .87, .25)); mark("keys_f", Vector3(0, 0, 1.0), 0); thing("clock", "hall_clock", Vector3(0, 1.9, .06), 0, {s = .5}); frame(Vector3(-.85, 1.7, .02)); mark("ev4", Vector3(.3, .87, .3))
 	for q in [[1, 6], [17, 6], [17, 8], [2.6, 8]]: put(ctr(q[0], q[1])); pot_plant(1.0)
 	put(ctr(3, 7)); ceil_lamp(3.8, "hall", 1.0); put(ctr(15, 7)); ceil_lamp(3.8, "hall", 1.0); wall(12, 8, 2); switch_at("sw_hall")
 	wall(6, 8, 2); frame(Vector3(0, 1.7, .02), .5, .4); mark("photo_mom", Vector3(0, 1.7, .05)); wall(10, 8, 2, 0); at(Vector3(0, 0, .4), 0, sedari.bind(1.8, Color(.2, .35, .5)))
@@ -85,7 +85,7 @@ func build() -> void:
 	for w in [2, 5]: put(ctr(w, 14)); mat(WOOD, BLUE, .6); box(Vector3(0, .85, 0), Vector3(1, .04, .08)); box(Vector3(0, 2.24, 0), Vector3(1, .05, .08)); mat(METAL, DKBLUE * 2, .5); for i in 4: box(Vector3(-.375 + i * .25, .88, .35), Vector3(.02, 1.4, .02))
 	put(ctr(5, 14)); thing("casement", "casement", Vector3.ZERO)
 	# skifa
-	region = "skifa"; wall(10, 11, 3); at(Vector3(0, 0, .3), 0, bench.bind(1.5)); put(ctr(12, 10.6)); ceil_lamp(3.0, "skifa", 1.1); wall(14, 10, 1); at(Vector3(0, 0, .25), 0, jar.bind(.8)); wall(11, 10, 0); frame(Vector3(0, 1.7, .02), .4, .4); put(ctr(13, 13)); mark("front_in", Vector3(0, 0, -.2), PI); mark("doorstep", Vector3(0, .02, 1.9)); mark("mat", Vector3(0, .02, 0))
+	region = "skifa"; wall(10, 11, 3); at(Vector3(0, 0, .3), 0, bench.bind(1.5)); put(ctr(12, 10.6)); ceil_lamp(3.0, "skifa", 1.1); wall(14, 10, 1); at(Vector3(0, 0, .25), 0, jar.bind(.8)); wall(11, 10, 0); frame(Vector3(0, 1.7, .02), .4, .4); put(ctr(13, 13)); mark("front_in", Vector3(0, 0, -.2), PI); lamp(Vector3(0, 2.4, -.6), Color(1, .72, .42), .7, 4); mark("doorstep", Vector3(0, .02, 1.9)); mark("mat", Vector3(0, .02, 0))
 	# the street outside
 	region = "street"; wall(15, 16, 2); door_flat(DKBLUE, 1.2, 2.3); wall(11, 16, 2); window(1.7, .8, 1.1, BLUE, .7 if not old else 0.0); wall(2, 16, 2); door_flat(Color(.2, .5, .5), 1.2, 2.3); wall(9, 16, 2); at(Vector3(0, 0, .3), 0, pot_plant); wall(8, 16, 2); street_lamp(3.2, .8)
 	wall(5, 25, 2, -.5); door_flat(BROWN, 1.3, 2.3); street_lamp(3.4, 1.5); put(ctr(5.5, 23.8)); mark("man_far", Vector3.ZERO, PI); wall(6, 20, 1); window(1.8, .8, 1.1, BLUE, 0); wall(5, 19, 3); mashrabiya(3.0); put(ctr(5.5, 16)); mark("street_mid"); put(ctr(16.5, 15.6)); mark("street_end")

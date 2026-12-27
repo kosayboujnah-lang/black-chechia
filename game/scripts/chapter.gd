@@ -14,7 +14,7 @@ func player(mark: String) -> Player:
 	P.place(L.at(mark)); P.active = true; P.cam.current = true; return P
 func next() -> void: if alive: G.save.step = 0; main.start(num + 1, 0)
 func wait(t: float) -> void:
-	if G.bot: await get_tree().process_frame
+	if G.quick: await get_tree().process_frame
 	else: await get_tree().create_timer(t, false).timeout
 func say(id: String, who = null, hold := 0.0) -> void: await UI.say(id, who, hold)
 func think(id: String) -> void: UI.say(id) # non blocking remark
@@ -38,13 +38,16 @@ func near(p, r: float, o := "") -> void:
 func until(f: Callable) -> void:
 	while not f.call(): await get_tree().process_frame
 func bot_walk(p: Vector3, r := 1.0) -> void:
-	P.bot_go(p); var n0 := P.bot_path.size(); var t := 0.0; var last := P.global_position; var still := 0.0
+	P.bot_go(p); var nudge := 0; var n0 := P.bot_path.size(); var t := 0.0; var last := P.global_position; var still := 0.0
 	while not P.bot_done():
 		await get_tree().physics_frame; t += .0167
 		for d in L.doors.values(): if not d.is_open and not d.hidden and not d.on_use.is_valid() and not d.locked and d.global_position.distance_to(P.global_position) < 1.5: d.toggle(true, .05)
 		still += .0167
 		if P.global_position.distance_to(last) > .4: still = 0; last = P.global_position
-		if P.global_position.distance_to(p * Vector3(1, 0, 1)) < r or still > 1.0 or t > 60: break
+		if P.global_position.distance_to(p * Vector3(1, 0, 1)) < r or t > 60: break
+		if still > 1.0: # wedged against somebody: sidestep, but give up after a few
+			nudge += 1; still = 0; if nudge > 3 or P.bot_path.is_empty(): break
+			P.bot_i = mini(P.bot_i + 3, P.bot_path.size() - 1); P.global_position = P.bot_path[P.bot_i] + Vector3.UP * .05; print("BOT NUDGE ch%d s%d at %.1v" % [num, G.save.step, last])
 	if n0 > 0 and P.bot_path.is_empty(): return # the scene took over
 	if Vector2(P.global_position.x - p.x, P.global_position.z - p.z).length() > (r * 1.15 if r >= 1.2 else 2.3):
 		fails.append("ch%d step%d unreachable %.1v from %.1v" % [num, G.save.step, p, P.global_position]); print("BOT FAIL ", fails[-1], " i=", P.bot_i, "/", P.bot_path.size(), " next=", P.bot_path[mini(P.bot_i, P.bot_path.size() - 1)] if P.bot_path.size() else null, " hit=", range(P.get_slide_collision_count()).map(func(k): return [P.get_slide_collision(k).get_normal().snappedf(.1), P.get_slide_collision(k).get_position().snappedf(.1), P.get_slide_collision(k).get_collider().get_parent().get_class()])); P.global_position = Vector3(p.x, .1, p.z)
@@ -53,7 +56,9 @@ func bot_use(i: Interact) -> void:
 	await get_tree().physics_frame
 	if true: await bot_walk(i.global_position, 1.25 if i.get_parent() is Human else .55)
 	if not is_instance_valid(i): return
-	var q := i.global_position - P.cam.global_position; P.yaw = atan2(-q.x, -q.z); P.pitch = atan2(q.y, Vector2(q.x, q.z).length()); P._cam(0); P.active = true; P._scan()
+	var q := i.global_position - P.cam.global_position; if G.film: P.look_at_point(i.global_position, .6); await get_tree().create_timer(.9).timeout
+	else: P.yaw = atan2(-q.x, -q.z); P.pitch = atan2(q.y, Vector2(q.x, q.z).length()); P._cam(0)
+	P.active = true; P._scan()
 	if P.target != i: print("BOT WARN ch%d step%d prompt '%s' not targeted (got %s, dist %.1f)" % [num, G.save.step, i.key, P.target.key if is_instance_valid(P.target) else "none", P.cam.global_position.distance_to(i.global_position)])
 	i.fire()
 func ev(n: int, p, key := "p_look", build = null) -> Interact:

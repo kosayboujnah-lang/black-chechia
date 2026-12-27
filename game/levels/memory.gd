@@ -12,7 +12,7 @@ func build() -> void:
 
 func hub() -> void:
 	## behind shop 17: a round of doors that should not fit in there
-	rows = PackedStringArray(["###########", "####a#b####", "###ooooo###", "##ooooooo##", "#eooooooob#".replace("b", "c"), "##ooooooo##", "###ooooo###", "####ooo####", "####ood####", "####ooo####", "#####s#####", "###########"])
+	rows = PackedStringArray(["###########", "####a#b####", "###ooooo###", "##ooooooo##", "#eooooooob#".replace("b", "c"), "##ooooooo##", "###ooooo###", "####ooo####", "####ooo####", "####oood###", "#####s#####", "###########"])
 	leg = {"o": {r = "hub", fl = CHECK, c = 4.6, cl = CHAR, w = OCHRE, wt = Color(.8, .75, .7), d = 1.6, dl = ZELLIJ, ds = .8}}
 	for c in "abcdes": leg[c] = {r = "hub", fl = CHECK, c = 2.4, w = STONE, ws = 1.4}
 	plan(); region = "hub"

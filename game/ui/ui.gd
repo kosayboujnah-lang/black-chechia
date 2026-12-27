@@ -18,7 +18,7 @@ func _ready() -> void:
 	theme_.set_color("font_color", "Button", CREAM); theme_.set_color("font_hover_color", "Button", GOLD); theme_.set_color("font_disabled_color", "Button", Color(.5, .48, .45)); theme_.set_color("font_color", "Label", CREAM); theme_.set_stylebox("panel", "PanelContainer", sb.call(INK, Color(.93, .78, .48, .25), 24))
 	root.theme = theme_; root.set_anchors_preset(Control.PRESET_FULL_RECT); root.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(root)
 	haze = ColorRect.new(); haze.color = Color(.35, .3, .26, 0); _full(haze, root)
-	vig = TextureRect.new(); var g := GradientTexture2D.new(); g.fill = GradientTexture2D.FILL_RADIAL; g.fill_from = Vector2(.5, .5); g.fill_to = Vector2(1.08, .5); g.width = 128; g.height = 128; g.gradient = Gradient.new(); g.gradient.set_color(0, Color(0, 0, 0, 0)); g.gradient.set_color(1, Color(0, 0, 0, .8)); g.gradient.set_offset(0, .45); vig.texture = g; vig.stretch_mode = TextureRect.STRETCH_SCALE; vig.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; _full(vig, root)
+	vig = TextureRect.new(); var g := GradientTexture2D.new(); g.fill = GradientTexture2D.FILL_RADIAL; g.fill_from = Vector2(.5, .5); g.fill_to = Vector2(1.08, .5); g.width = 128; g.height = 128; g.gradient = Gradient.new(); g.gradient.set_color(0, Color(0, 0, 0, 0)); g.gradient.set_color(1, Color(0, 0, 0, .55)); g.gradient.set_offset(0, .55); vig.texture = g; vig.stretch_mode = TextureRect.STRETCH_SCALE; vig.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; _full(vig, root)
 	_full(hud, root); touch_ui = Control.new(); _full(touch_ui, hud); _build_touch()
 	dot = Panel.new(); var ds := StyleBoxFlat.new(); ds.bg_color = Color(1, 1, 1, .55); ds.set_corner_radius_all(4); dot.add_theme_stylebox_override("panel", ds); dot.size = Vector2(5, 5); dot.set_anchors_preset(Control.PRESET_CENTER); dot.position -= Vector2(2.5, 2.5); dot.mouse_filter = Control.MOUSE_FILTER_IGNORE; hud.add_child(dot)
 	l_prompt = _label("", 23, CREAM); _anchor(l_prompt, hud, .5, .6, 600, 40)
@@ -31,7 +31,7 @@ func _ready() -> void:
 
 func _refresh() -> void: touch_ui.visible = G.touch; root.layout_direction = Control.LAYOUT_DIRECTION_RTL if G.rtl() else Control.LAYOUT_DIRECTION_LTR; if obj_key != "": l_obj.text = G.t(obj_key)
 func _full(c: Control, p: Control) -> void: c.set_anchors_preset(Control.PRESET_FULL_RECT); c.mouse_filter = Control.MOUSE_FILTER_IGNORE; p.add_child(c)
-func _label(s: String, sz: int, c: Color) -> Label: var l := Label.new(); l.text = s; l.add_theme_font_size_override("font_size", sz); l.add_theme_color_override("font_color", c); l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, .8)); l.add_theme_constant_override("shadow_offset_y", 2); l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER; l.mouse_filter = Control.MOUSE_FILTER_IGNORE; return l
+func _label(s: String, sz: int, c: Color) -> Label: var l := Label.new(); l.text = s; l.text_direction = Control.TEXT_DIRECTION_INHERITED; l.add_theme_font_size_override("font_size", sz); l.add_theme_color_override("font_color", c); l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, .8)); l.add_theme_constant_override("shadow_offset_y", 2); l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER; l.mouse_filter = Control.MOUSE_FILTER_IGNORE; return l
 func _anchor(c: Control, p: Control, ax: float, ay: float, w: float, h: float) -> void: c.anchor_left = ax; c.anchor_right = ax; c.anchor_top = ay; c.anchor_bottom = ay; c.offset_left = -w / 2; c.offset_right = w / 2; c.offset_top = -h / 2; c.offset_bottom = h / 2; p.add_child(c)
 
 # ---------- HUD ----------
@@ -40,7 +40,7 @@ func prompt(s: String) -> void:
 func pulse() -> void: pass
 func objective(k: String) -> void:
 	obj_key = k; if k == "": obj_box.modulate.a = 0; return
-	l_obj.text = G.t(k); show_obj(); if not G.bot: Snd.play("paper", -16)
+	l_obj.text = G.t(k); show_obj(); if not G.quick: Snd.play("paper", -16)
 var _ot: Tween
 func show_obj() -> void:
 	if obj_key == "": return
@@ -53,7 +53,7 @@ func toast(s: String, sec := 2.4) -> void:
 func say(id: String, who: Human = null, hold := 0.0) -> void:
 	var L: Dictionary = G.lines[id]; var tn: String = L.t[0]; var k: String = L.who
 	if who and is_instance_valid(who): who.talking = 1.0
-	if G.bot:
+	if G.quick:
 		if OS.get_cmdline_user_args().has("say"): print("   say ", id)
 		await get_tree().process_frame
 		if is_instance_valid(who): who.talking = 0
@@ -75,10 +75,10 @@ func say(id: String, who: Human = null, hold := 0.0) -> void:
 	sub_box.visible = false
 var _skip := false
 func fade(a: float, t := 1.0) -> void:
-	if G.bot: fader.color.a = a; await get_tree().process_frame; return
+	if G.quick: fader.color.a = a; await get_tree().process_frame; return
 	var w := create_tween(); w.tween_property(fader, "color:a", a, t); await w.finished
 func center(s: String, t := 3.0, f: Font = null, sz := 34) -> void:
-	if G.bot: return
+	if G.quick: return
 	l_center.text = s; l_center.add_theme_font_size_override("font_size", sz); if f: l_center.add_theme_font_override("font", f)
 	else: l_center.remove_theme_font_override("font")
 	var w := create_tween(); w.tween_property(l_center, "modulate:a", 1.0, .9); w.tween_interval(t); w.tween_property(l_center, "modulate:a", 0.0, .9); await w.finished
@@ -91,6 +91,10 @@ func open(title := "", w := 760.0, dim := .72) -> VBoxContainer:
 	close_modal(); modal = true; stick = Vector2.ZERO; mouse(true); var bg := ColorRect.new(); bg.color = Color(0, 0, 0, dim); bg.set_anchors_preset(Control.PRESET_FULL_RECT); root.add_child(bg); modal_node = bg; var c := CenterContainer.new(); c.set_anchors_preset(Control.PRESET_FULL_RECT); bg.add_child(c); var p := PanelContainer.new(); p.custom_minimum_size.x = w; c.add_child(p); var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 10); p.add_child(v)
 	if title != "": var l := _label(title, 32, GOLD); l.add_theme_font_override("font", f_t); v.add_child(l)
 	return v
+func _auto(v) -> void: ## film mode answers for the player after a moment
+	if not G.film: return
+	var n := modal_node; await get_tree().create_timer(2.4).timeout
+	if n == modal_node: picked.emit(v)
 func close_modal() -> void:
 	if modal_node: modal_node.queue_free(); modal_node = null
 	modal = false
@@ -100,27 +104,27 @@ func btn(s: String, f: Callable, p: Control, foc := false) -> Button:
 	if foc: b.grab_focus.call_deferred()
 	return b
 func choose(opts: Array, right := 0) -> int:
-	if G.bot:
+	if G.quick:
 		await get_tree().process_frame
 		return right
 	var v := open("", 720, .25); var i := 0
 	for o in opts: var k := i; btn(G.t(o), func(): picked.emit(k), v, i == 0); i += 1
-	var r = await picked; done(); return r
+	_auto(right); var r = await picked; done(); return r
 func ask(q: String) -> bool:
 	var v := open("", 700); var l := _label(q, 24, CREAM); l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; v.add_child(l); var h := HBoxContainer.new(); h.alignment = BoxContainer.ALIGNMENT_CENTER; h.add_theme_constant_override("separation", 20); v.add_child(h); for k in [["yes", true], ["no", false]]: var b := btn(G.t(k[0]), func(): picked.emit(k[1]), h, not k[1]); b.custom_minimum_size.x = 160
 	var r = await picked; close_modal(); return r
 func read(title: String, body: String) -> void:
-	if G.bot: await get_tree().process_frame; return
+	if G.quick: await get_tree().process_frame; return
 	Snd.play("paper", -6); var v := open("", 700, .6); var p: PanelContainer = v.get_parent(); var s := StyleBoxFlat.new(); s.bg_color = Color(.87, .8, .66); s.set_content_margin_all(34); s.shadow_color = Color(0, 0, 0, .6); s.shadow_size = 18; p.add_theme_stylebox_override("panel", s); var a := _label(title, 32, Color(.35, .12, .08)); a.add_theme_font_override("font", f_t); a.add_theme_color_override("font_shadow_color", Color.TRANSPARENT); v.add_child(a)
-	var b := _label(body, 24, Color(.16, .12, .1)); b.add_theme_color_override("font_shadow_color", Color.TRANSPARENT); b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; b.custom_minimum_size.x = 620; v.add_child(b); btn(G.t("close"), func(): picked.emit(0), v, true); await picked; done()
+	var b := _label(body, 24, Color(.16, .12, .1)); b.add_theme_color_override("font_shadow_color", Color.TRANSPARENT); b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; b.custom_minimum_size.x = 620; v.add_child(b); btn(G.t("close"), func(): picked.emit(0), v, true); _auto(0); await picked; done()
 func evidence(i: int) -> void:
-	var fresh := not G.has_ev(i); G.add_ev(i); if not G.bot: Snd.play("found", -8)
+	var fresh := not G.has_ev(i); G.add_ev(i); if not G.quick: Snd.play("found", -8)
 	await read(G.t("ev%d_t" % i), G.t("ev%d" % i)); if fresh: toast("%s  (%d/%d)" % [G.t("found"), G.save.ev.size(), G.EVIDENCE])
 func clock_puzzle(ans: int) -> int:
-	if G.bot: await get_tree().process_frame; return ans
+	if G.quick: await get_tree().process_frame; return ans
 	var st := [6, 5]; var v := open(G.t("clock_t"), 560); var f := ClockFace.new(); f.custom_minimum_size = Vector2(280, 280); v.add_child(f); var h := HBoxContainer.new(); h.alignment = BoxContainer.ALIGNMENT_CENTER; h.add_theme_constant_override("separation", 14); v.add_child(h); var up := func(): f.hh = st[0]; f.mm = st[1] * 5; f.queue_redraw(); Snd.play("tick", -6)
 	for k in 2: var b := VBoxContainer.new(); h.add_child(b); b.add_child(_label(G.t("hour" if k == 0 else "minute"), 20, GOLD)); var r := HBoxContainer.new(); b.add_child(r); for s in [-1, 1]: var x := btn("−" if s < 0 else "+", func(): st[k] = posmod(st[k] + s, 12); up.call(), r); x.custom_minimum_size.x = 90
-	up.call(); var r2 := HBoxContainer.new(); r2.alignment = BoxContainer.ALIGNMENT_CENTER; v.add_child(r2); btn(G.t("ok"), func(): picked.emit(st[0] * 60 + st[1] * 5), r2, true).custom_minimum_size.x = 170; btn(G.t("back"), func(): picked.emit(-1), r2).custom_minimum_size.x = 170; var r = await picked; done(); return r
+	up.call(); var r2 := HBoxContainer.new(); r2.alignment = BoxContainer.ALIGNMENT_CENTER; v.add_child(r2); btn(G.t("ok"), func(): picked.emit(st[0] * 60 + st[1] * 5), r2, true).custom_minimum_size.x = 170; btn(G.t("back"), func(): picked.emit(-1), r2).custom_minimum_size.x = 170; _auto(ans); var r = await picked; done(); return r
 class ClockFace extends Control:
 	var hh := 6; var mm := 25
 	func _draw() -> void:
@@ -128,10 +132,10 @@ class ClockFace extends Control:
 		for i in 12: var a := TAU * i / 12; var d := Vector2(sin(a), -cos(a)); draw_line(c + d * R * .8, c + d * R * .92, Color(.15, .1, .08), 5 if i % 3 == 0 else 2, true)
 		var a := TAU * (hh + mm / 60.0) / 12; var b := TAU * mm / 60.0; draw_line(c, c + Vector2(sin(a), -cos(a)) * R * .5, Color(.1, .07, .06), 8, true); draw_line(c, c + Vector2(sin(b), -cos(b)) * R * .78, Color(.1, .07, .06), 4, true); draw_circle(c, 7, Color(.4, .1, .08))
 func code(ans: String, title: String) -> String:
-	if G.bot: await get_tree().process_frame; return ans
+	if G.quick: await get_tree().process_frame; return ans
 	var st := [0, 0, 0, 0]; var v := open(title, 560); var h := HBoxContainer.new(); h.layout_direction = Control.LAYOUT_DIRECTION_LTR; h.alignment = BoxContainer.ALIGNMENT_CENTER; h.add_theme_constant_override("separation", 14); v.add_child(h)
 	for i in 4: var b := VBoxContainer.new(); h.add_child(b); var l := _label("0", 54, CREAM); btn("▲", func(): st[i] = (st[i] + 1) % 10; l.text = str(st[i]), b).custom_minimum_size.x = 84; b.add_child(l); btn("▼", func(): st[i] = posmod(st[i] - 1, 10); l.text = str(st[i]), b)
-	var r2 := HBoxContainer.new(); r2.alignment = BoxContainer.ALIGNMENT_CENTER; v.add_child(r2); btn(G.t("ok"), func(): picked.emit("".join(st.map(func(x): return str(x)))), r2, true).custom_minimum_size.x = 170; btn(G.t("back"), func(): picked.emit(""), r2).custom_minimum_size.x = 170; var r = await picked; done(); return r
+	var r2 := HBoxContainer.new(); r2.alignment = BoxContainer.ALIGNMENT_CENTER; v.add_child(r2); btn(G.t("ok"), func(): picked.emit("".join(st.map(func(x): return str(x)))), r2, true).custom_minimum_size.x = 170; btn(G.t("back"), func(): picked.emit(""), r2).custom_minimum_size.x = 170; _auto(ans); var r = await picked; done(); return r
 class Sym extends Button:
 	var k := 0
 	func _draw() -> void: UI.draw_sym(self, k, size / 2 - Vector2(0, 8), minf(size.x, size.y) * .3, UI.GOLD)
@@ -148,12 +152,12 @@ func draw_sym(c: CanvasItem, k: int, o: Vector2, r: float, col: Color) -> void:
 	if k == 0: for i in 21: var a := lerpf(TAU - .95, .95, i / 20.0); P.append(o + Vector2(.36, 0) * r + Vector2(cos(a), sin(a)) * r * .78)
 	c.draw_polyline(P, col, 4, true)
 func symbols(ans: Array) -> Array:
-	if G.bot: await get_tree().process_frame; return ans
+	if G.quick: await get_tree().process_frame; return ans
 	var got := []; var v := open(G.t("sym_t"), 760); var lab := _label("· · · · ·", 26, GOLD); v.add_child(lab); var h := HBoxContainer.new(); h.alignment = BoxContainer.ALIGNMENT_CENTER; h.add_theme_constant_override("separation", 12); v.add_child(h)
 	for k in [2, 4, 0, 3, 1]:
 		var b := Sym.new(); b.k = k; b.custom_minimum_size = Vector2(128, 140); b.text = G.t("s%d" % k); b.vertical_icon_alignment = VERTICAL_ALIGNMENT_BOTTOM; b.add_theme_font_size_override("font_size", 18); b.clip_text = false; b.alignment = HORIZONTAL_ALIGNMENT_CENTER; b.add_theme_constant_override("line_spacing", 0); b.text = "\n\n\n" + b.text; h.add_child(b)
 		b.pressed.connect(func(): Snd.play("lock", -8); got.append(k); b.disabled = true; lab.text = "  ".join(got.map(func(x): return G.t("s%d" % x))); if got.size() == 5: picked.emit(got))
-	btn(G.t("back"), func(): picked.emit([]), v); var r = await picked; done(); return r
+	btn(G.t("back"), func(): picked.emit([]), v); _auto(ans); var r = await picked; done(); return r
 func bag() -> void:
 	if modal: return
 	menu_open = "bag"; var v := open(G.t("bag"), 900); v.add_child(_label(G.t(obj_key) if obj_key != "" else "", 22, GOLD)); var h := HBoxContainer.new(); h.add_theme_constant_override("separation", 24); v.add_child(h); var a := VBoxContainer.new(); a.custom_minimum_size.x = 250; h.add_child(a); a.add_child(_label(G.t("items"), 24, GOLD)); for i in G.save.items: a.add_child(_label(G.t("i_" + i), 21, CREAM))

@@ -54,7 +54,7 @@ def plaster(base, dirt, under, wear):
     n1, n2, n3 = noise(2.2), noise(1.2, 8), noise(2.6, 2)
     c = mix(base, dirt, ss(.45, .8, n1) * .55)
     c *= (.9 + .2 * n2)[..., None]
-    chip = ss(wear, wear + .03, n3 * .8 + n2 * .2)
+    chip = ss(wear, wear + .05, n3 * .8 + n2 * .2) * .62
     c = mix(c, under * (.75 + .5 * n2)[..., None], chip)
     cr = np.abs(noise(2.4, 2) - .5)
     c = mix(c, c * .6, (1 - ss(.0, .006, cr)) * .6)
@@ -62,8 +62,8 @@ def plaster(base, dirt, under, wear):
 
 
 # 0 white plaster, 1 ochre plaster
-add(*plaster(C(226, 222, 210), C(168, 158, 138), C(176, 150, 118), .69))
-add(*plaster(C(205, 178, 132), C(150, 120, 84), C(140, 118, 96), .72))
+add(*plaster(C(226, 222, 210), C(168, 158, 138), C(176, 158, 132), .75))
+add(*plaster(C(205, 178, 132), C(150, 120, 84), C(140, 118, 96), .76))
 
 
 def blocks(rows, cols, gap, off=.5, jit=.0):

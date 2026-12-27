@@ -26,7 +26,7 @@ func _menu_cam(d: float) -> void:
 func _process(d: float) -> void: if is_instance_valid(menu_cam) and is_instance_valid(level): _menu_cam(d)
 func start(c: int, step := 0) -> void:
 	UI.close_modal(); UI.menu_open = ""; await UI.fade(1.0, .8); clear(); Snd.music("", 0, 1.0); var my := token; UI.hud.visible = true; UI.mouse(false)
-	if step == 0 and not G.bot: await UI.center("%s %d\n%s" % [G.t("chapter"), c, G.t("c%d" % c)], 1.8, UI.f_t, 46); if my != token: return
+	if step == 0 and not G.quick: await UI.center("%s %d\n%s" % [G.t("chapter"), c, G.t("c%d" % c)], 1.8, UI.f_t, 46); if my != token: return
 	chap = load("res://levels/chapter%d.gd" % c).new(); chap.main = self; chap.num = c; add_child(chap); chap.process_mode = Node.PROCESS_MODE_PAUSABLE; chap.begin(step)
 func ending(n: int) -> void:
 	var my := token; if not n in G.save.endings: G.save.endings.append(n)

@@ -1,0 +1,23 @@
+# name level mood mark[:yaw|auto|auto2:pitch:back] actor@mark ...
+d1 hara_day dusk w1:auto man@front+.75
+d2 hara_day dusk w4:auto faraj@front+.75
+d3 hara_day dusk w4:auto zohra@front+1.1+-.5 roua@front+1.1 hadi@front+1.2+.5
+d4 hara_day dusk w8:auto:12
+d5 hara_day dusk w18:auto p2@front+1.4+-.4 p3@front+1.4+.4
+d6 hara_day dusk w1:auto2 man@front+2.6
+d7 hara_day sunny w8:auto2
+d8 hara_day dusk start:180
+h1 house home hall:180
+h2 house home front_in:0
+h3 house home tv_f:auto
+m1 hub hub hub:0
+m2 hub hub hub:90
+m3 oldhouse olddays hall:auto boy@front+.9
+r3 dream dream chair_f:0
+r4 dream dream chair_f:180
+c1 hara_day dusk w1:auto man@front+1.0
+c2 hara_day dusk w4:auto faraj@front+.95
+c3 hara_day dusk w4:auto hadi@front+1.1+-.45 zohra@front+1.1+.4
+c4 hara_day dusk w4:auto roua@front+1.2+-.4+crouch p1@front+1.5+.45+sit
+c5 hara_night empty w1:auto man@front+1.6
+c6 oldhouse olddays hall:auto boy@front+.9 man_red@front+1.3+.5

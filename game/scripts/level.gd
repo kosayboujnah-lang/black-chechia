@@ -51,7 +51,7 @@ func load_level(n: String) -> Level:
 	for i in B.nav.size():
 		if B.nav[i] == 0: astar.set_point_solid(Vector2i(i % B.nav_w, i / B.nav_w))
 	var we := WorldEnvironment.new(); we.environment = env; add_child(we)
-	env.background_mode = Environment.BG_COLOR; env.ambient_light_source = Environment.AMBIENT_SOURCE_DISABLED; env.tonemap_mode = Environment.TONE_MAPPER_FILMIC; env.tonemap_white = 3.0; env.fog_enabled = true; env.fog_sky_affect = 0.0
+	env.background_mode = Environment.BG_COLOR; env.ambient_light_source = Environment.AMBIENT_SOURCE_DISABLED; env.tonemap_mode = Environment.TONE_MAPPER_FILMIC; env.tonemap_white = 4.0; env.tonemap_exposure = 1.7; env.fog_enabled = true; env.fog_sky_affect = 0.0
 	if G.set.quality == 2: env.glow_enabled = true; env.glow_intensity = .5; env.glow_hdr_threshold = .95; env.glow_bloom = .04
 	dome = MeshInstance3D.new(); var s := SphereMesh.new(); s.radius = 90; s.height = 180; s.radial_segments = 24; s.rings = 12; dome.mesh = s; var m := ShaderMaterial.new(); m.shader = load("res://assets/sky.gdshader"); dome.material_override = m; dome.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF; dome.extra_cull_margin = 1000; add_child(dome); dome.visible = hara or n in ["house", "oldhouse", "square"]
 	return self

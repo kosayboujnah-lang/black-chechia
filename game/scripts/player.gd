@@ -39,12 +39,12 @@ func _physics_process(d: float) -> void:
 	if G.bot: dir = _bot(); run = true
 	if not crouched and cr or crouched and not cr and _room(): crouched = cr
 	var sp := (1.15 if crouched else (4.1 if run and can_run and v.y <= .1 else 2.15)) * slow
-	if G.bot: sp = 5.0
+	if G.bot: sp = 2.4 * slow if G.film else 5.0
 	var goal := dir * sp; velocity.x = move_toward(velocity.x, goal.x, d * 14); velocity.z = move_toward(velocity.z, goal.z, d * 14); velocity.y -= 14 * d
 	move_and_slide()
 	if global_position.y < -8: global_position = G.level.pos("start") if G.level.B.marks.has("start") else Vector3.UP
 	var hs := Vector2(velocity.x, velocity.z).length(); ph += hs * d * (1.55 if hs < 3 else 1.25); var f := int(ph)
-	if f != last_foot and is_on_floor() and hs > .3: last_foot = f; if not G.bot: Snd.play("step_" + G.level.surface, -13 if crouched else (-4 if hs > 3 else -8), randf_range(.92, 1.08))
+	if f != last_foot and is_on_floor() and hs > .3: last_foot = f; if not G.quick: Snd.play("step_" + G.level.surface, -13 if crouched else (-4 if hs > 3 else -8), randf_range(.92, 1.08))
 	bob = lerpf(bob, minf(hs / 4.0, 1.0), d * 8); h = lerpf(h, .95 if crouched else 1.62, d * 9); cap.height = lerpf(cap.height, 1.05 if crouched else 1.72, d * 12); shape.position.y = cap.height * .5
 	if G.level and G.level.dome: G.level.dome.global_position = global_position
 	scan -= d; if scan < 0: scan = .08; _scan()
@@ -76,4 +76,6 @@ func _bot() -> Vector3:
 	if bot_i >= bot_path.size(): return Vector3.ZERO
 	var to := bot_path[bot_i] - global_position; to.y = 0
 	if to.length() < .22: bot_i += 1; return _bot()
+	if G.film and active: # look where you walk
+		var ahead := bot_path[mini(bot_i + 7, bot_path.size() - 1)] - global_position; if ahead.length() > .5: yaw = lerp_angle(yaw, atan2(-ahead.x, -ahead.z), .045); pitch = lerpf(pitch, -.03, .05)
 	return to.normalized()

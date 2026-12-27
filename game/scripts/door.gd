@@ -13,7 +13,7 @@ func setup(l: Level, d: Dictionary) -> void:
 		for z in [-.032, .032]: P.box(Vector3(w * .5 - .03, .18, z), Vector3(w - .36, .75, .02)); P.box(Vector3(w * .5 - .03, 1.1, z), Vector3(w - .36, .9, .02))
 	P.mat(Props.METAL, Props.GOLD, .3)
 	for z in [-.06, .06]: P.ball(Vector3(w - .16, 1.05, z), Vector3(.032, .032, .032), 8, 5)
-	var mi := Prop.new(); mi.mesh = P.single(); mi.material_override = Level.dyn_mat(); leaf.add_child(mi)
+	var mi := Prop.new(); mi.mesh = P.single(); mi.material_override = Level.dyn_mat(); mi.off = Vector3(w * .5, 0, .55); mi.both = true; leaf.add_child(mi)
 	body = StaticBody3D.new(); var cs := CollisionShape3D.new(); var b := BoxShape3D.new(); b.size = Vector3(w, h, .1); cs.shape = b; cs.position = Vector3(w * .5, h * .5, 0); body.add_child(cs); leaf.add_child(body)
 	it = Interact.make(self, Vector3(0, 1.1, 0), "p_open", use, 2.0)
 func use() -> void:
@@ -33,6 +33,6 @@ func vanish(v: bool) -> void:
 	## dream doors: replaced by a blank wall
 	hidden = v; leaf.visible = not v; it.enabled = not v
 	if v and not wallmesh:
-		var P := Props.new(); P.raw = true; P.sub = 9; P.mat(Props.PLASTER, Color.WHITE, 2.5); P.box(Vector3.ZERO, Vector3(w + .02, h + .02, .5)); wallmesh = Prop.new(); wallmesh.mesh = P.single(); wallmesh.material_override = Level.dyn_mat(); add_child(wallmesh); wallmesh.reprobe()
+		var P := Props.new(); P.raw = true; P.sub = 9; P.mat(Props.PLASTER, Color.WHITE, 2.5); P.box(Vector3.ZERO, Vector3(w + .02, h + .02, .5)); wallmesh = Prop.new(); wallmesh.mesh = P.single(); wallmesh.material_override = Level.dyn_mat(); wallmesh.off = Vector3(0, 0, .8); wallmesh.both = true; add_child(wallmesh); wallmesh.reprobe()
 	if wallmesh: wallmesh.visible = v
 	for c in body.get_children(): c.disabled = false
