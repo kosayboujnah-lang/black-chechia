@@ -3,7 +3,7 @@ extends Node
 signal lang_changed
 signal settings_changed
 
-const VERSION := "1.0.0"
+const VERSION := "1.1.0"
 const LANGS := ["tn", "ar", "fr", "en"]
 const LANG_NAMES := ["دارجة تونسية", "العربية الفصحى", "Français", "English"]
 const EVIDENCE := 15

@@ -1,5 +1,5 @@
 const GAME = {
- "webSize": "36 MB",
+ "webSize": "39 MB",
  "crouch": "C",
  "get": [
   {
@@ -11,17 +11,29 @@ const GAME = {
   },
   {
    "name": "Windows",
-   "text": "Windows 10 و11، 60 MB. فكّ الضغط وشغّل BlackChechia.exe. الملفّ بلا توقيع رقميّ، فـSmart App Control يمنعو إذا كان شاعل.",
-   "url": "https://github.com/kosayboujnah-lang/black-chechia/releases/download/v1.0.0/BlackChechia-Windows.zip",
+   "text": "Windows 10 و11، 63 MB. فكّ الضغط وشغّل BlackChechia.exe. الملفّ بلا توقيع رقميّ، فـSmart App Control يمنعو إذا كان شاعل.",
+   "url": "https://github.com/kosayboujnah-lang/black-chechia/releases/download/v1.1.0/BlackChechia-Windows.zip",
    "button": "نزّل نسخة Windows",
-   "sha": "38daa41cc264a5576975c02aca7019d42bb353ae3ab9425ea10d5e082f29c33a"
+   "sha": "e8139b865e39a7e9c9829c7fd8734512a726918f0fe0d4ae7eb068a0f841d143"
   },
   {
    "name": "Android",
-   "text": "ملفّ APK ما هوش حاضر بعد. توّا تنجّم تلعبها في Chrome على الهاتف."
+   "text": "Android 7 وما فوق، 78 MB. ثبّتها من ملفّ APK، والهاتف يطلب منّك تسمح بالتثبيت من برّا المتجر.",
+   "url": "https://github.com/kosayboujnah-lang/black-chechia/releases/download/v1.1.0/BlackChechia.apk",
+   "button": "نزّل APK",
+   "sha": "0c6522504cdb9fa495a4a491acb84df5ec34f8ddea13a8c8932969a3b72c467c"
   }
  ],
  "log": [
+  {
+   "version": "1.1.0",
+   "date": "ديسمبر 2026",
+   "items": [
+    "شاشة بداية جديدة، وشاشة تحميل فيها النسبة.",
+    "كلّ فصل يبدا بصورة ونصيحة.",
+    "نسخة Android (APK)."
+   ]
+  },
   {
    "version": "1.0.0",
    "date": "ديسمبر 2026",

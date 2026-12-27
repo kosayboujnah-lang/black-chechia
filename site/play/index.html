@@ -4,15 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
 <title>الشاشية السوداء</title>
-<meta name="theme-color" content="#0a080a">
+<meta name="theme-color" content="#070508">
+<link rel="preload" as="image" href="load.jpg">
 <style>
-html,body{margin:0;height:100%;background:#0a080a;color:#e9ddc8;overflow:hidden;touch-action:none;font-family:"Segoe UI",Tahoma,sans-serif}
+@font-face{font-family:Title;src:url(title.ttf);font-display:block}
+html,body{margin:0;height:100%;background:#070508;color:#f1e6d2;overflow:hidden;touch-action:none;font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
 #canvas{display:block;width:100%;height:100%;outline:none}
-#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 40%,#2a1a14,#0a080a 65%);text-align:center;padding:24px}
-#load h1{margin:0;font-size:clamp(30px,6vw,58px);font-weight:700}
-#bar{width:min(340px,70vw);height:4px;background:#3a2c25;border-radius:2px;overflow:hidden}
-#bar i{display:block;height:100%;width:0;background:#c9954c}
-#msg{margin:0;color:#b9a88f;font-size:15px;line-height:1.7;max-width:34em}
+#load{position:fixed;inset:0;background:#070508;overflow:hidden;transition:opacity .9s}
+#load.out{opacity:0;pointer-events:none}
+#art{position:absolute;inset:0;background:url(load.jpg) 45% 50%/cover;animation:lamp 7s infinite}
+#load::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(7,4,5,.94),rgba(7,4,5,.55) 42%,transparent 66%),linear-gradient(to top,rgba(7,4,5,.95),transparent 38%)}
+#txt{position:absolute;z-index:1;top:50%;right:7%;transform:translateY(-62%)}
+#txt h1{margin:0;font:400 clamp(46px,8.2vw,118px)/1.25 Title,"Segoe UI",serif}
+#txt p{margin:.3em 0 0;font-size:clamp(15px,1.6vw,20px);color:#cdb898}
+#foot{position:absolute;z-index:1;right:7%;left:7%;bottom:calc(6% + env(safe-area-inset-bottom))}
+#row{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:12px;font-size:16px;line-height:1.6;color:#d8c8ae}
+#msg{margin:0;max-width:44em;transition:opacity .35s}
+#pct{font-variant-numeric:tabular-nums;white-space:nowrap;color:#e3a954}
+#bar{height:2px;background:rgba(241,230,210,.18)}
+#bar i{display:block;height:100%;width:0;background:#e3a954;transition:width .25s}
+@keyframes lamp{0%,61%,65%,100%{opacity:1}63%{opacity:.55}64%{opacity:.85}}
+@media (orientation:portrait){#load::after{background:linear-gradient(to top,rgba(7,4,5,.97) 12%,rgba(7,4,5,.25) 60%,rgba(7,4,5,.7))}#txt{top:14%;transform:none}#art{background-position:36% 50%}}
+@media (prefers-reduced-motion:reduce){#art{animation:none}}
 </style>
 <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
@@ -20,14 +33,25 @@ html,body{margin:0;height:100%;background:#0a080a;color:#e9ddc8;overflow:hidden;
 </head>
 <body>
 <canvas id="canvas" tabindex="0"></canvas>
-<div id="load"><h1>الشاشية السوداء</h1><div id="bar"><i></i></div><p id="msg">قاعدين نحضّرو في الحومة…</p></div>
+<div id="load"><div id="art"></div>
+<div id="txt"><h1>الشاشية السوداء</h1><p>ليلة وحدة في المدينة العتيقة</p></div>
+<div id="foot"><div id="row"><p id="msg" aria-live="polite">خير لو تلبس السمّاعات.</p><span id="pct" dir="ltr">0%</span></div><div id="bar"><i></i></div></div></div>
 <script src="index.js"></script>
 <script>
-const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":30634752,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}), load = document.getElementById('load'), msg = document.getElementById('msg'), fill = document.querySelector('#bar i');
-const missing = Engine.getMissingFeatures({threads: false});
-if (missing.length) { msg.textContent = 'المتصفّح هذا ما يدعمش اللعبة (WebGL 2). جرّب آخر نسخة من Chrome أو Edge أو Firefox.'; }
-else engine.startGame({onProgress: (c, t) => { if (t > 0) { fill.style.width = (c / t * 100) + '%'; if (c >= t) msg.textContent = 'لحظة، الباب باش يتحلّ…'; } }})
-  .then(() => load.remove(), e => { console.error(e); msg.textContent = 'ما نجمناش نحلّو اللعبة. عاود حمّل الصفحة، ولا جرّب متصفّح آخر.'; });
+const $ = id => document.getElementById(id), load = $('load'), msg = $('msg'), fill = document.querySelector('#bar i');
+const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":33692324,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4}), missing = Engine.getMissingFeatures({threads: false});
+const tips = ['خير لو تلبس السمّاعات.', 'اللعبة تتحفظ وحدها في متصفّحك.', 'اقرا الأوراق اللي تلقاها. الأدلّة تبدّل النهاية.', 'التحميل ياخذ وقتو أوّل مرّة. المرّة الجاية أسرع.'];
+const say = s => { msg.style.opacity = 0; setTimeout(() => { msg.textContent = s; msg.style.opacity = 1; }, 350); };
+let n = 0, timer = setInterval(() => say(tips[++n % tips.length]), 5000);
+const stop = s => { clearInterval(timer); say(s); $('pct').textContent = ''; };
+if (matchMedia('(orientation:portrait) and (pointer:coarse)').matches) say('دوّر تليفونك بالعرض، اللعبة تتلعب هكّا.');
+if (missing.length) stop('المتصفّح هذا ما يدعمش اللعبة (WebGL 2). جرّب آخر نسخة من Chrome أو Edge أو Firefox.');
+else engine.startGame({onProgress: (c, t) => {
+	if (!(t > 0)) return;
+	const p = Math.min(100, Math.floor(c / t * 100)); fill.style.width = p + '%'; $('pct').textContent = p + '%';
+	if (c >= t && timer) { clearInterval(timer); timer = 0; say('الباب باش يتحلّ…'); }
+}}).then(() => { clearInterval(timer); load.classList.add('out'); setTimeout(() => load.remove(), 1000); },
+	e => { console.error(e); stop('ما نجمناش نحلّو اللعبة. عاود حمّل الصفحة، ولا جرّب متصفّح آخر.'); });
 </script>
 </body>
 </html>

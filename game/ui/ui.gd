@@ -170,15 +170,47 @@ func bag() -> void:
 
 # ---------- menus ----------
 func title_menu(main: Node) -> void:
-	menu_open = "main"; close_modal(); modal = true; mouse(true); hud.visible = false; var c := Control.new(); c.set_anchors_preset(Control.PRESET_FULL_RECT); root.add_child(c); modal_node = c; var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 7); v.anchor_top = .5; v.anchor_bottom = .5; v.grow_vertical = Control.GROW_DIRECTION_BOTH; v.custom_minimum_size.x = 330
-	v.layout_direction = root.layout_direction; v.anchor_left = .07; v.anchor_right = .07; c.add_child(v); var t := _label(G.t("title"), 70 if G.rtl() else 50, CREAM); t.add_theme_font_override("font", f_t); t.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT; v.add_child(t); var s := _label("Kosay Studio", 18, GOLD); s.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT; v.add_child(s); var sp := Control.new(); sp.custom_minimum_size.y = 12; v.add_child(sp)
+	var fresh := menu_open != "main"; menu_open = "main"; close_modal(); modal = true; mouse(true); hud.visible = false; var c := Control.new(); c.set_anchors_preset(Control.PRESET_FULL_RECT); root.add_child(c); modal_node = c; var rtl := G.rtl()
+	var sh := TextureRect.new(); var gt := GradientTexture2D.new(); gt.gradient = Gradient.new(); gt.gradient.colors = PackedColorArray([Color(.02, .013, .01, .94), Color(.02, .013, .01, .72), Color(.02, .013, .01, 0)]); gt.gradient.offsets = PackedFloat32Array([0, .4, 1]); gt.width = 256; gt.height = 4; sh.texture = gt; sh.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; sh.flip_h = rtl; sh.mouse_filter = Control.MOUSE_FILTER_IGNORE; c.add_child(sh)
+	sh.anchor_left = 0; sh.anchor_right = .62; sh.anchor_bottom = 1
+	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 2); v.anchor_top = .5; v.anchor_bottom = .5; v.grow_vertical = Control.GROW_DIRECTION_BOTH; v.custom_minimum_size.x = 380; v.layout_direction = root.layout_direction; v.anchor_left = .07; v.anchor_right = .07; c.add_child(v); var all := []
+	var t := _label(G.t("title"), 92 if rtl else 58, CREAM); t.add_theme_font_override("font", f_t); t.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT; v.add_child(t); all.append(t)
+	var s := _label(G.t("tagline"), 20, Color(.80, .72, .60)); s.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT; v.add_child(s); all.append(s); var sp := Control.new(); sp.custom_minimum_size.y = 26; v.add_child(sp)
 	var L := []; if G.save.started: L.append(["continue", func(): main.start(G.save.chapter, G.save.step)])
 	L.append_array([["new", func(): if not G.save.started or await ask(G.t("overwrite")): look_page(G.t("lk_go"), func(): G.new_game(); main.start(1, 0))
-	else: title_menu(main)], ["chapters", func(): chapters(main)], ["look", func(): look_page(G.t("lk_ok"), func(): title_menu(main))], ["settings", func(): settings(func(): title_menu(main))], ["about", func(): info("about", "about_t", main)], ["credits", func(): info("credits", "credits_t", main)]])
-	if not OS.has_feature("web"): L.append(["quit", func(): get_tree().quit()])
+	else: title_menu(main)], ["chapters", func(): chapters(main)], ["look", func(): look_page(G.t("lk_ok"), func(): title_menu(main))], ["settings", func(): settings(func(): title_menu(main))]])
 	var first := true
-	for l in L: var b := btn(G.t(l[0]), l[1], v, first); b.alignment = HORIZONTAL_ALIGNMENT_LEFT; b.custom_minimum_size.y = 46; first = false
-	var ver := _label("v" + G.VERSION, 15, Color(.6, .58, .55)); ver.set_anchors_preset(Control.PRESET_BOTTOM_LEFT); ver.position += Vector2(16, -34); c.add_child(ver)
+	for l in L:
+		var b := btn(G.t(l[0]), l[1], v, first); b.alignment = HORIZONTAL_ALIGNMENT_LEFT; b.custom_minimum_size.y = 52; plain(b, 31 if first else 26, rtl); all.append(b); first = false
+		if l[0] == "continue": b.text += "   ·   %d. %s" % [G.save.chapter, G.t("c%d" % G.save.chapter)]
+	var gap := Control.new(); gap.custom_minimum_size.y = 18; v.add_child(gap); var h := HBoxContainer.new(); h.add_theme_constant_override("separation", 6); v.add_child(h); all.append(h)
+	var S := [["about", func(): info("about", "about_t", main)], ["credits", func(): info("credits", "credits_t", main)]]; if not OS.has_feature("web"): S.append(["quit", func(): get_tree().quit()])
+	for l in S: var b := btn(G.t(l[0]), l[1], h); b.custom_minimum_size.y = 46; plain(b, 18, rtl)
+	var ver := _label("Kosay Studio   v" + G.VERSION, 15, Color(.62, .56, .48)); ver.set_anchors_preset(Control.PRESET_BOTTOM_LEFT); ver.position += Vector2(16, -34); c.add_child(ver)
+	if fresh and not G.quick:
+		for i in all.size(): all[i].modulate.a = 0; var w: Tween = all[i].create_tween(); w.tween_interval(.9 + i * .13 + (.5 if i else 0.0)); w.tween_property(all[i], "modulate:a", 1.0, 1.4 if i == 0 else .5)
+## a menu entry without a box: a gold bar marks the one you are on
+func plain(b: Button, sz: int, rtl: bool) -> void:
+	b.add_theme_font_size_override("font_size", sz); var off := StyleBoxEmpty.new(); var on := StyleBoxFlat.new(); on.bg_color = Color(.89, .66, .33, .10)
+	for st in [off, on]: st.content_margin_left = 16; st.content_margin_right = 16
+	if rtl: on.border_width_right = 4
+	else: on.border_width_left = 4
+	on.border_color = GOLD; b.add_theme_stylebox_override("normal", off)
+	for k in ["hover", "focus", "pressed", "hover_pressed"]: b.add_theme_stylebox_override(k, on)
+	b.add_theme_color_override("font_color", Color(.87, .81, .71)); b.add_theme_color_override("font_focus_color", Color.WHITE); b.add_theme_color_override("font_hover_color", Color.WHITE)
+## chapter opening: a still of the place, its name and a hint; a tap or a key skips it
+func card(n: int) -> void:
+	if G.quick: return
+	var c := Control.new(); _full(c, root); c.modulate.a = 0; var im := TextureRect.new(); im.texture = load("res://assets/cards/%d.jpg" % n); im.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; im.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED; _full(im, c); im.modulate = Color(.62, .58, .55); im.pivot_offset = root.size / 2
+	var sh := TextureRect.new(); var gt := GradientTexture2D.new(); gt.gradient = Gradient.new(); gt.gradient.colors = PackedColorArray([Color(0, 0, 0, .1), Color(0, 0, 0, .95)]); gt.gradient.offsets = PackedFloat32Array([.25, 1]); gt.fill_to = Vector2(0, 1); gt.width = 4; gt.height = 256; sh.texture = gt; sh.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; _full(sh, c)
+	var a := _label("%s %d" % [G.t("chapter"), n], 24, GOLD); _anchor(a, c, .5, .66, 900, 40); var b := _label(G.t("c%d" % n), 78, CREAM); b.add_theme_font_override("font", f_t); _anchor(b, c, .5, .77, 1000, 120); var tip := _label(G.t("tip%d" % n), 20, Color(.80, .74, .65)); _anchor(tip, c, .5, .90, 1000, 40)
+	for l in [a, b, tip]: l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_skip = false; carding = true; var t := 0.0; var T := 4.2
+	while t < T and is_instance_valid(c):
+		if _skip: _skip = false; T = minf(T, t + .5)
+		im.scale = Vector2.ONE * (1.03 + t * .012); c.modulate.a = clampf(minf(t / .9, (T - t) / .5), 0, 1); await get_tree().process_frame; t += get_process_delta_time()
+	carding = false; if is_instance_valid(c): c.queue_free()
+var carding := false
 func info(a: String, b: String, main: Node) -> void: var v := open(G.t(a), 860); var l := _label(G.t(b), 21, CREAM); l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.custom_minimum_size.x = 800; v.add_child(l); btn(G.t("back"), func(): title_menu(main), v, true)
 func chapters(main: Node) -> void:
 	var v := open(G.t("chapters"), 700)
@@ -231,6 +263,7 @@ func _input(e: InputEvent) -> void:
 	if e is InputEventScreenTouch and e.pressed and not G.touch: G.touch = true; _refresh(); mouse(modal) # iPads and touch laptops do not announce themselves
 	elif e is InputEventKey and e.pressed and G.touch and not OS.has_feature("mobile"): G.touch = false; _refresh(); mouse(modal)
 	if rebinding != "" and e is InputEventKey and e.pressed: G.set.keys[rebinding] = e.physical_keycode if e.physical_keycode else e.keycode; rebinding = ""; get_viewport().set_input_as_handled(); _rb.call(); return
+	if carding and (e is InputEventKey or e is InputEventMouseButton or e is InputEventScreenTouch) and e.is_pressed(): _skip = true
 	if sub_box.visible and not modal and (G.is_key(e, "use") or (not G.touch and e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT) or (e is InputEventScreenTouch and e.pressed and e.position.y > get_viewport().get_visible_rect().size.y * .72)): _skip = true
 	if G.touch and hud.visible and not modal: _touch(e)
 

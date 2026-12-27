@@ -9,7 +9,7 @@
 - إصدار جديد: `tools/build.sh`، ثمّ `gh release create`، ثمّ `python tools/site.py <رابط ملفّات الإصدار>`، ثمّ commit وpush. مشروع Vercel `black-chechia` جذره `site`.
 
 ## المتبقّي
-2. **Android**: APK مبنيّ وموقّع محلّيًا (`tools/android.sh`)، غير منشور. ينتظر تجربة على هاتف وموافقة، ثمّ `gh release upload v1.0.0` و`tools/site.py`.
+2. **Android**: APK منشور في الإصدار 1.1.0. بقيت تجربته على هاتف حقيقيّ.
 3. تجربة بشريّة كاملة: المدّة والصعوبة.
 4. تجربة على هاتف حقيقيّ ضعيف.
 5. توقيع نسخة Windows إن توفّر مسار مجّانيّ.

@@ -121,7 +121,9 @@ func perf(a: Array) -> void:
 ## interface pages -> docs/shots/ui_<suffix>_*.jpg   args: suffix [touch]
 func ui(a: Array) -> void:
 	var M := get_parent(); G.touch = a.size() > 1; UI._refresh(); var out := ProjectSettings.globalize_path("res://").path_join("../docs/shots/ui_%s_" % a[0])
-	M.menu(true); await get_tree().create_timer(3.2).timeout; await _snap(out + "menu")
+	M.menu(true); await get_tree().create_timer(4.2).timeout; await _snap(out + "menu")
+	await get_tree().create_timer(4.6).timeout; await _snap(out + "menu2"); UI.modal_node.visible = false; UI.vig.visible = false; await _snap(out + "art"); UI.modal_node.visible = true; UI.vig.visible = true; if a.size() > 2: G.set.lang = int(a[2]); UI._refresh(); M.menu(true); await get_tree().create_timer(4.2).timeout; await _snap(out + "menu3"); return
+	for n in [1, 2, 3, 4, 5, 6]: UI.card(n); await get_tree().create_timer(1.6).timeout; await _snap(out + "card%d" % n); await get_tree().create_timer(2.4).timeout
 	UI.look_page(G.t("lk_go"), func(): pass); await _snap(out + "look"); UI.close_modal(); var keep = G.set.look; G.set.look = {skin = 3, hair = 3, hairc = 1, beard = 3, head = 3, outfit = 1, top = 3, pants = 1}; UI.look_page("x", func(): pass); await _snap(out + "look2"); UI.close_modal(); G.set.look = keep
 	UI.chapters(M); await _snap(out + "chapters"); UI.close_modal(); UI.settings(func(): pass); await _snap(out + "settings"); UI.close_modal()
 	M.start(1, 0); await get_tree().create_timer(9.0).timeout; await _snap(out + "play"); G.player.place(G.level.at("w4")); G.player.pitch = -1.25; await _snap(out + "body"); G.player.pitch = 0; UI.pause(M); await _snap(out + "pause")

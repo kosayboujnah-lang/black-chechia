@@ -252,3 +252,10 @@ lk_outfit_n|سورية,جبّة,فرملة|قميص,جبّة,صدريّة|Chemis
 lk_rand|على حظّك|عشوائيّ|Au hasard|Random
 lk_go|ابدا اللعبة|ابدأ اللعبة|Commencer|Start the game
 lk_ok|باهي|موافق|Valider|Done
+tagline|ليلة وحدة في المدينة العتيقة|ليلة واحدة في المدينة العتيقة|Une nuit dans la médina|One night in the medina
+tip1|احكي مع الجيران. كلّ واحد يعرف شويّة.|تحدّث مع الجيران. كلّ واحد يعرف القليل.|Parlez aux voisins. Chacun sait un peu.|Talk to the neighbours. Each one knows a little.
+tip2|لاحظ شنوّة يتبدّل كي تخرج وترجع.|لاحظ ما يتغيّر حين تخرج وتعود.|Remarquez ce qui change quand vous revenez.|Notice what changes when you come back.
+tip3|كي ما تلقاش الثنيّة، دور وارجع بالتالي.|إن لم تجد الطريق، استدر وعد إلى الوراء.|Si le chemin manque, faites demi-tour.|If there is no way on, turn around.
+tip4|تفكّر الحومة كيما ريتها أوّل مرّة.|تذكّر الحارة كما رأيتها أوّل مرّة.|Souvenez-vous du quartier tel qu'il était.|Remember the quarter as you first saw it.
+tip5|اقرا الأوراق الكلّ. الأدلّة تبدّل النهاية.|اقرأ كلّ الأوراق. الأدلّة تغيّر النهاية.|Lisez tous les papiers. Les preuves changent la fin.|Read every paper. Evidence changes the ending.
+tip6|جاوب بالصدق.|أجب بصدق.|Répondez sincèrement.|Answer honestly.

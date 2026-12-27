@@ -27,3 +27,11 @@ o3 hara_day dusk w2:auto
 o4 hara_day dusk w2:auto2
 o5 hara_day dusk w3:auto
 o6 hara_day dusk w18:auto
+k1 hara_day dusk start:0
+k2 house home hall:auto
+k3 oldhouse dream hall:auto
+k4 hara_night empty w1:auto man@front+4.2
+k5 hub hub hub:0
+k6 house home front_in:180
+k7 house home wake:auto
+k8 hara_night smoke w5:auto
